@@ -29,6 +29,7 @@ function save() {
   if (entry) entry.band = P.band;
   saveIndex(index);
   renderHeader();
+  LIVE.queue(P);
 }
 function switchProfile(id) { index.active = id; saveIndex(index); P = loadProfile(id); mapState.vb = null; ui.city = ''; render(); }
 
@@ -42,7 +43,7 @@ function renderHeader() {
     <div><div class="fans"><b>${fmt(fans)}</b> fans · <b class="${P.cash < 0 ? 'neg' : 'cash'}">${money(P.cash)}</b></div><div class="bar"><i style="width:${pct}%"></i></div>
     <div class="muted">${fmt(f.nextAt - fans)} to ${esc(f.next)}</div></div>`;
   const sel = $('#profileSelect');
-  sel.innerHTML = index.profiles.map(x => `<option value="${x.id}" ${x.id === P.id ? 'selected' : ''}>${esc(x.band || 'Untitled band')}</option>`).join('');
+  if (sel) sel.innerHTML = index.profiles.map(x => `<option value="${x.id}" ${x.id === P.id ? 'selected' : ''}>${esc(x.band || 'Untitled band')}</option>`).join('');
 }
 
 // ---------- tabs ----------
@@ -589,6 +590,9 @@ function renderStream() {
       </div>
       <div class="card"><div class="field"><label>Preview</label></div><iframe class="preview" src="${esc(url)}" title="Overlay preview"></iframe></div>
     </div>
+    <h2 style="margin-top:28px">Live spectator link</h2>
+    <p class="lead">Give friends a read-only copy of this whole panel that updates as you play. It's sent through a secret GitHub Gist on your account: only people with the link can find it.</p>
+    <div class="card" id="liveCard"></div>
     <h2 style="margin-top:28px">Your data</h2>
     <p class="lead">Careers are saved in this browser only. Back up now and then, or move a career to another browser, with a file or as copied text. If file downloads don't work (for example inside an OBS dock), use Copy as text.</p>
     <div class="card">
@@ -602,6 +606,7 @@ function renderStream() {
         <button class="danger" id="deleteBtn">Delete this career</button>
       </div>
     </div>`;
+  renderLiveCard();
   $('#copyUrl').addEventListener('click', async () => { try { await navigator.clipboard.writeText(url); toast('Copied', 'Overlay link copied.'); } catch (e) { toast('Copy failed', 'Select the link and copy it manually.'); } });
   $('#exportBtn').addEventListener('click', exportProfile);
   $('#copyCareer').addEventListener('click', async () => {
@@ -616,12 +621,72 @@ function renderStream() {
   $('#ignoreRules').addEventListener('change', e => { ui.ignoreRules = e.target.checked; });
   $('#deleteBtn').addEventListener('click', async () => {
     if (!await ask({ title: `Delete "${P.band}"?`, text: "This can't be undone unless you've exported it.", ok: 'Delete', danger: true })) return;
+    LIVE.stop(P.id, true);
     Store.del(profileKey(P.id));
     index.profiles = index.profiles.filter(x => x.id !== P.id);
     index.active = index.profiles[0]?.id || '';
     saveIndex(index); P = null; ensureProfile(); tab = 'band'; render();
   });
 }
+// ---------- live spectator link (streamer side) ----------
+const TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=gist&description=Shredsheet%20Career%20live%20link';
+function liveStatusText() {
+  const s = LIVE.status, c = LIVE.cfg(P.id);
+  if (c && !c.on) return '<span class="muted">⏸ Paused. Spectators see your career as it was when you paused.</span>';
+  if (s.state === 'sending') return '<span class="muted">Sending your latest changes…</span>';
+  if (s.state === 'error') return `<span class="neg">⚠ ${esc(s.msg)}</span>`;
+  if (s.at) return `<span class="cash">● Live.</span> <span class="muted">Last sent ${new Date(s.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}. Spectators catch up within about 30 seconds.</span>`;
+  return '<span class="cash">● Live.</span> <span class="muted">Your next change will be sent automatically.</span>';
+}
+LIVE.onStatus = () => { const el = $('#liveStatus'); if (el) el.innerHTML = liveStatusText(); };
+function renderLiveCard() {
+  const card = $('#liveCard'); if (!card) return;
+  const c = LIVE.cfg(P.id);
+  const local = location.protocol === 'file:' || !/^https?:$/.test(location.protocol);
+  const warn = local ? `<p class="neg" style="font-size:13px">This page is open from a file on your computer, so the link would only work for you. Open the panel from your GitHub Pages site before sharing.</p>` : '';
+  if (c) {
+    const url = LIVE.watchUrl(c.gist);
+    card.innerHTML = `${warn}
+      <div class="field"><label>Spectator link for ${esc(P.band)}</label><code class="url">${esc(url)}</code></div>
+      <div class="row"><button class="primary small" id="liveCopy">Copy link</button><a class="muted" href="${esc(url)}" target="_blank" rel="noopener">Open it in a new tab</a></div>
+      <p id="liveStatus" style="font-size:14px">${liveStatusText()}</p>
+      <div class="row">
+        <button class="ghost small" id="livePause">${c.on ? 'Pause sharing' : 'Resume sharing'}</button>
+        <button class="ghost small" id="liveSend" ${c.on ? '' : 'disabled'}>Send now</button>
+        <span class="spacer"></span>
+        <button class="danger small" id="liveStop">Stop sharing</button>
+      </div>
+      <p class="muted" style="font-size:12px">Sharing is set up in this browser only. If you play from an OBS dock, set it up there. Each career gets its own link.</p>`;
+    $('#liveCopy').onclick = async () => { try { await navigator.clipboard.writeText(url); toast('Copied', 'Spectator link copied.'); } catch (e) { toast('Copy failed', 'Select the link and copy it manually.'); } };
+    $('#livePause').onclick = () => { LIVE.pause(P.id, c.on); if (!c.on) LIVE.queue(P, true); renderLiveCard(); };
+    $('#liveSend').onclick = () => LIVE.queue(P, true);
+    $('#liveStop').onclick = async () => {
+      if (!await ask({ title: 'Stop sharing?', text: 'This deletes the gist, so the spectator link stops working. You can start again later, but you will get a new link.', ok: 'Stop sharing', danger: true })) return;
+      await LIVE.stop(P.id, true); renderLiveCard(); toast('Sharing stopped', 'The spectator link no longer works.');
+    };
+    return;
+  }
+  const saved = LIVE.token();
+  card.innerHTML = `${warn}
+    <ol style="font-size:14px;padding-left:18px;margin:0 0 12px">
+      <li><a href="${TOKEN_URL}" target="_blank" rel="noopener">Create a GitHub token</a> with only the <b>gist</b> box ticked. Pick any expiry; when it runs out, make a new one and start sharing again.</li>
+      <li>Paste the token below and press <b>Start sharing</b>. You get a link to send to friends.</li>
+    </ol>
+    ${saved ? `<p style="font-size:14px">Using the GitHub token you saved in this browser. <button class="ghost small" id="liveForget">Forget it</button></p>`
+      : `<div class="field"><label for="liveToken">GitHub token</label><input type="password" id="liveToken" placeholder="ghp_…" autocomplete="off" spellcheck="false" style="width:100%"></div>`}
+    <div class="row"><button class="primary" id="liveStart">Start sharing</button><span id="liveStatus" style="font-size:14px">${LIVE.status.state === 'error' ? liveStatusText() : ''}</span></div>
+    <p class="muted" style="font-size:12px">The token stays in this browser and is never part of an export. It can only create and edit gists, nothing else on your GitHub account.</p>`;
+  if (saved) $('#liveForget').onclick = () => { LIVE.setToken(''); renderLiveCard(); };
+  $('#liveStart').onclick = async () => {
+    const tok = saved || ($('#liveToken').value || '').trim();
+    if (!tok) { toast('Paste a token first', 'Use the link in step 1 to create one.'); return; }
+    $('#liveStart').disabled = true;
+    try { await LIVE.start(P, tok); toast('Live!', 'Copy the spectator link and send it to friends.'); }
+    catch (e) { /* message shown in the status line */ }
+    renderLiveCard();
+  };
+}
+
 function exportProfile() {
   const blob = new Blob([careerText()], { type: 'application/json' });
   const a = document.createElement('a');
@@ -684,7 +749,68 @@ $('#newProfile').addEventListener('click', async () => {
   createProfile(name.trim() || 'New Band'); tab = 'band'; render();
 });
 window.addEventListener('storage', e => {
-  if (e.key === profileKey(P.id) && e.newValue) { P = JSON.parse(e.newValue); render(); }
+  if (!LIVE.watchId && P && e.key === profileKey(P.id) && e.newValue) { P = JSON.parse(e.newValue); render(); }
 });
-ensureProfile();
-render();
+
+// ---------- spectator mode (index.html?watch=<gist id>) ----------
+// Read-only: nothing is saved in the spectator's browser, and every control that would
+// change the career is disabled. Browsing (tabs, map, filters, search) still works.
+const WATCH_OK = '[data-view],[data-preset],#zoomIn,#zoomOut,#closeCity,#vSearch,#vFilter,#vTier,#vArea,#onlyUndl,[data-pick]';
+const watch = { at: 0, seen: new Set(), first: true };
+function lockDown() {
+  $('#main').querySelectorAll('button,input,select,textarea').forEach(el => { if (!el.matches(WATCH_OK)) el.disabled = true; });
+}
+function watchAge() {
+  const el = $('#watchAge'); if (!el || !watch.at) return;
+  const m = Math.floor((Date.now() - watch.at) / 60000);
+  el.textContent = m < 1 ? 'updated just now' : m < 60 ? `updated ${m} min ago` : `updated ${new Date(watch.at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}`;
+}
+function watchMessage(title, text) {
+  $('#main').innerHTML = `<div class="card watch-msg"><h2>${esc(title)}</h2><p class="lead">${esc(text)}</p></div>`;
+}
+async function pollWatch() {
+  let wait = LIVE.POLL_MS;
+  try {
+    const got = await LIVE.fetchWatched();
+    $('#watchState').className = 'live-dot';
+    if (got) {
+      const fresh = normalize(got.profile);
+      watch.at = got.sharedAt;
+      (fresh.events || []).forEach(ev => {
+        if (watch.seen.has(ev.id)) return;
+        watch.seen.add(ev.id);
+        if (!watch.first && ev.kind !== 'set' && Date.now() - ev.at < 10 * 60000) toast(ev.title, ev.sub);
+      });
+      const firstLoad = !P;
+      P = fresh;
+      index = { profiles: [{ id: P.id, band: P.band }], active: P.id };
+      document.title = `${P.band} · Shredsheet Career (live)`;
+      $('#watchBand').textContent = P.band || 'A band';
+      const keepScroll = window.scrollY;
+      render();
+      if (!firstLoad) window.scrollTo(0, keepScroll);
+      watch.first = false;
+    }
+    watchAge();
+  } catch (e) {
+    if (e.gone) { $('#watchState').className = 'live-dot off'; if (!P) watchMessage('Nothing to watch', e.message + ' Ask the band for a new link.'); else toast('Live link ended', 'Showing the last update received.'); return; }
+    $('#watchState').className = 'live-dot off';
+    if (!P) watchMessage('Connecting…', e.message + ' Trying again shortly.');
+    wait = e.retry || wait;
+  }
+  setTimeout(pollWatch, wait);
+}
+function startWatching() {
+  document.body.classList.add('watch');
+  $('.profile').innerHTML = `<div class="watching"><i class="live-dot" id="watchState"></i><div><b id="watchBand">Loading…</b><div class="muted" id="watchAge">Spectator view · read-only</div></div></div>`;
+  if (tab === 'stream') tab = 'band';
+  // the panel saves on several actions; in spectator mode nothing is ever written
+  save = () => renderHeader();
+  new MutationObserver(lockDown).observe($('#main'), { childList: true, subtree: true });
+  watchMessage('Connecting…', 'Loading the career from GitHub.');
+  setInterval(watchAge, 15000);
+  pollWatch();
+}
+
+if (LIVE.watchId) startWatching();
+else { ensureProfile(); render(); }

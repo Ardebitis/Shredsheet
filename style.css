@@ -186,3 +186,14 @@ iframe.preview { width: 100%; aspect-ratio: 16/9; border: 1px solid var(--line);
 
 .marker.elite circle:not(.here) { stroke: #ff6ad5; }
 .dot.elite { border: 2px solid #ff6ad5; }
+
+/* live spectator link */
+.live-dot { width: 10px; height: 10px; border-radius: 50%; background: #3ddc84; display: inline-block; box-shadow: 0 0 0 0 rgba(61, 220, 132, .6); animation: livepulse 2s infinite; flex: none; }
+.live-dot.off { background: var(--muted); animation: none; }
+@keyframes livepulse { 0% { box-shadow: 0 0 0 0 rgba(61, 220, 132, .55); } 70% { box-shadow: 0 0 0 8px rgba(61, 220, 132, 0); } 100% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0); } }
+.watching { display: flex; gap: 10px; align-items: center; }
+.watching .muted { font-size: 12px; }
+body.watch #tabs [data-tab="stream"] { display: none; }
+body.watch #main button:disabled { display: none; }
+body.watch #main input:disabled, body.watch #main select:disabled, body.watch #main textarea:disabled { opacity: 1; color: inherit; cursor: default; }
+.watch-msg { max-width: 560px; margin: 40px auto; text-align: center; }

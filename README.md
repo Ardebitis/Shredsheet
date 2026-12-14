@@ -55,6 +55,19 @@ Switch to **List** for the old scrolling list with an area filter.
 If you add a new city to the Shredsheet, it also needs a position: add its latitude and longitude to `tools/coords.json` and rebuild the map
 with `tools/build_map.mjs` (needs Node.js; run `npm install d3-geo topojson-client topojson-simplify world-atlas us-atlas` in `tools` first).
 
+## Live spectator link
+
+Friends can watch a read-only copy of the whole panel that updates as you play.
+
+1. Open the panel from your GitHub Pages site (not a file on your computer).
+2. Go to **Stream & data → Live spectator link** and follow the link to create a GitHub token with only the **gist** scope.
+3. Paste it and press **Start sharing**. Send friends the link it gives you (`…/?watch=<gist id>`).
+
+Your panel sends your career to a secret gist a few seconds after each change, and spectator pages check for updates every 30 seconds.
+Spectators can browse every tab, the map and the filters, but can't change anything, and nothing is saved in their browser.
+**Pause sharing** freezes what they see; **Stop sharing** deletes the gist and ends the link. The token is kept in your browser only
+and is never part of an export. Sharing is set up per browser, so if you play from an OBS dock, set it up in the dock.
+
 ## Elite venues
 
 Elite venues are 7-song shows in cities the rest of the map doesn't cover (Dubai, Shanghai, Hong Kong, Seoul, Singapore, Manila, Mumbai,
