@@ -284,6 +284,27 @@ function pushEvent(p, kind, title, sub) {
   if (p.events.length > 40) p.events = p.events.slice(-40);
 }
 
+// ---------- Downloads ----------
+// Singles are ticked as a whole (downloaded[venueId]). Packs and albums can also be ticked song by
+// song (downloaded[venueId + '#' + songIndex]); a fully ticked pack collapses back to downloaded[venueId].
+function rewardSongs(v) { return v && v.songs && v.songs.length ? v.songs : null; }
+function songDone(p, v, i) { return !!(p.downloaded[v.id] || p.downloaded[v.id + '#' + i]); }
+function rewardDone(p, v) { const s = rewardSongs(v); return s ? s.every((_, i) => songDone(p, v, i)) : !!p.downloaded[v.id]; }
+function songsLeft(p, v) { const s = rewardSongs(v); return s ? s.filter((_, i) => !songDone(p, v, i)).length : (p.downloaded[v.id] ? 0 : 1); }
+function setDownloaded(p, v, i, on) {          // i = null ticks or unticks the whole reward
+  const s = rewardSongs(v);
+  const key = k => v.id + '#' + k;
+  const clearSongs = () => { if (s) s.forEach((_, k) => delete p.downloaded[key(k)]); };
+  if (i == null || !s) { clearSongs(); if (on) p.downloaded[v.id] = true; else delete p.downloaded[v.id]; return; }
+  if (!on && p.downloaded[v.id]) {             // unticking one song of a finished pack
+    delete p.downloaded[v.id];
+    s.forEach((_, k) => { if (k !== i) p.downloaded[key(k)] = true; });
+    return;
+  }
+  if (on) p.downloaded[key(i)] = true; else delete p.downloaded[key(i)];
+  if (s.every((_, k) => p.downloaded[key(k)])) { clearSongs(); p.downloaded[v.id] = true; }
+}
+
 // ---------- Challenges ----------
 function limitKind(limit) {
   const l = (limit || '').toLowerCase();
@@ -360,4 +381,4 @@ function saveIndex(ix) { Store.set(KEY_INDEX, ix); }
 function loadProfile(id) { return id ? normalize(Store.get(profileKey(id))) : null; }
 function saveProfile(p) { p.updated = Date.now(); Store.set(profileKey(p.id), p); }
 
-if (typeof module !== 'undefined') module.exports = { VENUE_TIERS, ECONOMY, gigCash, travelCost, buyBoost, boostPrice, normalize, money, fameFor, access, computeBonuses, recordSet, totalFans, newProfile, challengeStatus, logChallenge, challengeHint, cityById, venueById, roman };
+if (typeof module !== 'undefined') module.exports = { rewardSongs, songDone, rewardDone, songsLeft, setDownloaded, VENUE_TIERS, ECONOMY, gigCash, travelCost, buyBoost, boostPrice, normalize, money, fameFor, access, computeBonuses, recordSet, totalFans, newProfile, challengeStatus, logChallenge, challengeHint, cityById, venueById, roman };

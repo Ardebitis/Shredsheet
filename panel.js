@@ -357,7 +357,7 @@ function venueCard({ v, a, rec }) {
     <div class="row"><span class="badge t-${v.fame}">${v.fame}</span><span class="name">${esc(v.name)}</span></div>
     <div class="muted" style="font-size:12px">${esc(v.loc)}${v.cap ? ' · ~' + fmt(v.cap) + ' capacity' : ''}</div>
     <div class="req"><b>${v.len}-song set:</b> ${esc(v.req)}</div>
-    ${v.fame === 'Elite' ? `<div class="reward">💰 Elite show: cash and fans only, no song</div>` : `<div class="reward">🎵 ${esc(v.reward)}<span class="era">${esc(v.era)}</span><span class="era">${esc(v.type)}</span></div>`}
+    ${v.fame === 'Elite' ? `<div class="reward">💰 Elite show: cash and fans only, no song</div>` : `<div class="reward">🎵 ${esc(v.reward)}<span class="era">${esc(v.era)}</span><span class="era">${esc(v.type)}</span></div>${rewardSongs(v) ? `<details class="songs-peek"><summary>${v.songs.length} songs</summary><ol class="songlist">${v.songs.map(s => `<li>${songLabel(s)}</li>`).join('')}</ol></details>` : ''}`}
     ${travelLine(v)}
     ${status}
     ${v.notes ? `<details><summary>Notes</summary>${esc(v.notes)}</details>` : ''}
@@ -546,24 +546,59 @@ function renderChallenges() {
 }
 
 // ---------- rewards ----------
+function songLabel(s) { return esc(s.t) + (s.a ? ` <span class="muted">– ${esc(s.a)}</span>` : ''); }
+function todoText(earned) {
+  const lines = [];
+  earned.forEach(v => {
+    const s = rewardSongs(v);
+    if (!s) { if (!P.downloaded[v.id]) lines.push(v.reward.replace(/^"([^"]+)" – /, '$1 – ')); return; }
+    const todo = s.filter((_, i) => !songDone(P, v, i));
+    if (!todo.length) return;
+    lines.push(`${v.reward}:`);
+    todo.forEach(x => lines.push(`  ${x.t}${x.a ? ' – ' + x.a : ''}`));
+  });
+  return lines.join('\n');
+}
 function renderRewards() {
   const earned = Object.keys(P.records).map(id => venueById[id]).filter(v => v && v.fame !== 'Elite');
-  const shown = earned.filter(v => !ui.onlyUndownloaded || !P.downloaded[v.id]);
-  const left = earned.filter(v => !P.downloaded[v.id]).length;
+  const shown = earned.filter(v => !ui.onlyUndownloaded || !rewardDone(P, v));
+  const left = earned.reduce((n, v) => n + songsLeft(P, v), 0);
+  const cell = v => {
+    const s = rewardSongs(v);
+    if (!s) return esc(v.reward);
+    const done = s.filter((_, i) => songDone(P, v, i)).length;
+    return `<b>${esc(v.reward)}</b> <span class="muted" style="font-size:12px">${done}/${s.length} downloaded</span>
+      <ol class="songlist">${s.map((x, i) => ui.onlyUndownloaded && songDone(P, v, i) ? '' :
+        `<li value="${i + 1}"><label><input type="checkbox" data-song="${v.id}" data-si="${i}" ${songDone(P, v, i) ? 'checked' : ''}> ${songLabel(x)}</label></li>`).join('')}</ol>`;
+  };
   $('#main').innerHTML = `
     <h2>Rewards</h2>
-    <p class="lead">Every song you've unlocked. Tick them off as you download them. ${left ? `<b>${left}</b> still to download.` : ''}</p>
-    <label class="row" style="margin-bottom:12px"><input type="checkbox" id="onlyUndl" ${ui.onlyUndownloaded ? 'checked' : ''}> Only show songs I haven't downloaded</label>
-    ${shown.length ? `<div class="card"><table><thead><tr><th>Downloaded</th><th>Reward</th><th>Era</th><th>Type</th><th>From</th></tr></thead><tbody>
-      ${shown.map(v => `<tr><td><input type="checkbox" data-dl="${v.id}" ${P.downloaded[v.id] ? 'checked' : ''} aria-label="Downloaded ${esc(v.reward)}"></td>
-        <td>${esc(v.reward)}</td><td><span class="era" style="margin:0">${esc(v.era)}</span></td><td>${esc(v.type)}</td><td class="muted">${esc(v.name)}, ${esc(v.loc)}</td></tr>`).join('')}
+    <p class="lead">Every song you've unlocked, with packs and albums broken out song by song. Tick them off as you download them. ${left ? `<b>${left}</b> song${left === 1 ? '' : 's'} still to download.` : ''}</p>
+    <div class="row" style="margin-bottom:12px">
+      <label class="row"><input type="checkbox" id="onlyUndl" ${ui.onlyUndownloaded ? 'checked' : ''}> Only show songs I haven't downloaded</label>
+      <span class="spacer"></span>
+      ${left ? '<button class="ghost small" id="copyTodo">Copy my to-download list</button>' : ''}
+    </div>
+    ${shown.length ? `<div class="card"><table class="rewards"><thead><tr><th>Downloaded</th><th>Reward</th><th>Era</th><th>Type</th><th>From</th></tr></thead><tbody>
+      ${shown.map(v => `<tr><td><input type="checkbox" data-dl="${v.id}" ${rewardDone(P, v) ? 'checked' : ''} aria-label="Downloaded all of ${esc(v.reward)}"></td>
+        <td>${cell(v)}</td><td><span class="era" style="margin:0">${esc(v.era)}</span></td><td>${esc(v.type)}</td><td class="muted">${esc(v.name)}, ${esc(v.loc)}</td></tr>`).join('')}
     </tbody></table></div>` : `<div class="empty">${earned.length ? 'All caught up.' : 'Complete a venue to unlock your first song.'}</div>`}
     <p class="muted" style="font-size:13px;margin-top:14px">Era tags: RB1/2 = before Oct 26, 2010 · RB3 = Oct 26, 2010 to Oct 5, 2015 · RB4 = Oct 6, 2015 onward · RBN1.0 / RBN2.0 = RB4 DLC that first came out on the Rock Band Network.</p>`;
   $('#onlyUndl').addEventListener('change', e => { ui.onlyUndownloaded = e.target.checked; renderRewards(); });
-  document.querySelectorAll('[data-dl]').forEach(c => c.addEventListener('change', e => {
-    if (e.target.checked) P.downloaded[e.target.dataset.dl] = true; else delete P.downloaded[e.target.dataset.dl];
-    save(); renderRewards();
+  document.querySelectorAll('[data-dl]').forEach(c => {
+    const v = venueById[c.dataset.dl];
+    if (rewardSongs(v) && !rewardDone(P, v) && songsLeft(P, v) < v.songs.length) c.indeterminate = true;
+    c.addEventListener('change', e => { setDownloaded(P, v, null, e.target.checked); save(); renderRewards(); });
+  });
+  document.querySelectorAll('[data-song]').forEach(c => c.addEventListener('change', e => {
+    setDownloaded(P, venueById[c.dataset.song], Number(c.dataset.si), e.target.checked); save(); renderRewards();
   }));
+  const copyBtn = $('#copyTodo');
+  if (copyBtn) copyBtn.addEventListener('click', async () => {
+    const text = todoText(earned);
+    try { await navigator.clipboard.writeText(text); toast('Copied', `${left} song${left === 1 ? '' : 's'} to download.`); }
+    catch (e) { await ask({ title: 'Your to-download list', text: 'Copying was blocked here. Select all of this text and copy it yourself.', input: text, area: true, ok: 'Done' }); }
+  });
 }
 
 // ---------- stream & data ----------
@@ -755,7 +790,7 @@ window.addEventListener('storage', e => {
 // ---------- spectator mode (index.html?watch=<gist id>) ----------
 // Read-only: nothing is saved in the spectator's browser, and every control that would
 // change the career is disabled. Browsing (tabs, map, filters, search) still works.
-const WATCH_OK = '[data-view],[data-preset],#zoomIn,#zoomOut,#closeCity,#vSearch,#vFilter,#vTier,#vArea,#onlyUndl,[data-pick]';
+const WATCH_OK = '#copyTodo,[data-view],[data-preset],#zoomIn,#zoomOut,#closeCity,#vSearch,#vFilter,#vTier,#vArea,#onlyUndl,[data-pick]';
 const watch = { at: 0, seen: new Set(), first: true };
 function lockDown() {
   $('#main').querySelectorAll('button,input,select,textarea').forEach(el => { if (!el.matches(WATCH_OK)) el.disabled = true; });

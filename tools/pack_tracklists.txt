@@ -1,0 +1,169 @@
+# Rock Band DLC pack and album tracklists, from Wikipedia's "<year> in downloadable songs for the Rock Band series" tables.
+# Format: PACK NAME :: Song | Song [Artist if different from the pack's artist] | ...
+# 2007
+Metallica 01 :: Ride the Lightning | Blackened | ...And Justice for All
+Queens of the Stone Age 01 :: 3's & 7's | Little Sister | Sick, Sick, Sick
+The Police 01 :: Can't Stand Losing You | Synchronicity II | Roxanne
+David Bowie 01 :: Heroes (Cover Version) | Moonage Daydream | Queen Bitch (Cover Version)
+Black Sabbath 01 :: N.I.B. (Cover Version) | Sweet Leaf (Cover Version) | War Pigs (Cover Version)
+# 2008
+Oasis 01 :: Don't Look Back in Anger | Live Forever | Wonderwall
+Nine Inch Nails 01 :: March of the Pigs | The Collector | The Perfect Drug
+Grateful Dead 01 :: China Cat Sunflower | Casey Jones | Sugar Magnolia | Truckin' | Franklin's Tower | I Need a Miracle
+Earache Thrash 01 :: Blinded by Fear [At the Gates] | D.O.A. [The Haunted] | Thrasher [Evile]
+Boston 01 :: Peace of Mind | More Than a Feeling | Smokin' | Rock and Roll Band | Something About You | Hitch a Ride
+Screaming for Vengeance :: The Hellion/Electric Eye | Riding on the Wind | Bloodstone | (Take These) Chains | Pain and Pleasure | Screaming for Vengeance | You've Got Another Thing Comin' | Fever | Devil's Child
+Scene 01 :: This Ain't a Scene, It's an Arms Race [Fall Out Boy] | Date with the Night [Yeah Yeah Yeahs] | It Hurts [Angels & Airwaves]
+The Cars :: Good Times Roll | My Best Friend's Girl | Just What I Needed | I'm in Touch with Your World | Don't Cha Stop | You're All I've Got Tonight | Bye Bye Love | Moving in Stereo | All Mixed Up
+Disturbed 01 :: Indestructible | Inside the Fire | Perfect Insanity
+Jimmy Buffett 01 :: Cheeseburger in Paradise | Margaritaville | Volcano
+Doolittle :: Debaser | Tame | I Bleed | Here Comes Your Man | Dead | Monkey Gone to Heaven | Mr. Grieves | Crackity Jones | La La Love You | No. 13 Baby | There Goes My Gun | Hey | Silver | Gouge Away
+Weezer 01 :: Dreamin' | The Greatest Man That Ever Lived | Troublemaker
+The Best of The Who (Rock Band Edition) :: Amazing Journey | Baba O'Riley | Behind Blue Eyes | Eminence Front | Going Mobile | Leaving Here | My Generation (Live at Leeds) | Real Good Looking Boy | Sea and Sand | Summertime Blues (Live at Leeds) | Who Are You | Young Man Blues (Live at Leeds)
+Nine Inch Nails 02 :: Burn | Capital G | Last
+Crüe Fest 02 :: Face Down in the Dirt [Mötley Crüe] | Rescue Me [Buckcherry] | Life Is Beautiful [Sixx:A.M.]
+Roadrunner Records 01 :: Aesthetics of Hate [Machine Head] | Clouds Over California [DevilDriver] | Constant Motion [Dream Theater] | My Curse [Killswitch Engage] | Sleepwalker [Megadeth]
+Peace Sells... but Who's Buying? :: Wake Up Dead | The Conjuring | Devil's Island | Good Mourning/Black Friday | Bad Omen | I Ain't Superstitious | My Last Words
+Moving Pictures :: Tom Sawyer (Original Version) | Red Barchetta | YYZ | Limelight (Original Version) | The Camera Eye | Witch Hunt (Part III of Fear) | Vital Signs
+Blood Sugar Sex Magik :: The Power of Equality | If You Have to Ask | Breaking the Girl | Funky Monks | Suck My Kiss | I Could Have Lied | Mellowship Slinky in B Major | The Righteous and the Wicked | Blood Sugar Sex Magik | Under the Bridge | Naked in the Rain | Apache Rose Peacock | The Greeting Song | My Lovely Man | Sir Psycho Sexy | They're Red Hot
+The Offspring 01 :: Gone Away | Pretty Fly (For a White Guy) | Self Esteem
+Dr. Feelgood :: Dr. Feelgood | Slice of Your Pie | Rattlesnake Shake | Kickstart My Heart | Without You | Same Ol' Situation (S.O.S.) | Sticky Sweet | She Goes Down | Don't Go Away Mad (Just Go Away) | Time for Change
+Nirvana 01 :: Breed | Lounge Act | On a Plain | Polly | Something in the Way | Stay Away | Territorial Pissings
+Siouxsie and the Banshees 01 :: Hong Kong Garden | Kiss Them for Me | The Killing Jar
+The Colour and the Shape :: Doll | Monkey Wrench | Hey, Johnny Park! | My Poor Brain | Wind Up | Up in Arms | My Hero | See You | Enough Space | February Stars | Walking After You | New Way Home
+Mission of Burma 01 :: Mica | That's How I Escaped My Certain Fate | That's When I Reach for My Revolver
+Century Media Girls of Metal 01 :: Forever [In This Moment] | Closer [Lacuna Coil] | Swamped [Lacuna Coil]
+The Killers 01 :: Mr. Brightside | Spaceman | Smile Like You Mean It
+Yngwie Malmsteen 01 :: Caprici Di Diablo | Damnation Game | Red Devil
+The Singles 1992-2003 :: Just a Girl | It's My Life | Hey Baby | Bathwater | Sunday Morning | Hella Good | Underneath It All | Excuse Me Mr. | Running | Spiderwebs | Simple Kind of Life | Don't Speak | Ex-Girlfriend
+Foo Fighters 01 :: This Is a Call | Times Like These | DOA
+# 2009
+Lenny Kravitz 01 :: Are You Gonna Go My Way | Freedom Train | Let Love Rule | Mr. Cab Driver
+Steve Miller Band 01 :: Space Cowboy | Take the Money and Run | The Joker
+Thin Lizzy 01 :: The Boys Are Back in Town (Live) | Cowboy Song (Live) | Jailbreak (Live)
+Jimmy Eat World 01 :: Futures | Lucky Denver Mint | Sweetness
+Texas Flood :: Love Struck Baby | Pride and Joy | Texas Flood | Tell Me | Testify | Rude Mood | Mary Had a Little Lamb | Dirty Pool | I'm Cryin' | Lenny
+Ten :: Once | Even Flow | Why Go | Black | Jeremy | Oceans | Porch | Garden | Deep | Release | Master/Slave
+Toby Keith 01 :: Beer for My Horses | I Love This Bar | She's a Hottie | Should've Been a Cowboy | Who's Your Daddy? | How Do You Like Me Now?!
+Chinese Democracy :: Chinese Democracy | Better | Street of Dreams | If the World | There Was a Time | Catcher in the Rye | Scraped | Riad N' the Bedouins | Sorry | I.R.S. | Madagascar | This I Love | Prostitute
+REO Speedwagon / Styx Tour '09 :: Ridin' the Storm Out [REO Speedwagon] | Roll with the Changes [REO Speedwagon] | Take It on the Run [REO Speedwagon] | Blue Collar Man (Long Nights) (Rock Band Re-Record) [Styx] | Renegade (Rock Band Re-Record) [Styx] | Too Much Time on My Hands (Rock Band Re-Record) [Styx] | Can't Stop Rockin' [Styx/REO Speedwagon]
+Social Distortion 01 :: Bad Luck | Ring of Fire | Story of My Life
+Alice Cooper 01 :: School's Out (Live) | I'm Eighteen (Live) | Billion Dollar Babies (Live) | Poison | Under My Wheels (Live) | Vengeance is Mine
+Iron Maiden 01 :: Aces High (Live) | 2 Minutes to Midnight | The Trooper | Wasted Years | The Number of the Beast [Original Version] | Run to the Hills [Original Version] | Can I Play with Madness | The Clairvoyant | Powerslave | Fear of the Dark (Live) | Hallowed Be Thy Name (Live) | Iron Maiden (Live)
+Evanescence 01 :: Bring Me to Life | Call Me When You're Sober | Weight of the World
+Ten Bonus Pack :: Brother | Alive (Live: Drop in the Park) | State of Love and Trust (Live: Drop in the Park)
+Kings of Leon 01 :: Crawl | Molly's Chambers | Sex on Fire
+Rancid 01 :: Last One to Die | Ruby Soho | Time Bomb
+Kiss 01 :: 100,000 Years (Live) | Deuce (Live) | Parasite (Live)
+Weezer 02 :: My Name Is Jonas | Pork and Beans | Undone - The Sweater Song
+Spinal Tap's Tap Ten :: (Funky) Sex Farm | (Listen to the) Flower People (Reggae Stylee) | America | Big Bottom | Cups and Cakes | Gimme Some Money | Heavy Duty | Hell Hole | Rock 'n' Roll Creation | Stonehenge | Tonight I'm Gonna Rock You Tonight
+Foo Fighters 02 :: All My Life | I'll Stick Around | Lonely as You
+Talking Heads 01 :: And She Was | Crosseyed and Painless | Girlfriend Is Better | Once in a Lifetime | Take Me to the River
+Backspacer :: Gonna See My Friend | Got Some | The Fixer | Johnny Guitar | Just Breathe | Amongst the Waves | Unthought Known | Supersonic | Speed of Sound | Force of Nature | The End
+Alice in Chains 01 :: A Looking in View | Check My Brain | No Excuses | Rooster | Would?
+Breaking Benjamin 01 :: I Will Not Bow | So Cold | The Diary of Jane
+Queen 01 :: Another One Bites the Dust | Crazy Little Thing Called Love | One Vision | Fat Bottomed Girls | I Want It All | I Want to Break Free | Killer Queen | Somebody to Love | Tie Your Mother Down | Under Pressure
+Wolfmother 01 :: White Unicorn | New Moon Rising | Pilgrim | Sundial | Woman
+Foo Fighters 03 :: Best of You | The Pretender | Wheels | Word Forward
+Nirvana Bleach :: About a Girl | Blew | School
+Tom Petty & the Heartbreakers Live Anthology 01 :: A Thing About You (Live) | American Girl (Live) | Even the Losers (Live) | Here Comes My Girl (Live) | Mary Jane's Last Dance (Live) | Refugee (Live)
+Nirvana 02 :: Come As You Are (Live from MTV Unplugged) | Lithium (Live at Reading) | Smells Like Teen Spirit
+Slipknot 01 :: Duality | Psychosocial | Sulfur
+Weezer 03 :: (If You're Wondering If I Want You To) I Want You To | Beverly Hills | Let It All Hang Out
+# 2010
+Blink-182 02 :: Adam's Song | First Date | I Miss You
+Alice in Chains 02 :: Grind | Heaven Beside You | Last of My Kind | We Die Young | Your Decision
+Tom Petty & the Heartbreakers Live Anthology 02 :: A Woman in Love (It's Not Me) (Live) | Breakdown (Live) | Century City (Live) | Jammin' Me (Live) | Nightwatchman (Live) | The Waiting (Live)
+Rust in Peace :: Holy Wars... The Punishment Due | Hangar 18 | Take No Prisoners | Five Magics | Poison Was the Cure | Lucretia | Tornado of Souls | Dawn Patrol | Rust In Peace... Polaris
+Otis Redding 01 :: (Sittin' on the) Dock of the Bay (Take 2) | Fa-Fa-Fa-Fa-Fa (Sad Song) | I'm Sick Y'all | I've Got Dreams to Remember | Love Man
+HIM 01 :: Heartkiller | Ode to Solitude | Wings of a Butterfly
+Disturbed 02 :: Meaning of Life | The Game | Voices
+Lady Gaga 01 :: Bad Romance | Monster | Poker Face | Just Dance
+Axis: Bold as Love :: Up From the Skies | Spanish Castle Magic | Wait Until Tomorrow | Ain't No Telling | Little Wing | If 6 Was 9 | You Got Me Floatin' | Castles Made of Sand | She's So Fine | One Rainy Wish | Little Miss Lover | Bold as Love
+Judas Priest British Steel 30th Anniversary :: Breaking the Law (Live) | Rapid Fire (Live) | Metal Gods (Live) | Grinder (Live) | United (Live) | Living After Midnight (Live) | You Don't Have to Be Old to Be Wise (Live) | The Rage (Live) | Steeler (Live)
+Grateful Dead 03 :: Beat It on Down the Line | Cumberland Blues | Scarlet Begonias | Throwing Stones | Touch of Grey | U.S. Blues
+The Great Southern Trendkill :: The Great Southern Trendkill | War Nerve | Drag the Waters | 10s | 13 Steps to Nowhere | Suicide Note Pt. II | Living Through Me (Hell's Wrath) | Floods | The Underground in America | (Reprise) Sandblasted Skin
+Spoon 01 :: Trouble Comes Running | Don't You Evah | I Turn My Camera On | Got Nuffin
+Nickelback 01 :: Burn It to the Ground | Figured You Out | Never Again | Photograph | Rockstar | This Afternoon
+Creedence Clearwater Revival 01 :: Bad Moon Rising | Born on the Bayou | Down on the Corner | Fortunate Son (Original Version) | Green River | I Heard It Through the Grapevine | Lookin' Out My Back Door | Proud Mary | Run Through the Jungle | Travelin' Band | Up Around the Bend | Who'll Stop the Rain
+The Vines 01 :: Get Out | He's a Rocker | Orange Amber | Outtathaway | Ride
+The Stooges 01 :: 1969 | I Wanna Be Your Dog | No Fun
+Juanes 01 :: A Dios le Pido | Fíjate Bien | Gotas de Agua Dulce | La Camisa Negra | Mala Gente | Yerbatero
+The Used 01 :: Blood on My Hands | Born to Quit | The Taste of Ink
+The Black Keys 01 :: Strange Times | I Got Mine | Your Touch
+Neon Trees 01 :: Animal | Sins of My Youth | 1983
+Anthrax 01 :: Among The Living | I'm the Man | Indians | Madhouse (Live) | Metal Thrashing Mad (Live)
+R.E.M. 01 :: Driver 8 | It's the End of the World as We Know It | Living Well Is the Best Revenge | Radio Free Europe | Stand | Superman | These Days | What's the Frequency, Kenneth?
+Stone Temple Pilots 01 :: Big Empty | Crackerman | Creep | Dead & Bloated | Huckleberry Crumble | Trippin' on a Hole in a Paper Heart
+Jimmy Eat World 02 :: Bleed American | My Best Theory | Pain
+The Doors Greatest Hits: Rock Band Edition :: Light My Fire | Riders on the Storm | Touch Me | Hello, I Love You | L.A. Woman | Love Her Madly | Love Me Two Times | Peace Frog | People Are Strange | Roadhouse Blues | Soul Kitchen | The Crystal Ship
+Bon Jovi: Greatest Hits: Rock Band Edition :: Bad Medicine | Blaze of Glory | Have a Nice Day | I'll Be There for You | It's My Life | Lay Your Hands On Me | Livin' on a Prayer (RB3 Version) | Runaway | Wanted Dead or Alive (RB3 Version) | We Weren't Born to Follow | Who Says You Can't Go Home | You Give Love a Bad Name (RB3 Version)
+Bee Gees 01 :: Jive Talkin' | Night Fever | Stayin' Alive | Nights on Broadway | Tragedy | You Should Be Dancing
+Lynyrd Skynyrd 01 :: Saturday Night Special | Sweet Home Alabama (Live) | Tuesday's Gone | What's Your Name?
+Billy Joel: The Hits: Rock Band Edition :: Big Shot | Captain Jack | It's Still Rock and Roll to Me | Movin' Out (Anthony's Song) | Only the Good Die Young | Piano Man | Pressure | Say Goodbye to Hollywood | The Entertainer | The Stranger | We Didn't Start the Fire | You May Be Right
+# 2011
+Johnny Cash 01 :: Cry, Cry, Cry | Don't Take Your Guns to Town | Five Feet High and Rising | Folsom Prison Blues | I Got Stripes | I Walk the Line | Tennessee Flat Top Box | The Ballad of Ira Hayes
+Linkin Park 01 :: Crawling | In the End | Numb | Somewhere I Belong | Waiting for the End | What I've Done
+Stone Sour 01 :: Made of Scars | Say You'll Haunt Me | Through Glass
+David Bowie 02 :: Blue Jean | Fame | Modern Love | Young Americans | Ziggy Stardust
+London Calling :: London Calling | Brand New Cadillac | Jimmy Jazz | Hateful | Rudie Can't Fail | Spanish Bombs | The Right Profile | Lost in the Supermarket | Clampdown | The Guns of Brixton | Wrong 'Em Boyo | Death or Glory | Koka Kola | The Card Cheat | Lover's Rock | Four Horsemen | I'm Not Down | Revolution Rock
+Pretty Hate Pack 01 :: Terrible Lie | Head Like a Hole | Sanctified | The Only Time
+Billy Joel Piano Challenge :: I Go to Extremes | Miami 2017 (Seen the Lights Go Out on Broadway) | My Life | Prelude/Angry Young Man | Scenes from an Italian Restaurant | She's Always a Woman
+Fleetwood Mac/Stevie Nicks 01 :: Dreams [Fleetwood Mac] | Gold Dust Woman [Fleetwood Mac] | Landslide [Fleetwood Mac] | Rhiannon [Fleetwood Mac] | Edge of Seventeen (Just Like the White Winged Dove) [Stevie Nicks] | Stand Back [Stevie Nicks]
+Foo Fighters 04 :: Long Road to Ruin | Rope | Stacked Actors | Walk
+Pantera 01 :: 5 Minutes Alone | Walk | Mouth for War | I'm Broken
+Bruno Mars 01 :: Grenade | Just the Way You Are | Marry You
+Rise Against 02 :: Audience of One | Help Is on the Way | The Good Left Undone
+Puddle of Mudd 01 :: Blurry | Control | She Hates Me
+3 Doors Down 01 :: Here Without You | When I'm Gone | When You're Young
+Poison 01 :: Nothin' but a Good Time | Talk Dirty to Me | Unskinny Bop
+Fall Out Boy 01 :: Dance, Dance | Sugar, We're Goin Down | Thnks fr th Mmrs
+I'm With the Chili Peppers :: By the Way | Californication | Look Around | Monarchy of Roses | Otherside | Parallel Universe | Scar Tissue | The Adventures of Rain Dance Maggie
+Cheap Trick 01 :: I Want You to Want Me (Live) | Surrender (Live) | Dream Police
+Weezer 04 :: Hash Pipe | Island in the Sun | Perfect Situation
+Slipknot 02 :: Wait and Bleed | Left Behind | Pulse of the Maggots | Snuff
+Limp Bizkit 01 :: Gold Cobra | Nookie | My Way | Re-Arranged
+Blink-182 03 :: The Party Song | Stay Together for the Kids | Up All Night
+Breaking Benjamin 02 :: Sooner or Later | Breath | Until the End
+Stevie Wonder 01 :: Superstition | Higher Ground | Living for the City | Sir Duke | I Wish
+Queen Extravaganza 02 :: Seven Seas of Rhye | Stone Cold Crazy | I'm in Love With My Car | You're My Best Friend | Long Away | Bicycle Race | Don't Stop Me Now | Radio Ga Ga | The Show Must Go On
+Rush 01 :: Fly by Night | Caravan | The Spirit of Radio (Live)
+Experience Jimi Hendrix 01 :: Long Hot Summer Night [The Jimi Hendrix Experience] | Gypsy Eyes [The Jimi Hendrix Experience] | All Along the Watchtower [The Jimi Hendrix Experience] | Voodoo Child (Slight Return) (Live) | Dolly Dagger | Freedom | Angel
+Rush '2112' :: 2112 | 2112: Overture, The Temples of Syrinx | 2112: Discovery, Presentation | 2112: Oracle: The Dream, Soliloquy, Grand Finale
+# 2012
+Hall & Oates 01 :: Private Eyes | I Can't Go for That (No Can Do) | Maneater
+Creedence Clearwater Revival 02 :: Lodi | Have You Ever Seen the Rain? | Susie Q
+Three Days Grace 01 :: The Good Life | I Hate Everything About You | Pain
+Sounds of Shinedown Pack :: Second Chance | The Crow and the Butterfly | Bully
+Evanescence 02 :: Everybody's Fool | Lithium | What You Want
+Slayer 01 :: Raining Blood | South of Heaven | Seasons in the Abyss
+Cinderella 01 :: Nobody's Fool | Don't Know What You Got (Till It's Gone) | Shelter Me
+Rage Against the Machine 01 :: Bombtrack | Killing in the Name | Sleep Now in the Fire
+Maiden Epics :: Phantom of the Opera | The Prisoner | Flight of Icarus | Rime of the Ancient Mariner | Infinite Dreams | Seventh Son of a Seventh Son
+Carrie Underwood 01 :: Before He Cheats | Cowboy Casanova | Good Girl
+Daughtry 01 :: It's Not Over | No Surprise | Crawling Back to You
+Killswitch Engage 01 :: The End of Heartache | The Arms of Sorrow | Starting Over
+The Black Keys 02 :: Tighten Up | Howlin' for You | Lonely Boy
+Linkin Park 02 :: Breaking the Habit | Shadow of the Day | New Divide | Burn It Down
+Matchbox Twenty 01 :: Bent | How Far We've Come | She's So Mean
+Green Day 03 :: Oh Love | Brain Stew / Jaded | Good Riddance (Time of Your Life) | Warning | Minority
+311 01 :: Down | Beautiful Disaster | Amber
+Chicago 01 :: Make Me Smile | Feelin' Stronger Every Day | If You Leave Me Now
+Dave Matthews Band 01 :: Ants Marching | Mercy | So Much to Say
+American Idiot :: American Idiot | Jesus of Suburbia | Holiday | Boulevard of Broken Dreams | Are We the Waiting / St. Jimmy | Give Me Novacaine / She's a Rebel | Extraordinary Girl | Letterbomb | Wake Me Up When September Ends | Homecoming | Whatsername
+Dookie :: Burnout | Having a Blast | Chump | Longview | Welcome to Paradise | Pulling Teeth | Basket Case | She | Sassafras Roots | When I Come Around | Coming Clean | Emenius Sleepus | In the End | F.O.D.
+The Black Crowes 01 :: She Talks to Angels | Remedy | Sometimes Salvation
+My Chemical Romance 01 :: Helena | Teenagers | Sing
+# 2013
+Aerosmith's Greatest Dimension :: Walk This Way | Sweet Emotion | Dream On (Live) | Legendary Child | Lover Alot | Back in the Saddle
+# 2015 and later (Rock Band 4)
+U2 Essentials 01 :: Sunday Bloody Sunday | Pride (In the Name of Love) | Where the Streets Have No Name | Desire | One | Vertigo | California (There Is No End to Love) | The Miracle (Of Joey Ramone)
+The Cranberries 01 :: Zombie | Ode to My Family | Dreams
+Hootie & the Blowfish 01 :: Hold My Hand | Only Wanna Be with You | Let Her Cry
+Avril Lavigne 01 :: Complicated | My Happy Ending | What the Hell
+Twenty One Pilots 01 :: Heathens | Ride
+Aerosmith Hits 03 :: Angel | Crazy | I Don't Want to Miss a Thing | Janie's Got a Gun | Livin' on the Edge | Rag Doll
+Band of Horses 01 :: Is There a Ghost | No One's Gonna Love You | The Funeral
+Simple Plan 01 :: Addicted | Welcome to My Life | Where I Belong [Simple Plan & State Champs feat. We the Kings]
+New Found Glory 01 :: All Downhill from Here | Greatest of All Time | My Friends Over You
+A Day to Remember 01 :: Mindreader | Paranoia | Resentment

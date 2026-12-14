@@ -89,6 +89,13 @@ if os.path.exists(elite_path):
         venues.append(dict(name=e['name'],loc=e['loc'],fame='Elite',len=7,req=e['req'],reward='No song: cash and fans only',era='Elite',type='Elite',
             cap=e['cap'],notes=e['notes'],world=True,city=cid,state=None,van=None,bus=None,
             id=re.sub(r'[^a-z0-9]+','-',(e['name']+' '+e['loc']).lower()).strip('-')))
+# pack and album tracklists (tools/pack_songs.json, made by tools/match_packs.py)
+songs_path=os.path.join(os.path.dirname(os.path.abspath(__file__)),'pack_songs.json')
+if os.path.exists(songs_path):
+    pack_songs=json.load(open(songs_path,encoding='utf-8'))
+    for v in venues:
+        if v['reward'] in pack_songs: v['songs']=pack_songs[v['reward']]
+        elif v['type'] in ('Pack','Album') and v.get('fame')!='Elite': print('WARNING: no tracklist for',v['reward'],'- run tools/match_packs.py')
 data=dict(tiers=tiers,cities=cityList,venues=venues,classes=classes,challenges=challenges)
 open('data.js','w').write('// Generated from "The Shredsheet". Do not edit by hand.\nconst DATA = '+json.dumps(data,ensure_ascii=False,indent=0)+';\n')
 assert len({v['id'] for v in venues})==len(venues),'duplicate venue id'

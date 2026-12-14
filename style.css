@@ -197,3 +197,13 @@ body.watch #tabs [data-tab="stream"] { display: none; }
 body.watch #main button:disabled { display: none; }
 body.watch #main input:disabled, body.watch #main select:disabled, body.watch #main textarea:disabled { opacity: 1; color: inherit; cursor: default; }
 .watch-msg { max-width: 560px; margin: 40px auto; text-align: center; }
+
+/* pack and album tracklists */
+.songlist { margin: 6px 0 2px; padding-left: 22px; font-size: 13px; columns: 2 260px; column-gap: 24px; }
+.songlist li { break-inside: avoid; padding: 1px 0; }
+.songlist label { display: inline-flex; gap: 6px; align-items: baseline; cursor: pointer; }
+.songlist input { margin: 0; }
+table.rewards td { vertical-align: top; }
+.songs-peek { font-size: 13px; margin: 2px 0 4px; }
+.songs-peek summary { cursor: pointer; color: var(--muted); }
+body.watch .songlist input:disabled + * { opacity: 1; }

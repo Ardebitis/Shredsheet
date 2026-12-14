@@ -1332,7 +1332,21 @@ const DATA = {
 "state": "AL",
 "van": "Gulf Coast",
 "bus": "South",
-"id": "legacy-arena-at-the-bjcc-birmingham-al"
+"id": "legacy-arena-at-the-bjcc-birmingham-al",
+"songs": [
+{
+"t": "Saturday Night Special"
+},
+{
+"t": "Sweet Home Alabama (Live)"
+},
+{
+"t": "Tuesday's Gone"
+},
+{
+"t": "What's Your Name?"
+}
+]
 },
 {
 "name": "Callaghan's Irish Social Club",
@@ -1386,7 +1400,18 @@ const DATA = {
 "state": "AL",
 "van": "Gulf Coast",
 "bus": "South",
-"id": "saenger-theatre-mobile-al"
+"id": "saenger-theatre-mobile-al",
+"songs": [
+{
+"t": "Cheeseburger in Paradise"
+},
+{
+"t": "Margaritaville"
+},
+{
+"t": "Volcano"
+}
+]
 },
 {
 "name": "Humpy's Great Alaskan Alehouse",
@@ -1494,7 +1519,18 @@ const DATA = {
 "state": "AZ",
 "van": "Southwest",
 "bus": "West",
-"id": "arizona-financial-theatre-phoenix-az"
+"id": "arizona-financial-theatre-phoenix-az",
+"songs": [
+{
+"t": "Bleed American"
+},
+{
+"t": "My Best Theory"
+},
+{
+"t": "Pain"
+}
+]
 },
 {
 "name": "Footprint Center",
@@ -1512,7 +1548,27 @@ const DATA = {
 "state": "AZ",
 "van": "Southwest",
 "bus": "West",
-"id": "footprint-center-phoenix-az"
+"id": "footprint-center-phoenix-az",
+"songs": [
+{
+"t": "School's Out (Live)"
+},
+{
+"t": "I'm Eighteen (Live)"
+},
+{
+"t": "Billion Dollar Babies (Live)"
+},
+{
+"t": "Poison"
+},
+{
+"t": "Under My Wheels (Live)"
+},
+{
+"t": "Vengeance is Mine"
+}
+]
 },
 {
 "name": "Club Congress",
@@ -1566,7 +1622,33 @@ const DATA = {
 "state": "AZ",
 "van": "Southwest",
 "bus": "West",
-"id": "tucson-arena-tucson-az"
+"id": "tucson-arena-tucson-az",
+"songs": [
+{
+"t": "Dreams",
+"a": "Fleetwood Mac"
+},
+{
+"t": "Gold Dust Woman",
+"a": "Fleetwood Mac"
+},
+{
+"t": "Landslide",
+"a": "Fleetwood Mac"
+},
+{
+"t": "Rhiannon",
+"a": "Fleetwood Mac"
+},
+{
+"t": "Edge of Seventeen (Just Like the White Winged Dove)",
+"a": "Stevie Nicks"
+},
+{
+"t": "Stand Back",
+"a": "Stevie Nicks"
+}
+]
 },
 {
 "name": "Smoke & Barrel Tavern",
@@ -1620,7 +1702,18 @@ const DATA = {
 "state": "AR",
 "van": "Mid-South",
 "bus": "South",
-"id": "walmart-amp-rogers-ar"
+"id": "walmart-amp-rogers-ar",
+"songs": [
+{
+"t": "Here Without You"
+},
+{
+"t": "When I'm Gone"
+},
+{
+"t": "When You're Young"
+}
+]
 },
 {
 "name": "White Water Tavern",
@@ -1674,7 +1767,18 @@ const DATA = {
 "state": "AR",
 "van": "Mid-South",
 "bus": "South",
-"id": "robinson-center-little-rock-ar"
+"id": "robinson-center-little-rock-ar",
+"songs": [
+{
+"t": "Everybody's Fool"
+},
+{
+"t": "Lithium"
+},
+{
+"t": "What You Want"
+}
+]
 },
 {
 "name": "Simmons Bank Arena",
@@ -1692,7 +1796,18 @@ const DATA = {
 "state": "AR",
 "van": "Mid-South",
 "bus": "South",
-"id": "simmons-bank-arena-north-little-rock-ar"
+"id": "simmons-bank-arena-north-little-rock-ar",
+"songs": [
+{
+"t": "Bring Me to Life"
+},
+{
+"t": "Call Me When You're Sober"
+},
+{
+"t": "Weight of the World"
+}
+]
 },
 {
 "name": "The Viper Room",
@@ -1764,7 +1879,33 @@ const DATA = {
 "state": "CA",
 "van": "California–Nevada",
 "bus": "West",
-"id": "greek-theatre-los-angeles-ca"
+"id": "greek-theatre-los-angeles-ca",
+"songs": [
+{
+"t": "By the Way"
+},
+{
+"t": "Californication"
+},
+{
+"t": "Look Around"
+},
+{
+"t": "Monarchy of Roses"
+},
+{
+"t": "Otherside"
+},
+{
+"t": "Parallel Universe"
+},
+{
+"t": "Scar Tissue"
+},
+{
+"t": "The Adventures of Rain Dance Maggie"
+}
+]
 },
 {
 "name": "Kia Forum",
@@ -1782,7 +1923,39 @@ const DATA = {
 "state": "CA",
 "van": "California–Nevada",
 "bus": "West",
-"id": "kia-forum-inglewood-ca"
+"id": "kia-forum-inglewood-ca",
+"songs": [
+{
+"t": "Dr. Feelgood"
+},
+{
+"t": "Slice of Your Pie"
+},
+{
+"t": "Rattlesnake Shake"
+},
+{
+"t": "Kickstart My Heart"
+},
+{
+"t": "Without You"
+},
+{
+"t": "Same Ol' Situation (S.O.S.)"
+},
+{
+"t": "Sticky Sweet"
+},
+{
+"t": "She Goes Down"
+},
+{
+"t": "Don't Go Away Mad (Just Go Away)"
+},
+{
+"t": "Time for Change"
+}
+]
 },
 {
 "name": "Hollywood Bowl",
@@ -1800,7 +1973,45 @@ const DATA = {
 "state": "CA",
 "van": "California–Nevada",
 "bus": "West",
-"id": "hollywood-bowl-los-angeles-ca"
+"id": "hollywood-bowl-los-angeles-ca",
+"songs": [
+{
+"t": "Light My Fire"
+},
+{
+"t": "Riders on the Storm"
+},
+{
+"t": "Touch Me"
+},
+{
+"t": "Hello, I Love You"
+},
+{
+"t": "L.A. Woman"
+},
+{
+"t": "Love Her Madly"
+},
+{
+"t": "Love Me Two Times"
+},
+{
+"t": "Peace Frog"
+},
+{
+"t": "People Are Strange"
+},
+{
+"t": "Roadhouse Blues"
+},
+{
+"t": "Soul Kitchen"
+},
+{
+"t": "The Crystal Ship"
+}
+]
 },
 {
 "name": "The Casbah",
@@ -1854,7 +2065,27 @@ const DATA = {
 "state": "CA",
 "van": "California–Nevada",
 "bus": "West",
-"id": "cal-coast-credit-union-open-air-theatre-san-diego-ca"
+"id": "cal-coast-credit-union-open-air-theatre-san-diego-ca",
+"songs": [
+{
+"t": "Big Empty"
+},
+{
+"t": "Crackerman"
+},
+{
+"t": "Creep"
+},
+{
+"t": "Dead & Bloated"
+},
+{
+"t": "Huckleberry Crumble"
+},
+{
+"t": "Trippin' on a Hole in a Paper Heart"
+}
+]
 },
 {
 "name": "Pechanga Arena San Diego",
@@ -1872,7 +2103,18 @@ const DATA = {
 "state": "CA",
 "van": "California–Nevada",
 "bus": "West",
-"id": "pechanga-arena-san-diego-san-diego-ca"
+"id": "pechanga-arena-san-diego-san-diego-ca",
+"songs": [
+{
+"t": "Adam's Song"
+},
+{
+"t": "First Date"
+},
+{
+"t": "I Miss You"
+}
+]
 },
 {
 "name": "Bottom of the Hill",
@@ -1944,7 +2186,27 @@ const DATA = {
 "state": "CA",
 "van": "California–Nevada",
 "bus": "West",
-"id": "bill-graham-civic-auditorium-san-francisco-ca"
+"id": "bill-graham-civic-auditorium-san-francisco-ca",
+"songs": [
+{
+"t": "Beat It on Down the Line"
+},
+{
+"t": "Cumberland Blues"
+},
+{
+"t": "Scarlet Begonias"
+},
+{
+"t": "Throwing Stones"
+},
+{
+"t": "Touch of Grey"
+},
+{
+"t": "U.S. Blues"
+}
+]
 },
 {
 "name": "Chase Center",
@@ -1962,7 +2224,51 @@ const DATA = {
 "state": "CA",
 "van": "California–Nevada",
 "bus": "West",
-"id": "chase-center-san-francisco-ca"
+"id": "chase-center-san-francisco-ca",
+"songs": [
+{
+"t": "Burnout"
+},
+{
+"t": "Having a Blast"
+},
+{
+"t": "Chump"
+},
+{
+"t": "Longview"
+},
+{
+"t": "Welcome to Paradise"
+},
+{
+"t": "Pulling Teeth"
+},
+{
+"t": "Basket Case"
+},
+{
+"t": "She"
+},
+{
+"t": "Sassafras Roots"
+},
+{
+"t": "When I Come Around"
+},
+{
+"t": "Coming Clean"
+},
+{
+"t": "Emenius Sleepus"
+},
+{
+"t": "In the End"
+},
+{
+"t": "F.O.D."
+}
+]
 },
 {
 "name": "The Black Sheep",
@@ -2016,7 +2322,21 @@ const DATA = {
 "state": "CO",
 "van": "Rockies",
 "bus": "West",
-"id": "ford-amphitheater-colorado-springs-co"
+"id": "ford-amphitheater-colorado-springs-co",
+"songs": [
+{
+"t": "Breaking the Habit"
+},
+{
+"t": "Shadow of the Day"
+},
+{
+"t": "New Divide"
+},
+{
+"t": "Burn It Down"
+}
+]
 },
 {
 "name": "Larimer Lounge",
@@ -2070,7 +2390,18 @@ const DATA = {
 "state": "CO",
 "van": "Rockies",
 "bus": "West",
-"id": "mission-ballroom-denver-co"
+"id": "mission-ballroom-denver-co",
+"songs": [
+{
+"t": "Bombtrack"
+},
+{
+"t": "Killing in the Name"
+},
+{
+"t": "Sleep Now in the Fire"
+}
+]
 },
 {
 "name": "Red Rocks Amphitheatre",
@@ -2088,7 +2419,45 @@ const DATA = {
 "state": "CO",
 "van": "Rockies",
 "bus": "West",
-"id": "red-rocks-amphitheatre-morrison-co"
+"id": "red-rocks-amphitheatre-morrison-co",
+"songs": [
+{
+"t": "Bad Moon Rising"
+},
+{
+"t": "Born on the Bayou"
+},
+{
+"t": "Down on the Corner"
+},
+{
+"t": "Fortunate Son (Original Version)"
+},
+{
+"t": "Green River"
+},
+{
+"t": "I Heard It Through the Grapevine"
+},
+{
+"t": "Lookin' Out My Back Door"
+},
+{
+"t": "Proud Mary"
+},
+{
+"t": "Run Through the Jungle"
+},
+{
+"t": "Travelin' Band"
+},
+{
+"t": "Up Around the Bend"
+},
+{
+"t": "Who'll Stop the Rain"
+}
+]
 },
 {
 "name": "Ball Arena",
@@ -2106,7 +2475,18 @@ const DATA = {
 "state": "CO",
 "van": "Rockies",
 "bus": "West",
-"id": "ball-arena-denver-co"
+"id": "ball-arena-denver-co",
+"songs": [
+{
+"t": "My Name Is Jonas"
+},
+{
+"t": "Pork and Beans"
+},
+{
+"t": "Undone - The Sweater Song"
+}
+]
 },
 {
 "name": "Cafe Nine",
@@ -2160,7 +2540,18 @@ const DATA = {
 "state": "CT",
 "van": "New England",
 "bus": "East",
-"id": "westville-music-bowl-new-haven-ct"
+"id": "westville-music-bowl-new-haven-ct",
+"songs": [
+{
+"t": "Futures"
+},
+{
+"t": "Lucky Denver Mint"
+},
+{
+"t": "Sweetness"
+}
+]
 },
 {
 "name": "Mohegan Sun Arena",
@@ -2178,7 +2569,36 @@ const DATA = {
 "state": "CT",
 "van": "New England",
 "bus": "East",
-"id": "mohegan-sun-arena-uncasville-ct"
+"id": "mohegan-sun-arena-uncasville-ct",
+"songs": [
+{
+"t": "Good Times Roll"
+},
+{
+"t": "My Best Friend's Girl"
+},
+{
+"t": "Just What I Needed"
+},
+{
+"t": "I'm in Touch with Your World"
+},
+{
+"t": "Don't Cha Stop"
+},
+{
+"t": "You're All I've Got Tonight"
+},
+{
+"t": "Bye Bye Love"
+},
+{
+"t": "Moving in Stereo"
+},
+{
+"t": "All Mixed Up"
+}
+]
 },
 {
 "name": "Oddity Bar",
@@ -2232,7 +2652,27 @@ const DATA = {
 "state": "DE",
 "van": "Mid-Atlantic",
 "bus": "East",
-"id": "the-grand-opera-house-wilmington-de"
+"id": "the-grand-opera-house-wilmington-de",
+"songs": [
+{
+"t": "A Thing About You (Live)"
+},
+{
+"t": "American Girl (Live)"
+},
+{
+"t": "Even the Losers (Live)"
+},
+{
+"t": "Here Comes My Girl (Live)"
+},
+{
+"t": "Mary Jane's Last Dance (Live)"
+},
+{
+"t": "Refugee (Live)"
+}
+]
 },
 {
 "name": "DC9 Nightclub",
@@ -2304,7 +2744,18 @@ const DATA = {
 "state": "DC",
 "van": "Mid-Atlantic",
 "bus": "East",
-"id": "the-anthem-washington-dc"
+"id": "the-anthem-washington-dc",
+"songs": [
+{
+"t": "All My Life"
+},
+{
+"t": "I'll Stick Around"
+},
+{
+"t": "Lonely as You"
+}
+]
 },
 {
 "name": "Capital One Arena",
@@ -2322,7 +2773,45 @@ const DATA = {
 "state": "DC",
 "van": "Mid-Atlantic",
 "bus": "East",
-"id": "capital-one-arena-washington-dc"
+"id": "capital-one-arena-washington-dc",
+"songs": [
+{
+"t": "Doll"
+},
+{
+"t": "Monkey Wrench"
+},
+{
+"t": "Hey, Johnny Park!"
+},
+{
+"t": "My Poor Brain"
+},
+{
+"t": "Wind Up"
+},
+{
+"t": "Up in Arms"
+},
+{
+"t": "My Hero"
+},
+{
+"t": "See You"
+},
+{
+"t": "Enough Space"
+},
+{
+"t": "February Stars"
+},
+{
+"t": "Walking After You"
+},
+{
+"t": "New Way Home"
+}
+]
 },
 {
 "name": "Jack Rabbits",
@@ -2376,7 +2865,18 @@ const DATA = {
 "state": "FL",
 "van": "Gulf Coast",
 "bus": "South",
-"id": "daily-s-place-jacksonville-fl"
+"id": "daily-s-place-jacksonville-fl",
+"songs": [
+{
+"t": "Second Chance"
+},
+{
+"t": "The Crow and the Butterfly"
+},
+{
+"t": "Bully"
+}
+]
 },
 {
 "name": "VyStar Veterans Memorial Arena",
@@ -2394,7 +2894,21 @@ const DATA = {
 "state": "FL",
 "van": "Gulf Coast",
 "bus": "South",
-"id": "vystar-veterans-memorial-arena-jacksonville-fl"
+"id": "vystar-veterans-memorial-arena-jacksonville-fl",
+"songs": [
+{
+"t": "Gold Cobra"
+},
+{
+"t": "Nookie"
+},
+{
+"t": "My Way"
+},
+{
+"t": "Re-Arranged"
+}
+]
 },
 {
 "name": "Churchill's Pub",
@@ -2448,7 +2962,27 @@ const DATA = {
 "state": "FL",
 "van": "Gulf Coast",
 "bus": "South",
-"id": "the-fillmore-miami-beach-miami-beach-fl"
+"id": "the-fillmore-miami-beach-miami-beach-fl",
+"songs": [
+{
+"t": "Jive Talkin'"
+},
+{
+"t": "Night Fever"
+},
+{
+"t": "Stayin' Alive"
+},
+{
+"t": "Nights on Broadway"
+},
+{
+"t": "Tragedy"
+},
+{
+"t": "You Should Be Dancing"
+}
+]
 },
 {
 "name": "Kaseya Center",
@@ -2466,7 +3000,18 @@ const DATA = {
 "state": "FL",
 "van": "Gulf Coast",
 "bus": "South",
-"id": "kaseya-center-miami-fl"
+"id": "kaseya-center-miami-fl",
+"songs": [
+{
+"t": "All Downhill from Here"
+},
+{
+"t": "Greatest of All Time"
+},
+{
+"t": "My Friends Over You"
+}
+]
 },
 {
 "name": "Will's Pub",
@@ -2520,7 +3065,18 @@ const DATA = {
 "state": "FL",
 "van": "Gulf Coast",
 "bus": "South",
-"id": "hard-rock-live-orlando-orlando-fl"
+"id": "hard-rock-live-orlando-orlando-fl",
+"songs": [
+{
+"t": "Bent"
+},
+{
+"t": "How Far We've Come"
+},
+{
+"t": "She's So Mean"
+}
+]
 },
 {
 "name": "Kia Center",
@@ -2538,7 +3094,18 @@ const DATA = {
 "state": "FL",
 "van": "Gulf Coast",
 "bus": "South",
-"id": "kia-center-orlando-fl"
+"id": "kia-center-orlando-fl",
+"songs": [
+{
+"t": "Mindreader"
+},
+{
+"t": "Paranoia"
+},
+{
+"t": "Resentment"
+}
+]
 },
 {
 "name": "Flicker Theatre & Bar",
@@ -2610,7 +3177,33 @@ const DATA = {
 "state": "GA",
 "van": "Southeast Atlantic",
 "bus": "South",
-"id": "the-classic-center-theatre-athens-ga"
+"id": "the-classic-center-theatre-athens-ga",
+"songs": [
+{
+"t": "Driver 8"
+},
+{
+"t": "It's the End of the World as We Know It"
+},
+{
+"t": "Living Well Is the Best Revenge"
+},
+{
+"t": "Radio Free Europe"
+},
+{
+"t": "Stand"
+},
+{
+"t": "Superman"
+},
+{
+"t": "These Days"
+},
+{
+"t": "What's the Frequency, Kenneth?"
+}
+]
 },
 {
 "name": "The EARL",
@@ -2664,7 +3257,18 @@ const DATA = {
 "state": "GA",
 "van": "Southeast Atlantic",
 "bus": "South",
-"id": "the-tabernacle-atlanta-ga"
+"id": "the-tabernacle-atlanta-ga",
+"songs": [
+{
+"t": "She Talks to Angels"
+},
+{
+"t": "Remedy"
+},
+{
+"t": "Sometimes Salvation"
+}
+]
 },
 {
 "name": "State Farm Arena",
@@ -2736,7 +3340,18 @@ const DATA = {
 "state": "HI",
 "van": null,
 "bus": null,
-"id": "waikiki-shell-honolulu-hi"
+"id": "waikiki-shell-honolulu-hi",
+"songs": [
+{
+"t": "Grenade"
+},
+{
+"t": "Just the Way You Are"
+},
+{
+"t": "Marry You"
+}
+]
 },
 {
 "name": "Neal S. Blaisdell Arena",
@@ -2808,7 +3423,27 @@ const DATA = {
 "state": "ID",
 "van": "Pacific Northwest",
 "bus": "West",
-"id": "morrison-center-boise-id"
+"id": "morrison-center-boise-id",
+"songs": [
+{
+"t": "A Woman in Love (It's Not Me) (Live)"
+},
+{
+"t": "Breakdown (Live)"
+},
+{
+"t": "Century City (Live)"
+},
+{
+"t": "Jammin' Me (Live)"
+},
+{
+"t": "Nightwatchman (Live)"
+},
+{
+"t": "The Waiting (Live)"
+}
+]
 },
 {
 "name": "ExtraMile Arena",
@@ -2826,7 +3461,21 @@ const DATA = {
 "state": "ID",
 "van": "Pacific Northwest",
 "bus": "West",
-"id": "extramile-arena-boise-id"
+"id": "extramile-arena-boise-id",
+"songs": [
+{
+"t": "Best of You"
+},
+{
+"t": "The Pretender"
+},
+{
+"t": "Wheels"
+},
+{
+"t": "Word Forward"
+}
+]
 },
 {
 "name": "The Empty Bottle",
@@ -2916,7 +3565,18 @@ const DATA = {
 "state": "IL",
 "van": "Western Great Lakes",
 "bus": "Midwest",
-"id": "aragon-ballroom-chicago-il"
+"id": "aragon-ballroom-chicago-il",
+"songs": [
+{
+"t": "Meaning of Life"
+},
+{
+"t": "The Game"
+},
+{
+"t": "Voices"
+}
+]
 },
 {
 "name": "The Chicago Theatre",
@@ -2934,7 +3594,18 @@ const DATA = {
 "state": "IL",
 "van": "Western Great Lakes",
 "bus": "Midwest",
-"id": "the-chicago-theatre-chicago-il"
+"id": "the-chicago-theatre-chicago-il",
+"songs": [
+{
+"t": "Make Me Smile"
+},
+{
+"t": "Feelin' Stronger Every Day"
+},
+{
+"t": "If You Leave Me Now"
+}
+]
 },
 {
 "name": "United Center",
@@ -2952,7 +3623,18 @@ const DATA = {
 "state": "IL",
 "van": "Western Great Lakes",
 "bus": "Midwest",
-"id": "united-center-chicago-il"
+"id": "united-center-chicago-il",
+"songs": [
+{
+"t": "Dance, Dance"
+},
+{
+"t": "Sugar, We're Goin Down"
+},
+{
+"t": "Thnks fr th Mmrs"
+}
+]
 },
 {
 "name": "Wrigley Field",
@@ -2970,7 +3652,18 @@ const DATA = {
 "state": "IL",
 "van": "Western Great Lakes",
 "bus": "Midwest",
-"id": "wrigley-field-chicago-il"
+"id": "wrigley-field-chicago-il",
+"songs": [
+{
+"t": "Audience of One"
+},
+{
+"t": "Help Is on the Way"
+},
+{
+"t": "The Good Left Undone"
+}
+]
 },
 {
 "name": "The Brass Rail",
@@ -3024,7 +3717,18 @@ const DATA = {
 "state": "IN",
 "van": "Western Great Lakes",
 "bus": "Midwest",
-"id": "embassy-theatre-fort-wayne-in"
+"id": "embassy-theatre-fort-wayne-in",
+"songs": [
+{
+"t": "Don't Look Back in Anger"
+},
+{
+"t": "Live Forever"
+},
+{
+"t": "Wonderwall"
+}
+]
 },
 {
 "name": "Allen County War Memorial Coliseum",
@@ -3042,7 +3746,18 @@ const DATA = {
 "state": "IN",
 "van": "Western Great Lakes",
 "bus": "Midwest",
-"id": "allen-county-war-memorial-coliseum-fort-wayne-in"
+"id": "allen-county-war-memorial-coliseum-fort-wayne-in",
+"songs": [
+{
+"t": "Ride the Lightning"
+},
+{
+"t": "Blackened"
+},
+{
+"t": "...And Justice for All"
+}
+]
 },
 {
 "name": "The Melody Inn",
@@ -3096,7 +3811,51 @@ const DATA = {
 "state": "IN",
 "van": "Western Great Lakes",
 "bus": "Midwest",
-"id": "old-national-centre-indianapolis-in"
+"id": "old-national-centre-indianapolis-in",
+"songs": [
+{
+"t": "Debaser"
+},
+{
+"t": "Tame"
+},
+{
+"t": "I Bleed"
+},
+{
+"t": "Here Comes Your Man"
+},
+{
+"t": "Dead"
+},
+{
+"t": "Monkey Gone to Heaven"
+},
+{
+"t": "Mr. Grieves"
+},
+{
+"t": "Crackity Jones"
+},
+{
+"t": "La La Love You"
+},
+{
+"t": "No. 13 Baby"
+},
+{
+"t": "There Goes My Gun"
+},
+{
+"t": "Hey"
+},
+{
+"t": "Silver"
+},
+{
+"t": "Gouge Away"
+}
+]
 },
 {
 "name": "Gainbridge Fieldhouse",
@@ -3114,7 +3873,48 @@ const DATA = {
 "state": "IN",
 "van": "Western Great Lakes",
 "bus": "Midwest",
-"id": "gainbridge-fieldhouse-indianapolis-in"
+"id": "gainbridge-fieldhouse-indianapolis-in",
+"songs": [
+{
+"t": "Chinese Democracy"
+},
+{
+"t": "Better"
+},
+{
+"t": "Street of Dreams"
+},
+{
+"t": "If the World"
+},
+{
+"t": "There Was a Time"
+},
+{
+"t": "Catcher in the Rye"
+},
+{
+"t": "Scraped"
+},
+{
+"t": "Riad N' the Bedouins"
+},
+{
+"t": "Sorry"
+},
+{
+"t": "I.R.S."
+},
+{
+"t": "Madagascar"
+},
+{
+"t": "This I Love"
+},
+{
+"t": "Prostitute"
+}
+]
 },
 {
 "name": "Vaudeville Mews",
@@ -3186,7 +3986,18 @@ const DATA = {
 "state": "IA",
 "van": "Northern Plains",
 "bus": "Midwest",
-"id": "des-moines-civic-center-des-moines-ia"
+"id": "des-moines-civic-center-des-moines-ia",
+"songs": [
+{
+"t": "Made of Scars"
+},
+{
+"t": "Say You'll Haunt Me"
+},
+{
+"t": "Through Glass"
+}
+]
 },
 {
 "name": "Wells Fargo Arena",
@@ -3204,7 +4015,18 @@ const DATA = {
 "state": "IA",
 "van": "Northern Plains",
 "bus": "Midwest",
-"id": "wells-fargo-arena-des-moines-ia"
+"id": "wells-fargo-arena-des-moines-ia",
+"songs": [
+{
+"t": "Duality"
+},
+{
+"t": "Psychosocial"
+},
+{
+"t": "Sulfur"
+}
+]
 },
 {
 "name": "Iowa State Fair Grandstand",
@@ -3222,7 +4044,21 @@ const DATA = {
 "state": "IA",
 "van": "Northern Plains",
 "bus": "Midwest",
-"id": "iowa-state-fair-grandstand-des-moines-ia"
+"id": "iowa-state-fair-grandstand-des-moines-ia",
+"songs": [
+{
+"t": "Wait and Bleed"
+},
+{
+"t": "Left Behind"
+},
+{
+"t": "Pulse of the Maggots"
+},
+{
+"t": "Snuff"
+}
+]
 },
 {
 "name": "The Bottleneck",
@@ -3348,7 +4184,18 @@ const DATA = {
 "state": "KS",
 "van": "Central Plains",
 "bus": "Midwest",
-"id": "intrust-bank-arena-wichita-ks"
+"id": "intrust-bank-arena-wichita-ks",
+"songs": [
+{
+"t": "Blurry"
+},
+{
+"t": "Control"
+},
+{
+"t": "She Hates Me"
+}
+]
 },
 {
 "name": "The Burl",
@@ -3420,7 +4267,27 @@ const DATA = {
 "state": "KY",
 "van": "Appalachia",
 "bus": "East",
-"id": "rupp-arena-lexington-ky"
+"id": "rupp-arena-lexington-ky",
+"songs": [
+{
+"t": "China Cat Sunflower"
+},
+{
+"t": "Casey Jones"
+},
+{
+"t": "Sugar Magnolia"
+},
+{
+"t": "Truckin'"
+},
+{
+"t": "Franklin's Tower"
+},
+{
+"t": "I Need a Miracle"
+}
+]
 },
 {
 "name": "Zanzabar",
@@ -3492,7 +4359,57 @@ const DATA = {
 "state": "KY",
 "van": "Appalachia",
 "bus": "East",
-"id": "kfc-yum-center-louisville-ky"
+"id": "kfc-yum-center-louisville-ky",
+"songs": [
+{
+"t": "The Power of Equality"
+},
+{
+"t": "If You Have to Ask"
+},
+{
+"t": "Breaking the Girl"
+},
+{
+"t": "Funky Monks"
+},
+{
+"t": "Suck My Kiss"
+},
+{
+"t": "I Could Have Lied"
+},
+{
+"t": "Mellowship Slinky in B Major"
+},
+{
+"t": "The Righteous and the Wicked"
+},
+{
+"t": "Blood Sugar Sex Magik"
+},
+{
+"t": "Under the Bridge"
+},
+{
+"t": "Naked in the Rain"
+},
+{
+"t": "Apache Rose Peacock"
+},
+{
+"t": "The Greeting Song"
+},
+{
+"t": "My Lovely Man"
+},
+{
+"t": "Sir Psycho Sexy"
+},
+{
+"t": "They're Red Hot"
+}
+]
 },
 {
 "name": "Chelsea's Live",
@@ -3564,7 +4481,48 @@ const DATA = {
 "state": "LA",
 "van": "Texas Gulf",
 "bus": "South",
-"id": "raising-cane-s-river-center-arena-baton-rouge-la"
+"id": "raising-cane-s-river-center-arena-baton-rouge-la",
+"songs": [
+{
+"t": "Just a Girl"
+},
+{
+"t": "It's My Life"
+},
+{
+"t": "Hey Baby"
+},
+{
+"t": "Bathwater"
+},
+{
+"t": "Sunday Morning"
+},
+{
+"t": "Hella Good"
+},
+{
+"t": "Underneath It All"
+},
+{
+"t": "Excuse Me Mr."
+},
+{
+"t": "Running"
+},
+{
+"t": "Spiderwebs"
+},
+{
+"t": "Simple Kind of Life"
+},
+{
+"t": "Don't Speak"
+},
+{
+"t": "Ex-Girlfriend"
+}
+]
 },
 {
 "name": "d.b.a.",
@@ -3636,7 +4594,30 @@ const DATA = {
 "state": "LA",
 "van": "Texas Gulf",
 "bus": "South",
-"id": "smoothie-king-center-new-orleans-la"
+"id": "smoothie-king-center-new-orleans-la",
+"songs": [
+{
+"t": "Wake Up Dead"
+},
+{
+"t": "The Conjuring"
+},
+{
+"t": "Devil's Island"
+},
+{
+"t": "Good Mourning/Black Friday"
+},
+{
+"t": "Bad Omen"
+},
+{
+"t": "I Ain't Superstitious"
+},
+{
+"t": "My Last Words"
+}
+]
 },
 {
 "name": "Geno's Rock Club",
@@ -3690,7 +4671,18 @@ const DATA = {
 "state": "ME",
 "van": "New England",
 "bus": "East",
-"id": "thompson-s-point-portland-me"
+"id": "thompson-s-point-portland-me",
+"songs": [
+{
+"t": "Is There a Ghost"
+},
+{
+"t": "No One's Gonna Love You"
+},
+{
+"t": "The Funeral"
+}
+]
 },
 {
 "name": "Ottobar",
@@ -3816,7 +4808,21 @@ const DATA = {
 "state": "MD",
 "van": "Mid-Atlantic",
 "bus": "East",
-"id": "cfg-bank-arena-baltimore-md"
+"id": "cfg-bank-arena-baltimore-md",
+"songs": [
+{
+"t": "This Ain't a Scene, It's an Arms Race",
+"a": "Fall Out Boy"
+},
+{
+"t": "Date with the Night",
+"a": "Yeah Yeah Yeahs"
+},
+{
+"t": "It Hurts",
+"a": "Angels & Airwaves"
+}
+]
 },
 {
 "name": "The Middle East (Upstairs)",
@@ -3870,7 +4876,18 @@ const DATA = {
 "state": "MA",
 "van": "New England",
 "bus": "East",
-"id": "house-of-blues-boston-boston-ma"
+"id": "house-of-blues-boston-boston-ma",
+"songs": [
+{
+"t": "Mica"
+},
+{
+"t": "That's How I Escaped My Certain Fate"
+},
+{
+"t": "That's When I Reach for My Revolver"
+}
+]
 },
 {
 "name": "TD Garden",
@@ -3888,7 +4905,27 @@ const DATA = {
 "state": "MA",
 "van": "New England",
 "bus": "East",
-"id": "td-garden-boston-ma"
+"id": "td-garden-boston-ma",
+"songs": [
+{
+"t": "Walk This Way"
+},
+{
+"t": "Sweet Emotion"
+},
+{
+"t": "Dream On (Live)"
+},
+{
+"t": "Legendary Child"
+},
+{
+"t": "Lover Alot"
+},
+{
+"t": "Back in the Saddle"
+}
+]
 },
 {
 "name": "Fenway Park",
@@ -3906,7 +4943,27 @@ const DATA = {
 "state": "MA",
 "van": "New England",
 "bus": "East",
-"id": "fenway-park-boston-ma"
+"id": "fenway-park-boston-ma",
+"songs": [
+{
+"t": "Angel"
+},
+{
+"t": "Crazy"
+},
+{
+"t": "I Don't Want to Miss a Thing"
+},
+{
+"t": "Janie's Got a Gun"
+},
+{
+"t": "Livin' on the Edge"
+},
+{
+"t": "Rag Doll"
+}
+]
 },
 {
 "name": "Ralph's Rock Diner",
@@ -3978,7 +5035,18 @@ const DATA = {
 "state": "MA",
 "van": "New England",
 "bus": "East",
-"id": "dcu-center-worcester-ma"
+"id": "dcu-center-worcester-ma",
+"songs": [
+{
+"t": "The End of Heartache"
+},
+{
+"t": "The Arms of Sorrow"
+},
+{
+"t": "Starting Over"
+}
+]
 },
 {
 "name": "PJ's Lager House",
@@ -4050,7 +5118,24 @@ const DATA = {
 "state": "MI",
 "van": "Eastern Great Lakes",
 "bus": "Midwest",
-"id": "fox-theatre-detroit-mi"
+"id": "fox-theatre-detroit-mi",
+"songs": [
+{
+"t": "Superstition"
+},
+{
+"t": "Higher Ground"
+},
+{
+"t": "Living for the City"
+},
+{
+"t": "Sir Duke"
+},
+{
+"t": "I Wish"
+}
+]
 },
 {
 "name": "Little Caesars Arena",
@@ -4068,7 +5153,18 @@ const DATA = {
 "state": "MI",
 "van": "Eastern Great Lakes",
 "bus": "Midwest",
-"id": "little-caesars-arena-detroit-mi"
+"id": "little-caesars-arena-detroit-mi",
+"songs": [
+{
+"t": "1969"
+},
+{
+"t": "I Wanna Be Your Dog"
+},
+{
+"t": "No Fun"
+}
+]
 },
 {
 "name": "The Pyramid Scheme",
@@ -4140,7 +5236,45 @@ const DATA = {
 "state": "MI",
 "van": "Eastern Great Lakes",
 "bus": "Midwest",
-"id": "van-andel-arena-grand-rapids-mi"
+"id": "van-andel-arena-grand-rapids-mi",
+"songs": [
+{
+"t": "Amazing Journey"
+},
+{
+"t": "Baba O'Riley"
+},
+{
+"t": "Behind Blue Eyes"
+},
+{
+"t": "Eminence Front"
+},
+{
+"t": "Going Mobile"
+},
+{
+"t": "Leaving Here"
+},
+{
+"t": "My Generation (Live at Leeds)"
+},
+{
+"t": "Real Good Looking Boy"
+},
+{
+"t": "Sea and Sand"
+},
+{
+"t": "Summertime Blues (Live at Leeds)"
+},
+{
+"t": "Who Are You"
+},
+{
+"t": "Young Man Blues (Live at Leeds)"
+}
+]
 },
 {
 "name": "Red Herring Lounge",
@@ -4266,7 +5400,18 @@ const DATA = {
 "state": "MN",
 "van": "Northern Plains",
 "bus": "Midwest",
-"id": "target-center-minneapolis-mn"
+"id": "target-center-minneapolis-mn",
+"songs": [
+{
+"t": "Dreamin'"
+},
+{
+"t": "The Greatest Man That Ever Lived"
+},
+{
+"t": "Troublemaker"
+}
+]
 },
 {
 "name": "The Blind Tiger",
@@ -4338,7 +5483,21 @@ const DATA = {
 "state": "MS",
 "van": "Mid-South",
 "bus": "South",
-"id": "mississippi-coast-coliseum-biloxi-ms"
+"id": "mississippi-coast-coliseum-biloxi-ms",
+"songs": [
+{
+"t": "Face Down in the Dirt",
+"a": "Mötley Crüe"
+},
+{
+"t": "Rescue Me",
+"a": "Buckcherry"
+},
+{
+"t": "Life Is Beautiful",
+"a": "Sixx:A.M."
+}
+]
 },
 {
 "name": "The Hideaway",
@@ -4410,7 +5569,18 @@ const DATA = {
 "state": "MS",
 "van": "Mid-South",
 "bus": "South",
-"id": "mississippi-coliseum-jackson-ms"
+"id": "mississippi-coliseum-jackson-ms",
+"songs": [
+{
+"t": "Gone Away"
+},
+{
+"t": "Pretty Fly (For a White Guy)"
+},
+{
+"t": "Self Esteem"
+}
+]
 },
 {
 "name": "recordBar",
@@ -4464,7 +5634,18 @@ const DATA = {
 "state": "MO",
 "van": "Central Plains",
 "bus": "Midwest",
-"id": "starlight-theatre-kansas-city-mo"
+"id": "starlight-theatre-kansas-city-mo",
+"songs": [
+{
+"t": "Can't Stand Losing You"
+},
+{
+"t": "Synchronicity II"
+},
+{
+"t": "Roxanne"
+}
+]
 },
 {
 "name": "T-Mobile Center",
@@ -4482,7 +5663,18 @@ const DATA = {
 "state": "MO",
 "van": "Central Plains",
 "bus": "Midwest",
-"id": "t-mobile-center-kansas-city-mo"
+"id": "t-mobile-center-kansas-city-mo",
+"songs": [
+{
+"t": "Indestructible"
+},
+{
+"t": "Inside the Fire"
+},
+{
+"t": "Perfect Insanity"
+}
+]
 },
 {
 "name": "Blueberry Hill – The Duck Room",
@@ -4554,7 +5746,18 @@ const DATA = {
 "state": "MO",
 "van": "Central Plains",
 "bus": "Midwest",
-"id": "enterprise-center-st-louis-mo"
+"id": "enterprise-center-st-louis-mo",
+"songs": [
+{
+"t": "Heroes (Cover Version)"
+},
+{
+"t": "Moonage Daydream"
+},
+{
+"t": "Queen Bitch (Cover Version)"
+}
+]
 },
 {
 "name": "The Pub Station Taproom",
@@ -4626,7 +5829,42 @@ const DATA = {
 "state": "MT",
 "van": "Rockies",
 "bus": "West",
-"id": "first-interstate-arena-at-metrapark-billings-mt"
+"id": "first-interstate-arena-at-metrapark-billings-mt",
+"songs": [
+{
+"t": "Gonna See My Friend"
+},
+{
+"t": "Got Some"
+},
+{
+"t": "The Fixer"
+},
+{
+"t": "Johnny Guitar"
+},
+{
+"t": "Just Breathe"
+},
+{
+"t": "Amongst the Waves"
+},
+{
+"t": "Unthought Known"
+},
+{
+"t": "Supersonic"
+},
+{
+"t": "Speed of Sound"
+},
+{
+"t": "Force of Nature"
+},
+{
+"t": "The End"
+}
+]
 },
 {
 "name": "Top Hat Lounge",
@@ -4680,7 +5918,18 @@ const DATA = {
 "state": "MT",
 "van": "Rockies",
 "bus": "West",
-"id": "kettlehouse-amphitheater-bonner-mt"
+"id": "kettlehouse-amphitheater-bonner-mt",
+"songs": [
+{
+"t": "About a Girl"
+},
+{
+"t": "Blew"
+},
+{
+"t": "School"
+}
+]
 },
 {
 "name": "Duffy's Tavern",
@@ -4752,7 +6001,18 @@ const DATA = {
 "state": "NE",
 "van": "Central Plains",
 "bus": "Midwest",
-"id": "pinnacle-bank-arena-lincoln-ne"
+"id": "pinnacle-bank-arena-lincoln-ne",
+"songs": [
+{
+"t": "N.I.B. (Cover Version)"
+},
+{
+"t": "Sweet Leaf (Cover Version)"
+},
+{
+"t": "War Pigs (Cover Version)"
+}
+]
 },
 {
 "name": "The Waiting Room",
@@ -4806,7 +6066,18 @@ const DATA = {
 "state": "NE",
 "van": "Central Plains",
 "bus": "Midwest",
-"id": "steelhouse-omaha-omaha-ne"
+"id": "steelhouse-omaha-omaha-ne",
+"songs": [
+{
+"t": "Down"
+},
+{
+"t": "Beautiful Disaster"
+},
+{
+"t": "Amber"
+}
+]
 },
 {
 "name": "CHI Health Center",
@@ -4824,7 +6095,30 @@ const DATA = {
 "state": "NE",
 "van": "Central Plains",
 "bus": "Midwest",
-"id": "chi-health-center-omaha-ne"
+"id": "chi-health-center-omaha-ne",
+"songs": [
+{
+"t": "Breed"
+},
+{
+"t": "Lounge Act"
+},
+{
+"t": "On a Plain"
+},
+{
+"t": "Polly"
+},
+{
+"t": "Something in the Way"
+},
+{
+"t": "Stay Away"
+},
+{
+"t": "Territorial Pissings"
+}
+]
 },
 {
 "name": "Double Down Saloon",
@@ -4914,7 +6208,18 @@ const DATA = {
 "state": "NV",
 "van": "California–Nevada",
 "bus": "West",
-"id": "dolby-live-las-vegas-nv"
+"id": "dolby-live-las-vegas-nv",
+"songs": [
+{
+"t": "Mr. Brightside"
+},
+{
+"t": "Spaceman"
+},
+{
+"t": "Smile Like You Mean It"
+}
+]
 },
 {
 "name": "The Colosseum at Caesars Palace",
@@ -4932,7 +6237,27 @@ const DATA = {
 "state": "NV",
 "van": "California–Nevada",
 "bus": "West",
-"id": "the-colosseum-at-caesars-palace-las-vegas-nv"
+"id": "the-colosseum-at-caesars-palace-las-vegas-nv",
+"songs": [
+{
+"t": "Peace of Mind"
+},
+{
+"t": "More Than a Feeling"
+},
+{
+"t": "Smokin'"
+},
+{
+"t": "Rock and Roll Band"
+},
+{
+"t": "Something About You"
+},
+{
+"t": "Hitch a Ride"
+}
+]
 },
 {
 "name": "Sphere",
@@ -4950,7 +6275,30 @@ const DATA = {
 "state": "NV",
 "van": "California–Nevada",
 "bus": "West",
-"id": "sphere-las-vegas-nv"
+"id": "sphere-las-vegas-nv",
+"songs": [
+{
+"t": "Tom Sawyer (Original Version)"
+},
+{
+"t": "Red Barchetta"
+},
+{
+"t": "YYZ"
+},
+{
+"t": "Limelight (Original Version)"
+},
+{
+"t": "The Camera Eye"
+},
+{
+"t": "Witch Hunt (Part III of Fear)"
+},
+{
+"t": "Vital Signs"
+}
+]
 },
 {
 "name": "T-Mobile Arena",
@@ -4968,7 +6316,36 @@ const DATA = {
 "state": "NV",
 "van": "California–Nevada",
 "bus": "West",
-"id": "t-mobile-arena-las-vegas-nv"
+"id": "t-mobile-arena-las-vegas-nv",
+"songs": [
+{
+"t": "The Hellion/Electric Eye"
+},
+{
+"t": "Riding on the Wind"
+},
+{
+"t": "Bloodstone"
+},
+{
+"t": "(Take These) Chains"
+},
+{
+"t": "Pain and Pleasure"
+},
+{
+"t": "Screaming for Vengeance"
+},
+{
+"t": "You've Got Another Thing Comin'"
+},
+{
+"t": "Fever"
+},
+{
+"t": "Devil's Child"
+}
+]
 },
 {
 "name": "Higher Ground Showcase Lounge",
@@ -5058,7 +6435,18 @@ const DATA = {
 "state": "NH",
 "van": "New England",
 "bus": "East",
-"id": "bank-of-new-hampshire-pavilion-gilford-nh"
+"id": "bank-of-new-hampshire-pavilion-gilford-nh",
+"songs": [
+{
+"t": "3's & 7's"
+},
+{
+"t": "Little Sister"
+},
+{
+"t": "Sick, Sick, Sick"
+}
+]
 },
 {
 "name": "SNHU Arena",
@@ -5076,7 +6464,18 @@ const DATA = {
 "state": "NH",
 "van": "New England",
 "bus": "East",
-"id": "snhu-arena-manchester-nh"
+"id": "snhu-arena-manchester-nh",
+"songs": [
+{
+"t": "This Is a Call"
+},
+{
+"t": "Times Like These"
+},
+{
+"t": "DOA"
+}
+]
 },
 {
 "name": "The Wonder Bar",
@@ -5184,7 +6583,18 @@ const DATA = {
 "state": "NJ",
 "van": "New York Metro",
 "bus": "East",
-"id": "njpac-prudential-hall-newark-nj"
+"id": "njpac-prudential-hall-newark-nj",
+"songs": [
+{
+"t": "Helena"
+},
+{
+"t": "Teenagers"
+},
+{
+"t": "Sing"
+}
+]
 },
 {
 "name": "Prudential Center",
@@ -5274,7 +6684,18 @@ const DATA = {
 "state": "NM",
 "van": "Southwest",
 "bus": "West",
-"id": "isleta-amphitheater-albuquerque-nm"
+"id": "isleta-amphitheater-albuquerque-nm",
+"songs": [
+{
+"t": "Come As You Are (Live from MTV Unplugged)"
+},
+{
+"t": "Lithium (Live at Reading)"
+},
+{
+"t": "Smells Like Teen Spirit"
+}
+]
 },
 {
 "name": "Tumbleroot Brewery",
@@ -5382,7 +6803,27 @@ const DATA = {
 "state": "NY",
 "van": "New York Metro",
 "bus": "East",
-"id": "shea-s-performing-arts-center-buffalo-ny"
+"id": "shea-s-performing-arts-center-buffalo-ny",
+"songs": [
+{
+"t": "I Go to Extremes"
+},
+{
+"t": "Miami 2017 (Seen the Lights Go Out on Broadway)"
+},
+{
+"t": "My Life"
+},
+{
+"t": "Prelude/Angry Young Man"
+},
+{
+"t": "Scenes from an Italian Restaurant"
+},
+{
+"t": "She's Always a Woman"
+}
+]
 },
 {
 "name": "KeyBank Center",
@@ -5400,7 +6841,42 @@ const DATA = {
 "state": "NY",
 "van": "New York Metro",
 "bus": "East",
-"id": "keybank-center-buffalo-ny"
+"id": "keybank-center-buffalo-ny",
+"songs": [
+{
+"t": "American Idiot"
+},
+{
+"t": "Jesus of Suburbia"
+},
+{
+"t": "Holiday"
+},
+{
+"t": "Boulevard of Broken Dreams"
+},
+{
+"t": "Are We the Waiting / St. Jimmy"
+},
+{
+"t": "Give Me Novacaine / She's a Rebel"
+},
+{
+"t": "Extraordinary Girl"
+},
+{
+"t": "Letterbomb"
+},
+{
+"t": "Wake Me Up When September Ends"
+},
+{
+"t": "Homecoming"
+},
+{
+"t": "Whatsername"
+}
+]
 },
 {
 "name": "Mercury Lounge",
@@ -5526,7 +7002,45 @@ const DATA = {
 "state": "NY",
 "van": "New York Metro",
 "bus": "East",
-"id": "madison-square-garden-new-york-ny"
+"id": "madison-square-garden-new-york-ny",
+"songs": [
+{
+"t": "Big Shot"
+},
+{
+"t": "Captain Jack"
+},
+{
+"t": "It's Still Rock and Roll to Me"
+},
+{
+"t": "Movin' Out (Anthony's Song)"
+},
+{
+"t": "Only the Good Die Young"
+},
+{
+"t": "Piano Man"
+},
+{
+"t": "Pressure"
+},
+{
+"t": "Say Goodbye to Hollywood"
+},
+{
+"t": "The Entertainer"
+},
+{
+"t": "The Stranger"
+},
+{
+"t": "We Didn't Start the Fire"
+},
+{
+"t": "You May Be Right"
+}
+]
 },
 {
 "name": "Snug Harbor",
@@ -5580,7 +7094,18 @@ const DATA = {
 "state": "NC",
 "van": "Southeast Atlantic",
 "bus": "South",
-"id": "ovens-auditorium-charlotte-nc"
+"id": "ovens-auditorium-charlotte-nc",
+"songs": [
+{
+"t": "It's Not Over"
+},
+{
+"t": "No Surprise"
+},
+{
+"t": "Crawling Back to You"
+}
+]
 },
 {
 "name": "Spectrum Center",
@@ -5598,7 +7123,18 @@ const DATA = {
 "state": "NC",
 "van": "Southeast Atlantic",
 "bus": "South",
-"id": "spectrum-center-charlotte-nc"
+"id": "spectrum-center-charlotte-nc",
+"songs": [
+{
+"t": "Brother"
+},
+{
+"t": "Alive (Live: Drop in the Park)"
+},
+{
+"t": "State of Love and Trust (Live: Drop in the Park)"
+}
+]
 },
 {
 "name": "Kings",
@@ -5670,7 +7206,29 @@ const DATA = {
 "state": "NC",
 "van": "Southeast Atlantic",
 "bus": "South",
-"id": "lenovo-center-raleigh-nc"
+"id": "lenovo-center-raleigh-nc",
+"songs": [
+{
+"t": "Aesthetics of Hate",
+"a": "Machine Head"
+},
+{
+"t": "Clouds Over California",
+"a": "DevilDriver"
+},
+{
+"t": "Constant Motion",
+"a": "Dream Theater"
+},
+{
+"t": "My Curse",
+"a": "Killswitch Engage"
+},
+{
+"t": "Sleepwalker",
+"a": "Megadeth"
+}
+]
 },
 {
 "name": "The Aquarium",
@@ -5742,7 +7300,21 @@ const DATA = {
 "state": "ND",
 "van": "Northern Plains",
 "bus": "Midwest",
-"id": "fargodome-fargo-nd"
+"id": "fargodome-fargo-nd",
+"songs": [
+{
+"t": "Blinded by Fear",
+"a": "At the Gates"
+},
+{
+"t": "D.O.A.",
+"a": "The Haunted"
+},
+{
+"t": "Thrasher",
+"a": "Evile"
+}
+]
 },
 {
 "name": "Beachland Tavern",
@@ -5832,7 +7404,21 @@ const DATA = {
 "state": "OH",
 "van": "Eastern Great Lakes",
 "bus": "Midwest",
-"id": "jacobs-pavilion-at-nautica-cleveland-oh"
+"id": "jacobs-pavilion-at-nautica-cleveland-oh",
+"songs": [
+{
+"t": "Terrible Lie"
+},
+{
+"t": "Head Like a Hole"
+},
+{
+"t": "Sanctified"
+},
+{
+"t": "The Only Time"
+}
+]
 },
 {
 "name": "Rocket Arena",
@@ -5850,7 +7436,18 @@ const DATA = {
 "state": "OH",
 "van": "Eastern Great Lakes",
 "bus": "Midwest",
-"id": "rocket-arena-cleveland-oh"
+"id": "rocket-arena-cleveland-oh",
+"songs": [
+{
+"t": "Strange Times"
+},
+{
+"t": "I Got Mine"
+},
+{
+"t": "Your Touch"
+}
+]
 },
 {
 "name": "Ace of Cups",
@@ -5922,7 +7519,15 @@ const DATA = {
 "state": "OH",
 "van": "Eastern Great Lakes",
 "bus": "Midwest",
-"id": "kemba-live-columbus-oh"
+"id": "kemba-live-columbus-oh",
+"songs": [
+{
+"t": "Heathens"
+},
+{
+"t": "Ride"
+}
+]
 },
 {
 "name": "Nationwide Arena",
@@ -5940,7 +7545,18 @@ const DATA = {
 "state": "OH",
 "van": "Eastern Great Lakes",
 "bus": "Midwest",
-"id": "nationwide-arena-columbus-oh"
+"id": "nationwide-arena-columbus-oh",
+"songs": [
+{
+"t": "March of the Pigs"
+},
+{
+"t": "The Collector"
+},
+{
+"t": "The Perfect Drug"
+}
+]
 },
 {
 "name": "The Blue Door",
@@ -5994,7 +7610,18 @@ const DATA = {
 "state": "OK",
 "van": "Southwest",
 "bus": "West",
-"id": "zoo-amphitheatre-oklahoma-city-ok"
+"id": "zoo-amphitheatre-oklahoma-city-ok",
+"songs": [
+{
+"t": "Before He Cheats"
+},
+{
+"t": "Cowboy Casanova"
+},
+{
+"t": "Good Girl"
+}
+]
 },
 {
 "name": "Paycom Center",
@@ -6012,7 +7639,27 @@ const DATA = {
 "state": "OK",
 "van": "Southwest",
 "bus": "West",
-"id": "paycom-center-oklahoma-city-ok"
+"id": "paycom-center-oklahoma-city-ok",
+"songs": [
+{
+"t": "Beer for My Horses"
+},
+{
+"t": "I Love This Bar"
+},
+{
+"t": "She's a Hottie"
+},
+{
+"t": "Should've Been a Cowboy"
+},
+{
+"t": "Who's Your Daddy?"
+},
+{
+"t": "How Do You Like Me Now?!"
+}
+]
 },
 {
 "name": "The Colony",
@@ -6084,7 +7731,21 @@ const DATA = {
 "state": "OK",
 "van": "Southwest",
 "bus": "West",
-"id": "bok-center-tulsa-ok"
+"id": "bok-center-tulsa-ok",
+"songs": [
+{
+"t": "Long Road to Ruin"
+},
+{
+"t": "Rope"
+},
+{
+"t": "Stacked Actors"
+},
+{
+"t": "Walk"
+}
+]
 },
 {
 "name": "Mississippi Studios",
@@ -6174,7 +7835,18 @@ const DATA = {
 "state": "OR",
 "van": "Pacific Northwest",
 "bus": "West",
-"id": "arlene-schnitzer-concert-hall-portland-or"
+"id": "arlene-schnitzer-concert-hall-portland-or",
+"songs": [
+{
+"t": "Hong Kong Garden"
+},
+{
+"t": "Kiss Them for Me"
+},
+{
+"t": "The Killing Jar"
+}
+]
 },
 {
 "name": "Moda Center",
@@ -6192,7 +7864,18 @@ const DATA = {
 "state": "OR",
 "van": "Pacific Northwest",
 "bus": "West",
-"id": "moda-center-portland-or"
+"id": "moda-center-portland-or",
+"songs": [
+{
+"t": "Burn"
+},
+{
+"t": "Capital G"
+},
+{
+"t": "Last"
+}
+]
 },
 {
 "name": "Johnny Brenda's",
@@ -6246,7 +7929,18 @@ const DATA = {
 "state": "PA",
 "van": "Mid-Atlantic",
 "bus": "East",
-"id": "the-met-philadelphia-philadelphia-pa"
+"id": "the-met-philadelphia-philadelphia-pa",
+"songs": [
+{
+"t": "Private Eyes"
+},
+{
+"t": "I Can't Go for That (No Can Do)"
+},
+{
+"t": "Maneater"
+}
+]
 },
 {
 "name": "Xfinity Mobile Arena",
@@ -6264,7 +7958,18 @@ const DATA = {
 "state": "PA",
 "van": "Mid-Atlantic",
 "bus": "East",
-"id": "xfinity-mobile-arena-philadelphia-pa"
+"id": "xfinity-mobile-arena-philadelphia-pa",
+"songs": [
+{
+"t": "Nobody's Fool"
+},
+{
+"t": "Don't Know What You Got (Till It's Gone)"
+},
+{
+"t": "Shelter Me"
+}
+]
 },
 {
 "name": "Lincoln Financial Field",
@@ -6282,7 +7987,45 @@ const DATA = {
 "state": "PA",
 "van": "Mid-Atlantic",
 "bus": "East",
-"id": "lincoln-financial-field-philadelphia-pa"
+"id": "lincoln-financial-field-philadelphia-pa",
+"songs": [
+{
+"t": "Bad Medicine"
+},
+{
+"t": "Blaze of Glory"
+},
+{
+"t": "Have a Nice Day"
+},
+{
+"t": "I'll Be There for You"
+},
+{
+"t": "It's My Life"
+},
+{
+"t": "Lay Your Hands On Me"
+},
+{
+"t": "Livin' on a Prayer (RB3 Version)"
+},
+{
+"t": "Runaway"
+},
+{
+"t": "Wanted Dead or Alive (RB3 Version)"
+},
+{
+"t": "We Weren't Born to Follow"
+},
+{
+"t": "Who Says You Can't Go Home"
+},
+{
+"t": "You Give Love a Bad Name (RB3 Version)"
+}
+]
 },
 {
 "name": "Spirit",
@@ -6336,7 +8079,18 @@ const DATA = {
 "state": "PA",
 "van": "Mid-Atlantic",
 "bus": "East",
-"id": "stage-ae-pittsburgh-pa"
+"id": "stage-ae-pittsburgh-pa",
+"songs": [
+{
+"t": "I Will Not Bow"
+},
+{
+"t": "So Cold"
+},
+{
+"t": "The Diary of Jane"
+}
+]
 },
 {
 "name": "PPG Paints Arena",
@@ -6354,7 +8108,18 @@ const DATA = {
 "state": "PA",
 "van": "Mid-Atlantic",
 "bus": "East",
-"id": "ppg-paints-arena-pittsburgh-pa"
+"id": "ppg-paints-arena-pittsburgh-pa",
+"songs": [
+{
+"t": "Nothin' but a Good Time"
+},
+{
+"t": "Talk Dirty to Me"
+},
+{
+"t": "Unskinny Bop"
+}
+]
 },
 {
 "name": "Dusk",
@@ -6408,7 +8173,24 @@ const DATA = {
 "state": "RI",
 "van": "New England",
 "bus": "East",
-"id": "providence-performing-arts-center-providence-ri"
+"id": "providence-performing-arts-center-providence-ri",
+"songs": [
+{
+"t": "And She Was"
+},
+{
+"t": "Crosseyed and Painless"
+},
+{
+"t": "Girlfriend Is Better"
+},
+{
+"t": "Once in a Lifetime"
+},
+{
+"t": "Take Me to the River"
+}
+]
 },
 {
 "name": "Amica Mutual Pavilion",
@@ -6426,7 +8208,18 @@ const DATA = {
 "state": "RI",
 "van": "New England",
 "bus": "East",
-"id": "amica-mutual-pavilion-providence-ri"
+"id": "amica-mutual-pavilion-providence-ri",
+"songs": [
+{
+"t": "Sooner or Later"
+},
+{
+"t": "Breath"
+},
+{
+"t": "Until the End"
+}
+]
 },
 {
 "name": "The Royal American",
@@ -6498,7 +8291,18 @@ const DATA = {
 "state": "SC",
 "van": "Southeast Atlantic",
 "bus": "South",
-"id": "north-charleston-coliseum-north-charleston-sc"
+"id": "north-charleston-coliseum-north-charleston-sc",
+"songs": [
+{
+"t": "(If You're Wondering If I Want You To) I Want You To"
+},
+{
+"t": "Beverly Hills"
+},
+{
+"t": "Let It All Hang Out"
+}
+]
 },
 {
 "name": "New Brookland Tavern",
@@ -6570,7 +8374,18 @@ const DATA = {
 "state": "SC",
 "van": "Southeast Atlantic",
 "bus": "South",
-"id": "colonial-life-arena-columbia-sc"
+"id": "colonial-life-arena-columbia-sc",
+"songs": [
+{
+"t": "Hold My Hand"
+},
+{
+"t": "Only Wanna Be with You"
+},
+{
+"t": "Let Her Cry"
+}
+]
 },
 {
 "name": "Total Drag",
@@ -6642,7 +8457,21 @@ const DATA = {
 "state": "SD",
 "van": "Northern Plains",
 "bus": "Midwest",
-"id": "denny-sanford-premier-center-sioux-falls-sd"
+"id": "denny-sanford-premier-center-sioux-falls-sd",
+"songs": [
+{
+"t": "Forever",
+"a": "In This Moment"
+},
+{
+"t": "Closer",
+"a": "Lacuna Coil"
+},
+{
+"t": "Swamped",
+"a": "Lacuna Coil"
+}
+]
 },
 {
 "name": "Hi Tone",
@@ -6696,7 +8525,24 @@ const DATA = {
 "state": "TN",
 "van": "Mid-South",
 "bus": "South",
-"id": "orpheum-theatre-memphis-tn"
+"id": "orpheum-theatre-memphis-tn",
+"songs": [
+{
+"t": "(Sittin' on the) Dock of the Bay (Take 2)"
+},
+{
+"t": "Fa-Fa-Fa-Fa-Fa (Sad Song)"
+},
+{
+"t": "I'm Sick Y'all"
+},
+{
+"t": "I've Got Dreams to Remember"
+},
+{
+"t": "Love Man"
+}
+]
 },
 {
 "name": "FedExForum",
@@ -6714,7 +8560,33 @@ const DATA = {
 "state": "TN",
 "van": "Mid-South",
 "bus": "South",
-"id": "fedexforum-memphis-tn"
+"id": "fedexforum-memphis-tn",
+"songs": [
+{
+"t": "Cry, Cry, Cry"
+},
+{
+"t": "Don't Take Your Guns to Town"
+},
+{
+"t": "Five Feet High and Rising"
+},
+{
+"t": "Folsom Prison Blues"
+},
+{
+"t": "I Got Stripes"
+},
+{
+"t": "I Walk the Line"
+},
+{
+"t": "Tennessee Flat Top Box"
+},
+{
+"t": "The Ballad of Ira Hayes"
+}
+]
 },
 {
 "name": "The Bluebird Cafe",
@@ -6768,7 +8640,18 @@ const DATA = {
 "state": "TN",
 "van": "Mid-South",
 "bus": "South",
-"id": "ryman-auditorium-nashville-tn"
+"id": "ryman-auditorium-nashville-tn",
+"songs": [
+{
+"t": "Crawl"
+},
+{
+"t": "Molly's Chambers"
+},
+{
+"t": "Sex on Fire"
+}
+]
 },
 {
 "name": "Bridgestone Arena",
@@ -6786,7 +8669,18 @@ const DATA = {
 "state": "TN",
 "van": "Mid-South",
 "bus": "South",
-"id": "bridgestone-arena-nashville-tn"
+"id": "bridgestone-arena-nashville-tn",
+"songs": [
+{
+"t": "Tighten Up"
+},
+{
+"t": "Howlin' for You"
+},
+{
+"t": "Lonely Boy"
+}
+]
 },
 {
 "name": "Continental Club",
@@ -6840,7 +8734,21 @@ const DATA = {
 "state": "TX",
 "van": "Texas Gulf",
 "bus": "South",
-"id": "acl-live-at-the-moody-theater-austin-tx"
+"id": "acl-live-at-the-moody-theater-austin-tx",
+"songs": [
+{
+"t": "Trouble Comes Running"
+},
+{
+"t": "Don't You Evah"
+},
+{
+"t": "I Turn My Camera On"
+},
+{
+"t": "Got Nuffin"
+}
+]
 },
 {
 "name": "Moody Center",
@@ -6858,7 +8766,39 @@ const DATA = {
 "state": "TX",
 "van": "Texas Gulf",
 "bus": "South",
-"id": "moody-center-austin-tx"
+"id": "moody-center-austin-tx",
+"songs": [
+{
+"t": "Love Struck Baby"
+},
+{
+"t": "Pride and Joy"
+},
+{
+"t": "Texas Flood"
+},
+{
+"t": "Tell Me"
+},
+{
+"t": "Testify"
+},
+{
+"t": "Rude Mood"
+},
+{
+"t": "Mary Had a Little Lamb"
+},
+{
+"t": "Dirty Pool"
+},
+{
+"t": "I'm Cryin'"
+},
+{
+"t": "Lenny"
+}
+]
 },
 {
 "name": "Club Dada",
@@ -6930,7 +8870,27 @@ const DATA = {
 "state": "TX",
 "van": "Texas Gulf",
 "bus": "South",
-"id": "american-airlines-center-dallas-tx"
+"id": "american-airlines-center-dallas-tx",
+"songs": [
+{
+"t": "Crawling"
+},
+{
+"t": "In the End"
+},
+{
+"t": "Numb"
+},
+{
+"t": "Somewhere I Belong"
+},
+{
+"t": "Waiting for the End"
+},
+{
+"t": "What I've Done"
+}
+]
 },
 {
 "name": "The Continental Club (Houston)",
@@ -6984,7 +8944,21 @@ const DATA = {
 "state": "TX",
 "van": "Texas Gulf",
 "bus": "South",
-"id": "713-music-hall-houston-tx"
+"id": "713-music-hall-houston-tx",
+"songs": [
+{
+"t": "5 Minutes Alone"
+},
+{
+"t": "Walk"
+},
+{
+"t": "Mouth for War"
+},
+{
+"t": "I'm Broken"
+}
+]
 },
 {
 "name": "Toyota Center",
@@ -7002,7 +8976,39 @@ const DATA = {
 "state": "TX",
 "van": "Texas Gulf",
 "bus": "South",
-"id": "toyota-center-houston-tx"
+"id": "toyota-center-houston-tx",
+"songs": [
+{
+"t": "The Great Southern Trendkill"
+},
+{
+"t": "War Nerve"
+},
+{
+"t": "Drag the Waters"
+},
+{
+"t": "10s"
+},
+{
+"t": "13 Steps to Nowhere"
+},
+{
+"t": "Suicide Note Pt. II"
+},
+{
+"t": "Living Through Me (Hell's Wrath)"
+},
+{
+"t": "Floods"
+},
+{
+"t": "The Underground in America"
+},
+{
+"t": "(Reprise) Sandblasted Skin"
+}
+]
 },
 {
 "name": "Kilby Court",
@@ -7074,7 +9080,18 @@ const DATA = {
 "state": "UT",
 "van": "Rockies",
 "bus": "West",
-"id": "eccles-theater-salt-lake-city-ut"
+"id": "eccles-theater-salt-lake-city-ut",
+"songs": [
+{
+"t": "Blood on My Hands"
+},
+{
+"t": "Born to Quit"
+},
+{
+"t": "The Taste of Ink"
+}
+]
 },
 {
 "name": "Red Butte Garden Amphitheatre",
@@ -7110,7 +9127,18 @@ const DATA = {
 "state": "UT",
 "van": "Rockies",
 "bus": "West",
-"id": "delta-center-salt-lake-city-ut"
+"id": "delta-center-salt-lake-city-ut",
+"songs": [
+{
+"t": "Animal"
+},
+{
+"t": "Sins of My Youth"
+},
+{
+"t": "1983"
+}
+]
 },
 {
 "name": "The Camel",
@@ -7182,7 +9210,18 @@ const DATA = {
 "state": "VA",
 "van": "Appalachia",
 "bus": "East",
-"id": "john-paul-jones-arena-charlottesville-va"
+"id": "john-paul-jones-arena-charlottesville-va",
+"songs": [
+{
+"t": "Ants Marching"
+},
+{
+"t": "Mercy"
+},
+{
+"t": "So Much to Say"
+}
+]
 },
 {
 "name": "Shaka's Live",
@@ -7254,7 +9293,24 @@ const DATA = {
 "state": "VA",
 "van": "Appalachia",
 "bus": "East",
-"id": "veterans-united-home-loans-amphitheater-virginia-beach-va"
+"id": "veterans-united-home-loans-amphitheater-virginia-beach-va",
+"songs": [
+{
+"t": "Oh Love"
+},
+{
+"t": "Brain Stew / Jaded"
+},
+{
+"t": "Good Riddance (Time of Your Life)"
+},
+{
+"t": "Warning"
+},
+{
+"t": "Minority"
+}
+]
 },
 {
 "name": "Sunset Tavern",
@@ -7326,7 +9382,24 @@ const DATA = {
 "state": "WA",
 "van": "Pacific Northwest",
 "bus": "West",
-"id": "paramount-theatre-seattle-wa"
+"id": "paramount-theatre-seattle-wa",
+"songs": [
+{
+"t": "A Looking in View"
+},
+{
+"t": "Check My Brain"
+},
+{
+"t": "No Excuses"
+},
+{
+"t": "Rooster"
+},
+{
+"t": "Would?"
+}
+]
 },
 {
 "name": "Climate Pledge Arena",
@@ -7344,7 +9417,42 @@ const DATA = {
 "state": "WA",
 "van": "Pacific Northwest",
 "bus": "West",
-"id": "climate-pledge-arena-seattle-wa"
+"id": "climate-pledge-arena-seattle-wa",
+"songs": [
+{
+"t": "Once"
+},
+{
+"t": "Even Flow"
+},
+{
+"t": "Why Go"
+},
+{
+"t": "Black"
+},
+{
+"t": "Jeremy"
+},
+{
+"t": "Oceans"
+},
+{
+"t": "Porch"
+},
+{
+"t": "Garden"
+},
+{
+"t": "Deep"
+},
+{
+"t": "Release"
+},
+{
+"t": "Master/Slave"
+}
+]
 },
 {
 "name": "Lucky You Lounge",
@@ -7416,7 +9524,45 @@ const DATA = {
 "state": "WA",
 "van": "Pacific Northwest",
 "bus": "West",
-"id": "spokane-arena-spokane-wa"
+"id": "spokane-arena-spokane-wa",
+"songs": [
+{
+"t": "Up From the Skies"
+},
+{
+"t": "Spanish Castle Magic"
+},
+{
+"t": "Wait Until Tomorrow"
+},
+{
+"t": "Ain't No Telling"
+},
+{
+"t": "Little Wing"
+},
+{
+"t": "If 6 Was 9"
+},
+{
+"t": "You Got Me Floatin'"
+},
+{
+"t": "Castles Made of Sand"
+},
+{
+"t": "She's So Fine"
+},
+{
+"t": "One Rainy Wish"
+},
+{
+"t": "Little Miss Lover"
+},
+{
+"t": "Bold as Love"
+}
+]
 },
 {
 "name": "The Empty Glass",
@@ -7470,7 +9616,33 @@ const DATA = {
 "state": "WV",
 "van": "Appalachia",
 "bus": "East",
-"id": "charleston-municipal-auditorium-charleston-wv"
+"id": "charleston-municipal-auditorium-charleston-wv",
+"songs": [
+{
+"t": "Long Hot Summer Night",
+"a": "The Jimi Hendrix Experience"
+},
+{
+"t": "Gypsy Eyes",
+"a": "The Jimi Hendrix Experience"
+},
+{
+"t": "All Along the Watchtower",
+"a": "The Jimi Hendrix Experience"
+},
+{
+"t": "Voodoo Child (Slight Return) (Live)"
+},
+{
+"t": "Dolly Dagger"
+},
+{
+"t": "Freedom"
+},
+{
+"t": "Angel"
+}
+]
 },
 {
 "name": "Charleston Coliseum",
@@ -7488,7 +9660,18 @@ const DATA = {
 "state": "WV",
 "van": "Appalachia",
 "bus": "East",
-"id": "charleston-coliseum-charleston-wv"
+"id": "charleston-coliseum-charleston-wv",
+"songs": [
+{
+"t": "I Want You to Want Me (Live)"
+},
+{
+"t": "Surrender (Live)"
+},
+{
+"t": "Dream Police"
+}
+]
 },
 {
 "name": "High Noon Saloon",
@@ -7542,7 +9725,24 @@ const DATA = {
 "state": "WI",
 "van": "Western Great Lakes",
 "bus": "Midwest",
-"id": "the-sylvee-madison-wi"
+"id": "the-sylvee-madison-wi",
+"songs": [
+{
+"t": "Grind"
+},
+{
+"t": "Heaven Beside You"
+},
+{
+"t": "Last of My Kind"
+},
+{
+"t": "We Die Young"
+},
+{
+"t": "Your Decision"
+}
+]
 },
 {
 "name": "Kohl Center",
@@ -7560,7 +9760,18 @@ const DATA = {
 "state": "WI",
 "van": "Western Great Lakes",
 "bus": "Midwest",
-"id": "kohl-center-madison-wi"
+"id": "kohl-center-madison-wi",
+"songs": [
+{
+"t": "The Party Song"
+},
+{
+"t": "Stay Together for the Kids"
+},
+{
+"t": "Up All Night"
+}
+]
 },
 {
 "name": "Cactus Club",
@@ -7614,7 +9825,18 @@ const DATA = {
 "state": "WI",
 "van": "Western Great Lakes",
 "bus": "Midwest",
-"id": "the-rave-eagles-club-milwaukee-wi"
+"id": "the-rave-eagles-club-milwaukee-wi",
+"songs": [
+{
+"t": "Space Cowboy"
+},
+{
+"t": "Take the Money and Run"
+},
+{
+"t": "The Joker"
+}
+]
 },
 {
 "name": "Fiserv Forum",
@@ -7632,7 +9854,18 @@ const DATA = {
 "state": "WI",
 "van": "Western Great Lakes",
 "bus": "Midwest",
-"id": "fiserv-forum-milwaukee-wi"
+"id": "fiserv-forum-milwaukee-wi",
+"songs": [
+{
+"t": "Hash Pipe"
+},
+{
+"t": "Island in the Sun"
+},
+{
+"t": "Perfect Situation"
+}
+]
 },
 {
 "name": "Outlaw Saloon",
@@ -7704,7 +9937,18 @@ const DATA = {
 "state": "WY",
 "van": "Rockies",
 "bus": "West",
-"id": "cheyenne-frontier-days-arena-cheyenne-wy"
+"id": "cheyenne-frontier-days-arena-cheyenne-wy",
+"songs": [
+{
+"t": "Lodi"
+},
+{
+"t": "Have You Ever Seen the Rain?"
+},
+{
+"t": "Susie Q"
+}
+]
 },
 {
 "name": "The Horseshoe Tavern",
@@ -7776,7 +10020,18 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "massey-hall-toronto-canada"
+"id": "massey-hall-toronto-canada",
+"songs": [
+{
+"t": "Fly by Night"
+},
+{
+"t": "Caravan"
+},
+{
+"t": "The Spirit of Radio (Live)"
+}
+]
 },
 {
 "name": "Scotiabank Arena",
@@ -7794,7 +10049,18 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "scotiabank-arena-toronto-canada"
+"id": "scotiabank-arena-toronto-canada",
+"songs": [
+{
+"t": "The Good Life"
+},
+{
+"t": "I Hate Everything About You"
+},
+{
+"t": "Pain"
+}
+]
 },
 {
 "name": "Rogers Centre",
@@ -7812,7 +10078,21 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "rogers-centre-toronto-canada"
+"id": "rogers-centre-toronto-canada",
+"songs": [
+{
+"t": "2112"
+},
+{
+"t": "2112: Overture, The Temples of Syrinx"
+},
+{
+"t": "2112: Discovery, Presentation"
+},
+{
+"t": "2112: Oracle: The Dream, Soliloquy, Grand Finale"
+}
+]
 },
 {
 "name": "Casa del Popolo",
@@ -7866,7 +10146,19 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "mtelus-montreal-canada"
+"id": "mtelus-montreal-canada",
+"songs": [
+{
+"t": "Addicted"
+},
+{
+"t": "Welcome to My Life"
+},
+{
+"t": "Where I Belong",
+"a": "Simple Plan & State Champs feat. We the Kings"
+}
+]
 },
 {
 "name": "Bell Centre",
@@ -7884,7 +10176,18 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "bell-centre-montreal-canada"
+"id": "bell-centre-montreal-canada",
+"songs": [
+{
+"t": "Complicated"
+},
+{
+"t": "My Happy Ending"
+},
+{
+"t": "What the Hell"
+}
+]
 },
 {
 "name": "Biltmore Cabaret",
@@ -7956,7 +10259,27 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "rogers-arena-vancouver-canada"
+"id": "rogers-arena-vancouver-canada",
+"songs": [
+{
+"t": "Burn It to the Ground"
+},
+{
+"t": "Figured You Out"
+},
+{
+"t": "Never Again"
+},
+{
+"t": "Photograph"
+},
+{
+"t": "Rockstar"
+},
+{
+"t": "This Afternoon"
+}
+]
 },
 {
 "name": "The 100 Club",
@@ -8046,7 +10369,63 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "the-o2-arena-london-uk"
+"id": "the-o2-arena-london-uk",
+"songs": [
+{
+"t": "London Calling"
+},
+{
+"t": "Brand New Cadillac"
+},
+{
+"t": "Jimmy Jazz"
+},
+{
+"t": "Hateful"
+},
+{
+"t": "Rudie Can't Fail"
+},
+{
+"t": "Spanish Bombs"
+},
+{
+"t": "The Right Profile"
+},
+{
+"t": "Lost in the Supermarket"
+},
+{
+"t": "Clampdown"
+},
+{
+"t": "The Guns of Brixton"
+},
+{
+"t": "Wrong 'Em Boyo"
+},
+{
+"t": "Death or Glory"
+},
+{
+"t": "Koka Kola"
+},
+{
+"t": "The Card Cheat"
+},
+{
+"t": "Lover's Rock"
+},
+{
+"t": "Four Horsemen"
+},
+{
+"t": "I'm Not Down"
+},
+{
+"t": "Revolution Rock"
+}
+]
 },
 {
 "name": "Wembley Stadium",
@@ -8064,7 +10443,39 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "wembley-stadium-london-uk"
+"id": "wembley-stadium-london-uk",
+"songs": [
+{
+"t": "Another One Bites the Dust"
+},
+{
+"t": "Crazy Little Thing Called Love"
+},
+{
+"t": "One Vision"
+},
+{
+"t": "Fat Bottomed Girls"
+},
+{
+"t": "I Want It All"
+},
+{
+"t": "I Want to Break Free"
+},
+{
+"t": "Killer Queen"
+},
+{
+"t": "Somebody to Love"
+},
+{
+"t": "Tie Your Mother Down"
+},
+{
+"t": "Under Pressure"
+}
+]
 },
 {
 "name": "Night & Day Café",
@@ -8208,7 +10619,24 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "uber-arena-berlin-germany"
+"id": "uber-arena-berlin-germany",
+"songs": [
+{
+"t": "Blue Jean"
+},
+{
+"t": "Fame"
+},
+{
+"t": "Modern Love"
+},
+{
+"t": "Young Americans"
+},
+{
+"t": "Ziggy Stardust"
+}
+]
 },
 {
 "name": "Molotow",
@@ -8280,7 +10708,45 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "barclays-arena-hamburg-germany"
+"id": "barclays-arena-hamburg-germany",
+"songs": [
+{
+"t": "Aces High (Live)"
+},
+{
+"t": "2 Minutes to Midnight"
+},
+{
+"t": "The Trooper"
+},
+{
+"t": "Wasted Years"
+},
+{
+"t": "The Number of the Beast [Original Version]"
+},
+{
+"t": "Run to the Hills [Original Version]"
+},
+{
+"t": "Can I Play with Madness"
+},
+{
+"t": "The Clairvoyant"
+},
+{
+"t": "Powerslave"
+},
+{
+"t": "Fear of the Dark (Live)"
+},
+{
+"t": "Hallowed Be Thy Name (Live)"
+},
+{
+"t": "Iron Maiden (Live)"
+}
+]
 },
 {
 "name": "Shinjuku Loft",
@@ -8352,7 +10818,36 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "nippon-budokan-tokyo-japan"
+"id": "nippon-budokan-tokyo-japan",
+"songs": [
+{
+"t": "Breaking the Law (Live)"
+},
+{
+"t": "Rapid Fire (Live)"
+},
+{
+"t": "Metal Gods (Live)"
+},
+{
+"t": "Grinder (Live)"
+},
+{
+"t": "United (Live)"
+},
+{
+"t": "Living After Midnight (Live)"
+},
+{
+"t": "You Don't Have to Be Old to Be Wise (Live)"
+},
+{
+"t": "The Rage (Live)"
+},
+{
+"t": "Steeler (Live)"
+}
+]
 },
 {
 "name": "Namba Bears",
@@ -8424,7 +10919,36 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "osaka-j-hall-osaka-japan"
+"id": "osaka-j-hall-osaka-japan",
+"songs": [
+{
+"t": "Seven Seas of Rhye"
+},
+{
+"t": "Stone Cold Crazy"
+},
+{
+"t": "I'm in Love With My Car"
+},
+{
+"t": "You're My Best Friend"
+},
+{
+"t": "Long Away"
+},
+{
+"t": "Bicycle Race"
+},
+{
+"t": "Don't Stop Me Now"
+},
+{
+"t": "Radio Ga Ga"
+},
+{
+"t": "The Show Must Go On"
+}
+]
 },
 {
 "name": "The Lansdowne",
@@ -8478,7 +11002,24 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "enmore-theatre-sydney-australia"
+"id": "enmore-theatre-sydney-australia",
+"songs": [
+{
+"t": "Get Out"
+},
+{
+"t": "He's a Rocker"
+},
+{
+"t": "Orange Amber"
+},
+{
+"t": "Outtathaway"
+},
+{
+"t": "Ride"
+}
+]
 },
 {
 "name": "Qudos Bank Arena",
@@ -8496,7 +11037,24 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "qudos-bank-arena-sydney-australia"
+"id": "qudos-bank-arena-sydney-australia",
+"songs": [
+{
+"t": "White Unicorn"
+},
+{
+"t": "New Moon Rising"
+},
+{
+"t": "Pilgrim"
+},
+{
+"t": "Sundial"
+},
+{
+"t": "Woman"
+}
+]
 },
 {
 "name": "The Tote",
@@ -8568,7 +11126,17 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "rod-laver-arena-melbourne-australia"
+"id": "rod-laver-arena-melbourne-australia",
+"songs": [
+{
+"t": "Down Under",
+"a": "Men at Work"
+},
+{
+"t": "Overkill",
+"a": "Men at Work"
+}
+]
 },
 {
 "name": "Whelan's",
@@ -8622,7 +11190,18 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "national-stadium-dublin-ireland"
+"id": "national-stadium-dublin-ireland",
+"songs": [
+{
+"t": "The Boys Are Back in Town (Live)"
+},
+{
+"t": "Cowboy Song (Live)"
+},
+{
+"t": "Jailbreak (Live)"
+}
+]
 },
 {
 "name": "3Arena",
@@ -8640,7 +11219,18 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "3arena-dublin-ireland"
+"id": "3arena-dublin-ireland",
+"songs": [
+{
+"t": "Zombie"
+},
+{
+"t": "Ode to My Family"
+},
+{
+"t": "Dreams"
+}
+]
 },
 {
 "name": "Croke Park",
@@ -8658,7 +11248,33 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "croke-park-dublin-ireland"
+"id": "croke-park-dublin-ireland",
+"songs": [
+{
+"t": "Sunday Bloody Sunday"
+},
+{
+"t": "Pride (In the Name of Love)"
+},
+{
+"t": "Where the Streets Have No Name"
+},
+{
+"t": "Desire"
+},
+{
+"t": "One"
+},
+{
+"t": "Vertigo"
+},
+{
+"t": "California (There Is No End to Love)"
+},
+{
+"t": "The Miracle (Of Joey Ramone)"
+}
+]
 },
 {
 "name": "Point Éphémère",
@@ -8748,7 +11364,21 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "accor-arena-paris-france"
+"id": "accor-arena-paris-france",
+"songs": [
+{
+"t": "Are You Gonna Go My Way"
+},
+{
+"t": "Freedom Train"
+},
+{
+"t": "Let Love Rule"
+},
+{
+"t": "Mr. Cab Driver"
+}
+]
 },
 {
 "name": "Bitterzoet",
@@ -8802,7 +11432,18 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "afas-live-amsterdam-netherlands"
+"id": "afas-live-amsterdam-netherlands",
+"songs": [
+{
+"t": "Last One to Die"
+},
+{
+"t": "Ruby Soho"
+},
+{
+"t": "Time Bomb"
+}
+]
 },
 {
 "name": "Ziggo Dome",
@@ -8820,7 +11461,37 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "ziggo-dome-amsterdam-netherlands"
+"id": "ziggo-dome-amsterdam-netherlands",
+"songs": [
+{
+"t": "Ridin' the Storm Out",
+"a": "REO Speedwagon"
+},
+{
+"t": "Roll with the Changes",
+"a": "REO Speedwagon"
+},
+{
+"t": "Take It on the Run",
+"a": "REO Speedwagon"
+},
+{
+"t": "Blue Collar Man (Long Nights) (Rock Band Re-Record)",
+"a": "Styx"
+},
+{
+"t": "Renegade (Rock Band Re-Record)",
+"a": "Styx"
+},
+{
+"t": "Too Much Time on My Hands (Rock Band Re-Record)",
+"a": "Styx"
+},
+{
+"t": "Can't Stop Rockin'",
+"a": "Styx/REO Speedwagon"
+}
+]
 },
 {
 "name": "Kafé 44",
@@ -8892,7 +11563,18 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "avicii-arena-stockholm-sweden"
+"id": "avicii-arena-stockholm-sweden",
+"songs": [
+{
+"t": "Caprici Di Diablo"
+},
+{
+"t": "Damnation Game"
+},
+{
+"t": "Red Devil"
+}
+]
 },
 {
 "name": "Revolver",
@@ -8964,7 +11646,18 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "unity-arena-oslo-norway"
+"id": "unity-arena-oslo-norway",
+"songs": [
+{
+"t": "Raining Blood"
+},
+{
+"t": "South of Heaven"
+},
+{
+"t": "Seasons in the Abyss"
+}
+]
 },
 {
 "name": "On the Rocks",
@@ -9036,7 +11729,18 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "veikkaus-arena-helsinki-finland"
+"id": "veikkaus-arena-helsinki-finland",
+"songs": [
+{
+"t": "Heartkiller"
+},
+{
+"t": "Ode to Solitude"
+},
+{
+"t": "Wings of a Butterfly"
+}
+]
 },
 {
 "name": "Gaukurinn",
@@ -9162,7 +11866,21 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "unipol-forum-milan-italy"
+"id": "unipol-forum-milan-italy",
+"songs": [
+{
+"t": "Bad Romance"
+},
+{
+"t": "Monster"
+},
+{
+"t": "Poker Face"
+},
+{
+"t": "Just Dance"
+}
+]
 },
 {
 "name": "Wurlitzer Ballroom",
@@ -9216,7 +11934,18 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "la-riviera-madrid-spain"
+"id": "la-riviera-madrid-spain",
+"songs": [
+{
+"t": "Bad Luck"
+},
+{
+"t": "Ring of Fire"
+},
+{
+"t": "Story of My Life"
+}
+]
 },
 {
 "name": "Movistar Arena",
@@ -9234,7 +11963,36 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "movistar-arena-madrid-spain"
+"id": "movistar-arena-madrid-spain",
+"songs": [
+{
+"t": "Holy Wars... The Punishment Due"
+},
+{
+"t": "Hangar 18"
+},
+{
+"t": "Take No Prisoners"
+},
+{
+"t": "Five Magics"
+},
+{
+"t": "Poison Was the Cure"
+},
+{
+"t": "Lucretia"
+},
+{
+"t": "Tornado of Souls"
+},
+{
+"t": "Dawn Patrol"
+},
+{
+"t": "Rust In Peace... Polaris"
+}
+]
 },
 {
 "name": "Foro Indie Rocks!",
@@ -9306,7 +12064,27 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "palacio-de-los-deportes-mexico-city-mexico"
+"id": "palacio-de-los-deportes-mexico-city-mexico",
+"songs": [
+{
+"t": "A Dios le Pido"
+},
+{
+"t": "Fíjate Bien"
+},
+{
+"t": "Gotas de Agua Dulce"
+},
+{
+"t": "La Camisa Negra"
+},
+{
+"t": "Mala Gente"
+},
+{
+"t": "Yerbatero"
+}
+]
 },
 {
 "name": "Fofinho Rock Club",
@@ -9360,7 +12138,24 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "espa-o-unimed-s-o-paulo-brazil"
+"id": "espa-o-unimed-s-o-paulo-brazil",
+"songs": [
+{
+"t": "Among The Living"
+},
+{
+"t": "I'm the Man"
+},
+{
+"t": "Indians"
+},
+{
+"t": "Madhouse (Live)"
+},
+{
+"t": "Metal Thrashing Mad (Live)"
+}
+]
 },
 {
 "name": "Allianz Parque",
@@ -9378,7 +12173,27 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "allianz-parque-s-o-paulo-brazil"
+"id": "allianz-parque-s-o-paulo-brazil",
+"songs": [
+{
+"t": "Phantom of the Opera"
+},
+{
+"t": "The Prisoner"
+},
+{
+"t": "Flight of Icarus"
+},
+{
+"t": "Rime of the Ancient Mariner"
+},
+{
+"t": "Infinite Dreams"
+},
+{
+"t": "Seventh Son of a Seventh Son"
+}
+]
 },
 {
 "name": "Salón Pueyrredón",
@@ -9432,7 +12247,18 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "teatro-gran-rex-buenos-aires-argentina"
+"id": "teatro-gran-rex-buenos-aires-argentina",
+"songs": [
+{
+"t": "100,000 Years (Live)"
+},
+{
+"t": "Deuce (Live)"
+},
+{
+"t": "Parasite (Live)"
+}
+]
 },
 {
 "name": "Estadio Monumental",
@@ -9522,7 +12348,42 @@ const DATA = {
 "state": null,
 "van": null,
 "bus": null,
-"id": "spark-arena-auckland-new-zealand"
+"id": "spark-arena-auckland-new-zealand",
+"songs": [
+{
+"t": "(Funky) Sex Farm"
+},
+{
+"t": "(Listen to the) Flower People (Reggae Stylee)"
+},
+{
+"t": "America"
+},
+{
+"t": "Big Bottom"
+},
+{
+"t": "Cups and Cakes"
+},
+{
+"t": "Gimme Some Money"
+},
+{
+"t": "Heavy Duty"
+},
+{
+"t": "Hell Hole"
+},
+{
+"t": "Rock 'n' Roll Creation"
+},
+{
+"t": "Stonehenge"
+},
+{
+"t": "Tonight I'm Gonna Rock You Tonight"
+}
+]
 },
 {
 "name": "Coca-Cola Arena",

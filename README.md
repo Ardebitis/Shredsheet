@@ -55,6 +55,16 @@ Switch to **List** for the old scrolling list with an area filter.
 If you add a new city to the Shredsheet, it also needs a position: add its latitude and longitude to `tools/coords.json` and rebuild the map
 with `tools/build_map.mjs` (needs Node.js; run `npm install d3-geo topojson-client topojson-simplify world-atlas us-atlas` in `tools` first).
 
+## Rewards and pack tracklists
+
+The Rewards tab lists every pack and album song by song, so nobody has to look up what's in "Weezer 02". Tick songs one at a time,
+or tick the pack's own box for all of them. **Copy my to-download list** copies everything still to get, grouped by pack.
+
+The tracklists (835 songs across 160 packs and albums) come from Wikipedia's yearly Rock Band DLC tables and live in
+`tools/pack_tracklists.txt`. If you change a pack reward in the Shredsheet, add its tracklist there, then run
+`python3 tools/match_packs.py` (it reports any reward it can't match, or whose song count disagrees with the "(N-song pack)" label)
+and rebuild `data.js` with `tools/build_data.py`.
+
 ## Live spectator link
 
 Friends can watch a read-only copy of the whole panel that updates as you play.
