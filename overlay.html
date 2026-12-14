@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shredsheet Career overlay</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%98%85%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --gold: #f5b82e; --gold-2: #ffd56b; --text: #fff; --muted: #c3c7dc; --scale: 1; }
+  html, body { margin: 0; background: transparent; overflow: hidden; width: 100vw; height: 100vh; font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: var(--text); }
+  .wrap { position: absolute; display: grid; gap: 12px; transform: scale(var(--scale)); }
+  .bl { left: 32px; bottom: 32px; transform-origin: bottom left; }
+  .br { right: 32px; bottom: 32px; transform-origin: bottom right; justify-items: end; }
+  .tl { left: 32px; top: 32px; transform-origin: top left; }
+  .tr { right: 32px; top: 32px; transform-origin: top right; justify-items: end; }
+  .card { background: rgba(12, 13, 19, .86); border: 1px solid rgba(255, 255, 255, .12); border-radius: 14px; padding: 14px 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); backdrop-filter: blur(6px); width: 440px; }
+  .band { font-size: 26px; font-weight: 900; letter-spacing: .3px; text-shadow: 0 2px 8px rgba(0, 0, 0, .6); }
+  .row { display: flex; align-items: center; gap: 12px; }
+  .tier { font-weight: 900; font-size: 15px; padding: 3px 12px; border-radius: 999px; background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: #1a1200; text-transform: uppercase; letter-spacing: .8px; }
+  .fans { font-size: 15px; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .fans b { color: var(--text); font-size: 18px; }
+  .bar { height: 10px; border-radius: 99px; background: rgba(255, 255, 255, .12); overflow: hidden; margin-top: 8px; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-2)); border-radius: 99px; transition: width .8s ease; }
+  .next { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .classes { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .now .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--gold); font-weight: 800; }
+  .now .venue { font-size: 20px; font-weight: 800; margin-top: 2px; }
+  .now .loc { font-size: 13px; color: var(--muted); }
+  .now .req { font-size: 14px; margin-top: 6px; }
+  .now .reward { font-size: 14px; margin-top: 4px; color: var(--gold-2); }
+  .toast { background: linear-gradient(135deg, rgba(40, 30, 6, .95), rgba(18, 14, 4, .95)); border: 1px solid var(--gold); border-radius: 14px; padding: 12px 18px; width: 440px; box-shadow: 0 0 24px rgba(245, 184, 46, .45); animation: pop .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+  .toast.out { animation: fade .5s ease forwards; }
+  .toast .t { font-weight: 900; font-size: 19px; color: var(--gold-2); }
+  .toast .s { font-size: 15px; }
+  @keyframes pop { from { transform: translateY(16px) scale(.9); opacity: 0; } }
+  @keyframes fade { to { transform: translateY(-8px); opacity: 0; } }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap bl" id="wrap">
+  <div id="toasts"></div>
+  <div class="card now hidden" id="now"></div>
+  <div class="card" id="status"></div>
+</div>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script>
+'use strict';
+const q = new URLSearchParams(location.search);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const wrap = document.getElementById('wrap');
+wrap.className = 'wrap ' + (['bl', 'br', 'tl', 'tr'].includes(q.get('pos')) ? q.get('pos') : 'bl');
+document.documentElement.style.setProperty('--scale', parseFloat(q.get('scale')) || 1);
+const hideReward = q.get('hidereward') === '1';
+let lastSeen = Date.now();
+let lastJson = '';
+
+function current() {
+  const ix = loadIndex();
+  return loadProfile(q.get('profile') || ix.active);
+}
+function draw() {
+  const p = current();
+  const json = p ? JSON.stringify(p) : '';
+  if (json === lastJson) return;
+  lastJson = json;
+  const status = document.getElementById('status');
+  const now = document.getElementById('now');
+  if (!p) { status.innerHTML = '<div class="band">Shredsheet Career</div><div class="next">No career found in this browser yet.</div>'; now.classList.add('hidden'); return; }
+  const fans = totalFans(p);
+  const f = fameFor(fans);
+  const pct = Math.max(0, Math.min(100, (fans - f.base) / (f.nextAt - f.base) * 100));
+  const cls = p.members.map((m, i) => m.cls ? (i === 0 ? '<b>' + esc(m.cls) + '</b>' : esc(m.cls)) : '').filter(Boolean).join(' · ');
+  status.innerHTML = `<div class="band">${esc(p.band)}</div>
+    <div class="row" style="margin-top:6px"><span class="tier">${esc(f.label)}</span><span class="fans"><b>${fans.toLocaleString()}</b> fans · <b>${money(p.cash || 0)}</b></span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="next">${(f.nextAt - fans).toLocaleString()} fans to ${esc(f.next)}</div>
+    ${cls ? `<div class="classes">${cls}</div>` : ''}
+    ${cityById[p.lastCity] ? `<div class="classes">On the road: ${esc(cityById[p.lastCity].name)}</div>` : ''}`;
+  const v = venueById[p.nowPlaying];
+  if (v) {
+    const done = !!p.records[v.id];
+    const reward = v.fame === 'Elite' ? 'Elite show: cash and fans' : hideReward && !done ? '???' : v.reward;
+    now.innerHTML = `<div class="label">Now playing</div><div class="venue">${esc(v.name)}</div><div class="loc">${esc(v.loc)} · ${esc(v.fame)} tier</div>
+      <div class="req"><b>${v.len}-song set:</b> ${esc(v.req)}</div><div class="reward">Reward: ${esc(reward)}</div>`;
+    now.classList.remove('hidden');
+  } else now.classList.add('hidden');
+  for (const e of (p.events || []).filter(e => e.at > lastSeen && e.kind !== 'set')) showToast(e);
+  lastSeen = Math.max(lastSeen, ...(p.events || []).map(e => e.at));
+}
+function showToast(e) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<div class="t">${esc(e.title)}</div><div class="s">${esc(e.sub)}</div>`;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => el.classList.add('out'), 6000);
+  setTimeout(() => el.remove(), 6600);
+}
+window.addEventListener('storage', draw);
+setInterval(draw, 1500);
+draw();
+</script>
+</body>
+</html>

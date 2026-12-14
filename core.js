@@ -1,0 +1,363 @@
+// Shredsheet Career: shared rules engine (used by the control panel and the overlay).
+// Class and challenge TEXT comes from data.js; the matching LOGIC lives here.
+'use strict';
+
+const TIER_NAMES = ['None', 'Van', 'Bus', 'Plane'];         // band Fame tiers (plus Plane ranks)
+const VENUE_TIERS = ['None', 'Van', 'Bus', 'Plane', 'Elite'];  // venue tiers; Elite venues need Plane II
+const ELITE_RANK = 2;
+const INSTRUMENTS = ['Guitar', 'Bass', 'Drums', 'Vocals', 'Keys', 'Pro Guitar', 'Pro Bass', 'Pro Drums', 'Pro Keys', 'Harmonies'];
+
+// ---------- Economy settings (tune freely) ----------
+const ECONOMY = {
+  cutPerTicket: { None: 2, Van: 3, Bus: 5, Plane: 8, Elite: 12 },        // band's cut per ticket, by venue tier
+  fallbackCap: { None: 300, Van: 1000, Bus: 5000, Plane: 18000, Elite: 30000 },
+  soldOutBonus: 0.10,       // extra pay when every song earns 5 stars or better
+  repeatShowRate: 0.5,      // pay for playing a venue you've already played
+  travelBase: { home: 0, stay: 0, van: 300, bus: 2000, domestic: 5000, abroad: 10000 },   // flat fare per trip; the rest of that city is then free
+  travelLabel: { home: 'Home city: no travel', stay: 'Already in town from your last gig: no travel', van: 'Gas money', bus: 'Tour bus', domestic: 'Flights', abroad: 'International flights' },
+  priceMult: [1, 5, 30, 200],                                 // boost prices by your Fame tier (None, Van, Bus, Plane)
+  boosts: [
+    { id: 'radio', name: 'Radio ad', base: 150, text: '+2 bonus stars at your next gig.' },
+    { id: 'pyro', name: 'Pyro and lights', base: 300, text: '+1 bonus star per song at your next Bus or Plane gig. If your next gig is smaller, it waits for a bigger one.' },
+    { id: 'session', name: 'Session player', base: 250, text: 'Borrow any class as an extra stand-in for your next gig.', needsClass: true },
+    { id: 'merch', name: 'Merch table', base: 100, text: '+50% cash from your next gig.' },
+    { id: 'bribe', name: 'Bribe the booker', base: 200, text: 'At your next gig, one song may ignore the setlist requirement.' },
+  ],
+};
+
+const cityById = Object.fromEntries(DATA.cities.map(c => [c.id, c]));
+const venueById = Object.fromEntries(DATA.venues.map(v => [v.id, v]));
+const classByName = Object.fromEntries(DATA.classes.map(c => [c.name, c]));
+
+function tierIdx(name) { return VENUE_TIERS.indexOf(name); }
+function rateFor(tierName) { return DATA.tiers[tierIdx(tierName)].rate; }
+
+function roman(n) {
+  const map = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+  let out = '';
+  for (const [v, s] of map) while (n >= v) { out += s; n -= v; }
+  return out;
+}
+
+// Fame tier, including Plane ranks (Plane II at 2x the Plane threshold, and so on).
+function fameFor(fans) {
+  const t = DATA.tiers;
+  const plane = t[3].unlock;
+  if (fans >= plane) {
+    const rank = Math.floor(fans / plane);
+    return {
+      idx: 3, rank, label: rank >= 2 ? 'Plane ' + roman(rank) : 'Plane', key: 'Plane-' + rank,
+      next: 'Plane ' + roman(rank + 1), base: rank * plane, nextAt: (rank + 1) * plane,
+    };
+  }
+  let i = 0;
+  for (let k = 0; k < 4; k++) if (fans >= t[k].unlock) i = k;
+  return { idx: i, rank: 0, label: t[i].name, key: t[i].name, next: t[i + 1].name, base: t[i].unlock, nextAt: t[i + 1].unlock };
+}
+
+function newProfile(name) {
+  return {
+    id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    version: 1,
+    band: name || 'New Band',
+    homeCity: '',
+    members: [0, 1, 2, 3].map(() => ({ name: '', instrument: '', cls: '', dualCity: '' })),
+    records: {},          // venueId -> { stars, bonus, songs, at, plays }
+    challengeLog: [],     // { id, name, tierLabel, tierKey, rateTier, fans, note, at }
+    downloaded: {},       // venueId -> true
+    nowPlaying: '',
+    setsPlayed: 0,
+    fanRequestAtSet: -1,  // setsPlayed value when the last Fan Request was logged
+    wildcardUses: {},     // memberIndex -> [tierKey,...] (stand-in Wildcard: once per Fame tier)
+    cash: 0,
+    boosts: {},           // armed one-gig boosts: id -> true (session: class name)
+    ledger: [],           // { at, label, amount }
+    lastCity: '',         // city of the last venue played (travel there is free)
+    events: [],
+    created: Date.now(),
+  };
+}
+
+function normalize(p) {
+  if (!p) return p;
+  if (typeof p.cash !== 'number') p.cash = 0;
+  p.boosts = p.boosts || {};
+  p.ledger = p.ledger || [];
+  p.records = p.records || {};
+  p.challengeLog = p.challengeLog || [];
+  p.downloaded = p.downloaded || {};
+  p.wildcardUses = p.wildcardUses || {};
+  p.lastCity = p.lastCity || '';
+  return p;
+}
+
+function venueFans(v, rec) { return rec ? (rec.stars + rec.bonus) * rateFor(v.fame) : 0; }
+
+function totalFans(p) {
+  let f = 0;
+  for (const [id, rec] of Object.entries(p.records)) { const v = venueById[id]; if (v) f += venueFans(v, rec); }
+  for (const c of p.challengeLog) f += c.fans;
+  return f;
+}
+
+function homeOf(p) { return cityById[p.homeCity] || null; }
+
+// Can this band play this venue right now? Returns { ok, why }.
+function access(v, p, fame) {
+  const T = fame.idx;
+  const t = tierIdx(v.fame);
+  const home = homeOf(p);
+  if (v.fame === 'Elite') return fame.idx >= 3 && fame.rank >= ELITE_RANK
+    ? { ok: true, why: 'Elite venue: open at Plane ' + roman(ELITE_RANK) }
+    : { ok: false, why: 'Elite venue: needs Plane ' + roman(ELITE_RANK) };
+  if (T >= 3) return { ok: true, why: 'Plane tier: the whole map is open' };
+  if (home && !v.world && t <= T) {
+    if (T === 0 && v.city === home.id) return { ok: true, why: 'Your home city' };
+    if (T === 1 && (home.van ? v.van === home.van : v.city === home.id)) return { ok: true, why: 'Your home Van Region' };
+    if (T === 2 && (home.bus ? v.bus === home.bus : v.city === home.id)) return { ok: true, why: 'Your home Bus Region' };
+  }
+  for (let i = 0; i < p.members.length; i++) {
+    const m = p.members[i];
+    if (m.cls === 'Dual Citizenship' && m.dualCity && m.dualCity === v.city) {
+      const limit = T + (i === 0 ? 1 : 0);
+      if (t <= limit) return { ok: true, why: i === 0 ? 'Dual Citizenship (one tier early)' : 'Dual Citizenship' };
+    }
+  }
+  if (!home) return { ok: false, why: 'Pick a home city on the Band tab' };
+  if (t > T) return { ok: false, why: 'Needs ' + v.fame + ' tier' };
+  if (v.world) return { ok: false, why: 'Abroad: opens at Plane tier' };
+  if (T === 0) return { ok: false, why: 'Outside your home city' };
+  if (T === 1) return { ok: false, why: 'Outside your home Van Region' };
+  return { ok: false, why: 'Outside your home Bus Region' };
+}
+
+// Bonus stars for one setlist. songs: [{ stars (0-6, gold = 6), fc (bool), solos (int) }]
+function computeBonuses(p, v, songs) {
+  const home = homeOf(p);
+  const n = songs.length;
+  const t = tierIdx(v.fame);
+  const inHomeCity = !!home && v.city === home.id;
+  const inHomeVan = !!home && !v.world && (home.van ? v.van === home.van : inHomeCity);
+  const any = f => songs.some(f);
+  const all = f => n > 0 && songs.every(f);
+  const lines = [];
+  const boosts = p.boosts || {};
+  const crew = p.members.slice();
+  if (boosts.session) crew.push({ name: 'Session player', cls: boosts.session, session: true });
+  crew.forEach((m, i) => {
+    if (!m.cls || !n) return;
+    const P = i === 0;
+    let a = 0, why = '';
+    switch (m.cls) {
+      case 'Shredder': {
+        const solos = songs.reduce((s, x) => s + (x.solos || 0), 0);
+        if (P) { a = solos; why = solos + ' solo(s) at 100%'; } else { a = solos > 0 ? 1 : 0; why = solos > 0 ? 'hit a solo at 100%' : 'no 100% solo'; }
+        break;
+      }
+      case 'Perfectionist': {
+        const fcs = songs.filter(x => x.fc).length;
+        if (P) { a = 2 * fcs; why = fcs + ' full combo(s)'; } else { a = any(x => x.fc || x.stars >= 6) ? 1 : 0; why = a ? 'gold stars or a full combo' : 'no gold stars or full combo'; }
+        break;
+      }
+      case 'Closer': {
+        const last = songs[n - 1];
+        if (P) { a = last.stars; why = 'last song paid twice'; } else { a = last.stars >= 5 ? 1 : 0; why = a ? 'last song 5+ stars' : 'last song under 5 stars'; }
+        break;
+      }
+      case 'Opener': {
+        if (P) { let k = 0; while (k < n && songs[k].stars >= 5) k++; a = k; why = k + ' song(s) at 5+ from the top'; }
+        else { a = songs[0].stars >= 5 ? 1 : 0; why = a ? 'first song 5+ stars' : 'first song under 5 stars'; }
+        break;
+      }
+      case 'Steady Hand': {
+        const ok = all(x => x.stars >= 4);
+        a = ok ? (P ? n : 1) : 0; why = ok ? 'every song 4+ stars' : 'a song under 4 stars';
+        break;
+      }
+      case 'Hometown Hero':
+        if (P) { a = inHomeVan ? n : 0; why = inHomeVan ? 'in your home Van Region' : 'outside your home Van Region'; }
+        else { a = inHomeCity ? 1 : 0; why = inHomeCity ? 'in your home city' : 'outside your home city'; }
+        break;
+      case 'Tour Manager':
+        if (P) { a = inHomeCity ? 0 : n; why = inHomeCity ? 'in your home city' : 'away from your home city'; }
+        else { a = inHomeVan ? 0 : 1; why = inHomeVan ? 'inside your home Van Region' : 'outside your home Van Region'; }
+        break;
+      case 'Headliner':
+        a = t >= 2 ? (P ? n : 1) : 0; why = t >= 2 ? 'a ' + v.fame + ' venue' : 'below Bus';
+        break;
+      default:
+        a = 0; why = 'utility class (no bonus stars)';
+    }
+    lines.push({ member: i, who: P ? (m.name || 'You') : (m.name || 'Stand-in ' + i), cls: m.cls, role: P ? 'player' : 'stand-in', amount: a, why });
+  });
+  if (n && boosts.radio) lines.push({ who: 'Boost', cls: 'Radio ad', role: 'boost', amount: 2, why: '+2 bonus stars' });
+  if (n && boosts.pyro) lines.push({ who: 'Boost', cls: 'Pyro and lights', role: 'boost', amount: t >= 2 ? n : 0, why: t >= 2 ? '+1 per song' : 'saved for your next Bus or Plane gig' });
+  return lines;
+}
+
+// ---------- Cash ----------
+function travelCategory(v, p) {
+  const home = homeOf(p);
+  if (!home) return 'domestic';
+  if (v.city === home.id) return 'home';
+  if (p.lastCity && v.city === p.lastCity) return 'stay';
+  if (p.members.some(m => m.cls === 'Dual Citizenship' && m.dualCity === v.city)) return 'home';
+  if (v.world) return 'abroad';
+  if (home.van && v.van === home.van) return 'van';
+  if (home.bus && v.bus === home.bus) return 'bus';
+  return 'domestic';
+}
+function travelCost(v, p) {
+  const cat = travelCategory(v, p);
+  return { cat, label: ECONOMY.travelLabel[cat], cost: ECONOMY.travelBase[cat] };
+}
+const round10 = x => Math.round(x / 10) * 10;
+function gigCash(p, v, songs) {
+  const n = songs.length || 1;
+  const cap = typeof v.cap === 'number' ? v.cap : ECONOMY.fallbackCap[v.fame];
+  const capped = songs.reduce((s, x) => s + Math.min(5, x.stars), 0);
+  const fill = Math.min(1, capped / (5 * n));
+  const soldOut = songs.length > 0 && songs.every(x => x.stars >= 5);
+  let tickets = cap * fill * ECONOMY.cutPerTicket[v.fame] * (soldOut ? 1 + ECONOMY.soldOutBonus : 1);
+  const repeat = !!p.records[v.id];
+  if (repeat) tickets *= ECONOMY.repeatShowRate;
+  tickets = round10(tickets);
+  const merch = p.boosts && p.boosts.merch ? round10(tickets * 0.5) : 0;
+  const tr = travelCost(v, p);
+  return { cap, fill, soldOut, repeat, tickets, merch, travel: tr.cost, travelLabel: tr.label, net: tickets + merch - tr.cost };
+}
+function boostPrice(b, fame) { return b.base * ECONOMY.priceMult[fame.idx]; }
+function buyBoost(p, id, cls) {
+  const b = ECONOMY.boosts.find(x => x.id === id);
+  const fame = fameFor(totalFans(p));
+  const price = boostPrice(b, fame);
+  if (p.boosts[id]) return { ok: false, msg: 'You already have this boost ready.' };
+  if (b.needsClass && !cls) return { ok: false, msg: 'Pick a class for the session player.' };
+  if (p.cash < price) return { ok: false, msg: 'Not enough cash.' };
+  p.cash -= price;
+  p.boosts[id] = b.needsClass ? cls : true;
+  addLedger(p, b.name + (b.needsClass ? ' (' + cls + ')' : ''), -price);
+  return { ok: true, price };
+}
+function addLedger(p, label, amount) {
+  p.ledger = p.ledger || [];
+  p.ledger.push({ at: Date.now(), label, amount });
+  if (p.ledger.length > 200) p.ledger = p.ledger.slice(-200);
+}
+
+// Record a played set. Returns a summary of what changed.
+function recordSet(p, v, songs, manualAdjust) {
+  const before = totalFans(p);
+  const fameBefore = fameFor(before);
+  const stars = songs.reduce((s, x) => s + x.stars, 0);
+  const lines = computeBonuses(p, v, songs);
+  const bonus = Math.max(0, lines.reduce((s, l) => s + l.amount, 0) + (manualAdjust || 0));
+  const cash = gigCash(p, v, songs);
+  const usedBoosts = Object.keys(p.boosts || {}).filter(k => k !== 'pyro' || tierIdx(v.fame) >= 2);
+  const old = p.records[v.id];
+  const firstClear = !old;
+  const newTotal = stars + bonus;
+  const oldTotal = old ? old.stars + old.bonus : -1;
+  const improved = newTotal > oldTotal;
+  if (improved) p.records[v.id] = { stars, bonus, songs, at: Date.now(), plays: (old ? old.plays || 1 : 0) + 1 };
+  else old.plays = (old.plays || 1) + 1;
+  p.setsPlayed = (p.setsPlayed || 0) + 1;
+  p.cash = (p.cash || 0) + cash.net;
+  addLedger(p, 'Gig: ' + v.name + (cash.travel ? ' (after ' + cash.travelLabel.toLowerCase() + ')' : ''), cash.net);
+  for (const k of usedBoosts) delete p.boosts[k];
+  p.lastCity = v.city;
+  const after = totalFans(p);
+  const fameAfter = fameFor(after);
+  const res = { stars, bonus, lines, newTotal, oldTotal, improved, firstClear, fansGained: after - before, fameBefore, fameAfter, cash, usedBoosts };
+  if (firstClear && v.fame === 'Elite') pushEvent(p, 'reward', 'Elite show complete!', v.name + ', ' + v.loc);
+  else if (firstClear) pushEvent(p, 'reward', 'New song unlocked!', v.reward + ' (' + v.era + ')');
+  if (fameAfter.key !== fameBefore.key) pushEvent(p, 'tier', 'Tier up: ' + fameAfter.label + '!', after.toLocaleString() + ' fans');
+  pushEvent(p, 'set', v.name, (improved ? '+' + (after - before).toLocaleString() + ' fans · ' : '') + money(cash.net));
+  return res;
+}
+
+function money(x) { return (x < 0 ? '−$' : '$') + Math.abs(Math.round(x)).toLocaleString(); }
+
+function pushEvent(p, kind, title, sub) {
+  p.events = p.events || [];
+  p.events.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), at: Date.now(), kind, title, sub });
+  if (p.events.length > 40) p.events = p.events.slice(-40);
+}
+
+// ---------- Challenges ----------
+function limitKind(limit) {
+  const l = (limit || '').toLowerCase();
+  if (l === 'once') return 'once';
+  if (l.includes('fame tier')) return 'tier';
+  if (l.includes('between venue')) return 'between';
+  if (l.startsWith('once per')) return 'note'; // per instrument / per album / per Pro instrument
+  return 'unlimited';
+}
+
+function challengeStatus(p, ch, fame) {
+  const entries = p.challengeLog.filter(e => e.name === ch.name);
+  const unlockIdx = tierIdx(ch.unlock);
+  const kind = limitKind(ch.limit);
+  if (fame.idx < unlockIdx) return { state: 'locked', text: 'Unlocks at ' + ch.unlock + ' tier', entries, kind };
+  if (kind === 'once' && entries.length) return { state: 'done', text: 'Completed', entries, kind };
+  if (kind === 'tier' && entries.some(e => e.tierKey === fame.key)) return { state: 'done', text: 'Done for ' + fame.label + ' (recharges at ' + fame.next + ')', entries, kind };
+  if (kind === 'between' && entries.length && (p.fanRequestAtSet ?? -1) >= (p.setsPlayed || 0)) return { state: 'done', text: 'Play a venue setlist to recharge', entries, kind };
+  return { state: 'open', text: kind === 'note' ? 'Available (one per ' + ch.limit.replace(/^Once per /i, '') + ')' : 'Available', entries, kind };
+}
+
+function logChallenge(p, ch, note) {
+  const fans = totalFans(p);
+  const fame = fameFor(fans);
+  const st = challengeStatus(p, ch, fame);
+  if (st.state !== 'open') return { ok: false, msg: st.text };
+  if (st.kind === 'note') {
+    const n = (note || '').trim();
+    if (!n) return { ok: false, msg: 'Say which ' + ch.limit.replace(/^Once per /i, '') + ' this was.' };
+    if (st.entries.some(e => (e.note || '').trim().toLowerCase() === n.toLowerCase())) return { ok: false, msg: 'Already logged for "' + n + '".' };
+  }
+  const rateTier = TIER_NAMES[fame.idx];
+  const gained = ch.reward * rateFor(rateTier);
+  p.challengeLog.push({ id: Date.now().toString(36), name: ch.name, tierLabel: fame.label, tierKey: fame.key, rateTier, fans: gained, note: (note || '').trim(), at: Date.now() });
+  if (st.kind === 'between') p.fanRequestAtSet = p.setsPlayed || 0;
+  const fameAfter = fameFor(totalFans(p));
+  pushEvent(p, 'challenge', 'Challenge: ' + ch.name, '+' + gained.toLocaleString() + ' fans');
+  if (fameAfter.key !== fame.key) pushEvent(p, 'tier', 'Tier up: ' + fameAfter.label + '!', totalFans(p).toLocaleString() + ' fans');
+  return { ok: true, fans: gained };
+}
+
+// Progress hints for milestone challenges that the app can measure.
+function challengeHint(p, ch) {
+  const done = Object.keys(p.records).map(id => venueById[id]).filter(Boolean);
+  const home = homeOf(p);
+  switch (ch.name) {
+    case 'Road Dog': return done.length + ' / 10 venues completed';
+    case 'Sold Out': return done.filter(v => v.fame === 'Plane').length ? 'You have completed a Plane venue' : 'No Plane venue completed yet';
+    case 'World Tour': {
+      const cont = new Set(done.map(v => cityById[v.city].continent));
+      return cont.size + ' / 3 continents';
+    }
+    case 'Local Legend': {
+      if (!home) return 'Pick a home city first';
+      const need = DATA.venues.filter(v => !v.world && (home.van ? v.van === home.van : v.city === home.id) && tierIdx(v.fame) <= 1);
+      const have = need.filter(v => p.records[v.id]).length;
+      return have + ' / ' + need.length + ' None and Van venues in your home Van Region';
+    }
+    default: return '';
+  }
+}
+
+// ---------- Storage ----------
+const Store = {
+  mem: {},
+  get(k) { try { const s = localStorage.getItem(k); return s == null ? null : JSON.parse(s); } catch (e) { return this.mem[k] ?? null; } },
+  set(k, v) { this.mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable: keep in memory */ } },
+  del(k) { delete this.mem[k]; try { localStorage.removeItem(k); } catch (e) { } },
+};
+const KEY_INDEX = 'shred.index';
+function profileKey(id) { return 'shred.profile.' + id; }
+function loadIndex() { return Store.get(KEY_INDEX) || { profiles: [], active: '' }; }
+function saveIndex(ix) { Store.set(KEY_INDEX, ix); }
+function loadProfile(id) { return id ? normalize(Store.get(profileKey(id))) : null; }
+function saveProfile(p) { p.updated = Date.now(); Store.set(profileKey(p.id), p); }
+
+if (typeof module !== 'undefined') module.exports = { VENUE_TIERS, ECONOMY, gigCash, travelCost, buyBoost, boostPrice, normalize, money, fameFor, access, computeBonuses, recordSet, totalFans, newProfile, challengeStatus, logChallenge, challengeHint, cityById, venueById, roman };

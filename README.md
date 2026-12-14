@@ -1,0 +1,87 @@
+# Shredsheet Career
+
+A homebrew career mode for Rock Band 3 Deluxe, built from "The Shredsheet".
+It runs entirely in the browser: no install, no account, no server.
+
+## What's in the folder
+
+| File | What it is |
+|---|---|
+| `index.html` | The control panel: set up your band, browse venues, record sets, log challenges, track rewards. |
+| `overlay.html` | The stream overlay for OBS (transparent background). |
+| `data.js` | Every venue, class, challenge and tier, exported from the Shredsheet. |
+| `map.js` | The world map (countries and US states) and each city's position on it. |
+| `core.js` | The rules: venue access, bonus stars, fans, Plane ranks, challenge limits. |
+| `panel.js`, `style.css` | The control panel's code and look. |
+| `tools/build_data.py` | Rebuilds `data.js` from an Excel export of the Shredsheet. |
+
+## Putting it online (GitHub Pages, free)
+
+1. Create a GitHub account if you don't have one, then make a new **public** repository (for example `shredsheet-career`).
+2. On the repository page, choose **Add file → Upload files**, drag in everything from this folder (keep `tools/` too), and commit.
+3. Go to **Settings → Pages**. Under "Build and deployment", set Source to **Deploy from a branch**, pick the `main` branch and the `/ (root)` folder, and save.
+4. After a minute, your site is live at `https://YOUR-NAME.github.io/shredsheet-career/`. Share that link with friends.
+
+You can also just double-click `index.html` to run it from your own computer, but the stream setup below works best with the online version.
+
+## How saves work
+
+Each career is saved in the browser that created it. Several careers can live side by side (pick one from the menu at the top right).
+Nothing is uploaded anywhere, so friends using the same link each have their own careers.
+Use **Stream & data → Export this career** to back up a career or move it to another browser, and **Import a career** to load it.
+
+## Streaming with OBS
+
+1. **Overlay:** In OBS, add a **Browser** source. Paste the overlay link from the app's **Stream & data** tab, set the size to 1920 × 1080, and keep the background transparent.
+2. **Control panel:** In OBS, open **Docks → Custom Browser Docks** and add the site's address (the `index.html` page).
+   OBS docks and Browser Sources share the same storage, so anything you record in the dock appears on the overlay within a second or two.
+3. Run your career from the OBS dock. If you started it in Chrome or Firefox first, Export it there and Import it in the dock.
+
+Overlay link options (add them to the end of the link):
+
+| Option | Effect |
+|---|---|
+| `&pos=br` | Corner: `bl` (default), `br`, `tl` or `tr` |
+| `&scale=1.3` | Make it bigger or smaller |
+| `&hidereward=1` | Show "???" for a venue's reward until you clear it |
+
+## The map
+
+The Venues tab opens on a world map. Gold markers are cities with venues you can play now, green ones are cleared, and grey ones are locked.
+Tinted US states are within your reach at your current tier. Scroll or use +/− to zoom, drag to move, and click a city to see its venues.
+The buttons above the map jump to your home region, North America, Europe, Asia-Pacific, South America or the whole world.
+Switch to **List** for the old scrolling list with an area filter.
+
+If you add a new city to the Shredsheet, it also needs a position: add its latitude and longitude to `tools/coords.json` and rebuild the map
+with `tools/build_map.mjs` (needs Node.js; run `npm install d3-geo topojson-client topojson-simplify world-atlas us-atlas` in `tools` first).
+
+## Elite venues
+
+Elite venues are 7-song shows in cities the rest of the map doesn't cover (Dubai, Shanghai, Hong Kong, Seoul, Singapore, Manila, Mumbai,
+Johannesburg, Cairo, Santiago, Bogotá and Warsaw). They open at Plane II (30,000 fans), award no song, and pay 300 fans per star and a
+$12 cut per ticket. They live in `tools/elite_venues.json`, not in the Shredsheet, and `tools/build_data.py` merges them into `data.js`.
+To add more, add an entry there (with its latitude and longitude), rebuild `data.js`, and rebuild the map.
+
+## Cash, travel and boosts
+
+Every gig pays ticket sales: venue capacity × how full the room was (your stars out of 5 per song) × your cut per ticket for that venue tier.
+Every song at 5 stars or better adds a sold-out bonus, and a repeat show at a venue you've already played pays half.
+Leaving your home city costs a flat fare per trip (gas, tour bus, flights or international flights, depending on how far from home the city is). Dual Citizenship cities travel free, and so does the city of your last gig, so a city costs one fare however many of its venues you play in a row.
+Cash buys one-gig boosts on the **Cash & boosts** tab; boost prices rise with your Fame tier.
+
+All of these numbers live in the `ECONOMY` block at the top of `core.js`, so they're easy to tune.
+
+## Updating the venues, classes or challenges
+
+The text of every venue, class and challenge comes from the Shredsheet. To pull in changes:
+
+1. In Google Sheets, choose **File → Download → Microsoft Excel (.xlsx)** and save it as `tools/shredsheet.xlsx`.
+2. In the `tools` folder, run `pip install openpyxl` once, then `python build_data.py`.
+3. Move the new `data.js` up into the main folder (replacing the old one) and upload it to GitHub.
+
+Careers keep working after an update, because each venue is identified by its name and location.
+Adding, removing or re-sorting rows is safe. Renaming a venue (or changing its Location) makes it count as a new venue, so a career that had completed it loses that record.
+
+Class **wording** updates automatically, but the **math** for each class lives in `core.js` (`computeBonuses`).
+If a class's rule changes, that function needs a matching edit. New challenges work automatically if their limit is one of:
+"Once", "Once per Fame tier", "Once per <something>" (asks which one), or "Once between venue setlists".
