@@ -174,8 +174,10 @@ function renderVenues() {
   bindVenueButtons($('#main'));
 }
 function bindVenueButtons(root) {
-  root.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', () => openPlay(b.dataset.play)));
-  root.querySelectorAll('[data-now]').forEach(b => b.addEventListener('click', () => {
+  // the map's city panel sits inside #main, so skip buttons that already have a handler
+  const fresh = sel => [...root.querySelectorAll(sel)].filter(b => !b.dataset.bound && (b.dataset.bound = '1'));
+  fresh('[data-play]').forEach(b => b.addEventListener('click', () => openPlay(b.dataset.play)));
+  fresh('[data-now]').forEach(b => b.addEventListener('click', () => {
     P.nowPlaying = P.nowPlaying === b.dataset.now ? '' : b.dataset.now; save(); renderVenues();
   }));
 }
