@@ -15,6 +15,15 @@ const ECONOMY = {
   repeatShowRate: 0.5,      // pay for playing a venue you've already played
   travelBase: { home: 0, stay: 0, van: 300, bus: 2000, domestic: 5000, abroad: 10000 },   // flat fare per trip; the rest of that city is then free
   travelLabel: { home: 'Home city: no travel', stay: 'Already in town from your last gig: no travel', van: 'Gas money', bus: 'Tour bus', domestic: 'Flights', abroad: 'International flights' },
+  // Ticket draw: each song sells tickets as if it earned at most this many stars (fans are not affected).
+  // Upgrades are permanent and bought once each, in order.
+  drawStart: 3,
+  drawLevels: [
+    { name: 'Street team', stars: 3.5, price: 6000, text: 'Flyers and word of mouth.' },
+    { name: 'Publicist', stars: 4, price: 40000, text: 'Press and radio interviews.' },
+    { name: 'Booking agent', stars: 4.5, price: 200000, text: 'Better dates and better ticket deals.' },
+    { name: 'Tour promoter', stars: 5, price: 600000, text: 'Full rooms, and the sold-out bonus.' },
+  ],
   priceMult: [1, 5, 30, 200],                                 // boost prices by your Fame tier (None, Van, Bus, Plane)
   boosts: [
     { id: 'radio', name: 'Radio ad', base: 150, text: '+2 bonus stars at your next gig.' },
@@ -73,6 +82,7 @@ function newProfile(name) {
     boosts: {},           // armed one-gig boosts: id -> true (session: class name)
     ledger: [],           // { at, label, amount }
     lastCity: '',         // city of the last venue played (travel there is free)
+    drawLevel: 0,         // ticket draw upgrades bought (ECONOMY.drawLevels)
     events: [],
     created: Date.now(),
   };
@@ -88,6 +98,7 @@ function normalize(p) {
   p.downloaded = p.downloaded || {};
   p.wildcardUses = p.wildcardUses || {};
   p.lastCity = p.lastCity || '';
+  p.drawLevel = p.drawLevel || 0;
   return p;
 }
 
@@ -212,19 +223,36 @@ function travelCost(v, p) {
   return { cat, label: ECONOMY.travelLabel[cat], cost: ECONOMY.travelBase[cat] };
 }
 const round10 = x => Math.round(x / 10) * 10;
-function gigCash(p, v, songs) {
+function drawStars(p) { const l = p.drawLevel || 0; return l ? ECONOMY.drawLevels[l - 1].stars : ECONOMY.drawStart; }
+function nextDraw(p) { return ECONOMY.drawLevels[p.drawLevel || 0] || null; }
+function buyDraw(p) {
+  const d = nextDraw(p);
+  if (!d) return { ok: false, msg: 'Your ticket draw is already maxed out.' };
+  if (p.cash < d.price) return { ok: false, msg: 'Not enough cash.' };
+  p.cash -= d.price;
+  p.drawLevel = (p.drawLevel || 0) + 1;
+  addLedger(p, `${d.name} (ticket draw ${d.stars}★)`, -d.price);
+  return { ok: true, price: d.price, level: d };
+}
+function ticketSales(p, v, songs, limit) {
   const n = songs.length || 1;
   const cap = typeof v.cap === 'number' ? v.cap : ECONOMY.fallbackCap[v.fame];
-  const capped = songs.reduce((s, x) => s + Math.min(5, x.stars), 0);
-  const fill = Math.min(1, capped / (5 * n));
-  const soldOut = songs.length > 0 && songs.every(x => x.stars >= 5);
-  let tickets = cap * fill * ECONOMY.cutPerTicket[v.fame] * (soldOut ? 1 + ECONOMY.soldOutBonus : 1);
+  const counted = songs.reduce((s, x) => s + Math.min(5, limit, x.stars), 0);
+  const fill = Math.min(1, counted / (5 * n));
+  const soldOut = limit >= 5 && songs.length > 0 && songs.every(x => x.stars >= 5);
+  let t = cap * fill * ECONOMY.cutPerTicket[v.fame] * (soldOut ? 1 + ECONOMY.soldOutBonus : 1);
+  if (p.records[v.id]) t *= ECONOMY.repeatShowRate;
+  return { cap, fill, soldOut, tickets: round10(t) };
+}
+function gigCash(p, v, songs) {
+  const limit = drawStars(p);
+  const { cap, fill, soldOut, tickets } = ticketSales(p, v, songs, limit);
+  const full = ticketSales(p, v, songs, 5).tickets;   // what the same set would sell with a maxed-out draw
+  const lostToDraw = full - tickets;
   const repeat = !!p.records[v.id];
-  if (repeat) tickets *= ECONOMY.repeatShowRate;
-  tickets = round10(tickets);
   const merch = p.boosts && p.boosts.merch ? round10(tickets * 0.5) : 0;
   const tr = travelCost(v, p);
-  return { cap, fill, soldOut, repeat, tickets, merch, travel: tr.cost, travelLabel: tr.label, net: tickets + merch - tr.cost };
+  return { cap, fill, soldOut, repeat, tickets, merch, draw: limit, lostToDraw, travel: tr.cost, travelLabel: tr.label, net: tickets + merch - tr.cost };
 }
 function boostPrice(b, fame) { return b.base * ECONOMY.priceMult[fame.idx]; }
 function buyBoost(p, id, cls) {
@@ -381,4 +409,4 @@ function saveIndex(ix) { Store.set(KEY_INDEX, ix); }
 function loadProfile(id) { return id ? normalize(Store.get(profileKey(id))) : null; }
 function saveProfile(p) { p.updated = Date.now(); Store.set(profileKey(p.id), p); }
 
-if (typeof module !== 'undefined') module.exports = { rewardSongs, songDone, rewardDone, songsLeft, setDownloaded, VENUE_TIERS, ECONOMY, gigCash, travelCost, buyBoost, boostPrice, normalize, money, fameFor, access, computeBonuses, recordSet, totalFans, newProfile, challengeStatus, logChallenge, challengeHint, cityById, venueById, roman };
+if (typeof module !== 'undefined') module.exports = { drawStars, nextDraw, buyDraw, rewardSongs, songDone, rewardDone, songsLeft, setDownloaded, VENUE_TIERS, ECONOMY, gigCash, travelCost, buyBoost, boostPrice, normalize, money, fameFor, access, computeBonuses, recordSet, totalFans, newProfile, challengeStatus, logChallenge, challengeHint, cityById, venueById, roman };

@@ -207,3 +207,11 @@ table.rewards td { vertical-align: top; }
 .songs-peek { font-size: 13px; margin: 2px 0 4px; }
 .songs-peek summary { cursor: pointer; color: var(--muted); }
 body.watch .songlist input:disabled + * { opacity: 1; }
+
+/* ticket draw upgrades */
+.draw-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+.draw-step { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: grid; gap: 2px; font-size: 13px; opacity: .55; }
+.draw-step b { font-size: 16px; }
+.draw-step.done { opacity: 1; border-color: var(--gold); background: rgba(255, 196, 0, .06); }
+.draw-step.next { opacity: 1; border-style: dashed; }
+@media (max-width: 720px) { .draw-steps { grid-template-columns: repeat(2, 1fr); } }

@@ -87,6 +87,12 @@ To add more, add an entry there (with its latitude and longitude), rebuild `data
 
 ## Cash, travel and boosts
 
+**Ticket draw.** Every career starts with a 3★ ticket draw: each song sells tickets as if it earned at most 3 stars, however well
+you played. Fans are never affected. Raise it permanently on the Cash tab: Street team 3.5★ ($6,000), Publicist 4★ ($40,000),
+Booking agent 4.5★ ($200,000), Tour promoter 5★ ($600,000, which also turns on the sold-out bonus). Even at 3★, a full clear of
+any city pays more than the flight there. Prices live in `ECONOMY.drawLevels` in `core.js`.
+
+
 Every gig pays ticket sales: venue capacity × how full the room was (your stars out of 5 per song) × your cut per ticket for that venue tier.
 Every song at 5 stars or better adds a sold-out bonus, and a repeat show at a venue you've already played pays half.
 Leaving your home city costs a flat fare per trip (gas, tour bus, flights or international flights, depending on how far from home the city is). Dual Citizenship cities travel free, and so does the city of your last gig, so a city costs one fare however many of its venues you play in a row.

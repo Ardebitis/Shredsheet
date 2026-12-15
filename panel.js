@@ -435,7 +435,8 @@ function renderPlay() {
       ${lines.length ? `<ul class="lines">${lines.map(l => `<li><b>+${l.amount}</b> ${esc(l.cls)} ${l.role === 'boost' ? '(boost)' : `(${esc(l.who)}, ${l.role})`}: ${esc(l.why)}</li>`).join('')}</ul>` : '<p class="muted">No classes set. Add them on the Band tab.</p>'}
       <h3 style="margin-top:14px">Cash</h3>
       <table class="cashtable"><tbody>
-        <tr><td>Ticket sales: ~${fmt(cash.cap)} capacity × ${Math.round(cash.fill * 100)}% full × $${ECONOMY.cutPerTicket[v.fame]}${cash.soldOut ? ' + ' + Math.round(ECONOMY.soldOutBonus * 100) + '% sold-out bonus' : ''}${cash.repeat ? ' × ' + Math.round(ECONOMY.repeatShowRate * 100) + '% (repeat show)' : ''}</td><td class="num">${money(cash.tickets)}</td></tr>
+        <tr><td>Ticket sales: ~${fmt(cash.cap)} capacity × ${Math.round(cash.fill * 100)}% full${cash.draw < 5 ? ` (draw counts up to ${cash.draw}★ a song)` : ''} × $${ECONOMY.cutPerTicket[v.fame]}${cash.soldOut ? ' + ' + Math.round(ECONOMY.soldOutBonus * 100) + '% sold-out bonus' : ''}${cash.repeat ? ' × ' + Math.round(ECONOMY.repeatShowRate * 100) + '% (repeat show)' : ''}</td><td class="num">${money(cash.tickets)}</td></tr>
+        ${cash.lostToDraw > 0 ? `<tr><td colspan="2" class="muted" style="font-size:12px">A maxed-out ticket draw would have sold ${money(cash.lostToDraw)} more. Upgrades are on the Cash tab.</td></tr>` : ''}
         ${cash.merch ? `<tr><td>Merch table</td><td class="num">${money(cash.merch)}</td></tr>` : ''}
         <tr><td>${esc(cash.travelLabel)}</td><td class="num">${cash.travel ? money(-cash.travel) : '$0'}</td></tr>
         <tr><td><b>Net</b></td><td class="num"><b class="${cash.net < 0 ? 'neg' : 'cash'}">${money(cash.net)}</b></td></tr>
@@ -467,11 +468,28 @@ function renderPlay() {
 }
 
 // ---------- cash & boosts ----------
+function drawCard() {
+  const cur = drawStars(P), next = nextDraw(P), lvl = P.drawLevel || 0;
+  const steps = [{ name: 'Starting draw', stars: ECONOMY.drawStart, price: 0 }, ...ECONOMY.drawLevels];
+  return `<div class="card draw" style="margin-bottom:18px">
+    <div class="row" style="align-items:flex-start">
+      <div style="flex:1;min-width:260px">
+        <h3 style="margin:0 0 4px">Ticket draw: ${cur}★</h3>
+        <p class="muted" style="font-size:13px;margin:0">Each song sells tickets as if it earned at most ${cur} stars. Fans aren't affected. Upgrades are permanent.</p>
+      </div>
+      ${next ? `<div style="text-align:right"><div><b>Next: ${esc(next.name)}</b> → ${next.stars}★</div><div class="muted" style="font-size:12px">${esc(next.text)}</div>
+        <div class="row" style="justify-content:flex-end;margin-top:6px"><span class="cash">${money(next.price)}</span><button class="primary small" id="buyDraw" ${P.cash < next.price ? 'disabled' : ''}>Hire</button></div></div>`
+        : '<div class="cash"><b>Maxed out</b>: full rooms and the sold-out bonus.</div>'}
+    </div>
+    <div class="draw-steps">${steps.map((s, i) => `<div class="draw-step ${i <= lvl ? 'done' : ''} ${i === lvl + 1 ? 'next' : ''}"><b>${s.stars}★</b><span>${esc(s.name)}</span><span class="muted">${s.price ? money(s.price) : 'Free'}</span></div>`).join('')}</div>
+  </div>`;
+}
 function renderCash() {
   const fame = fameFor(totalFans(P));
   $('#main').innerHTML = `
     <h2>Cash &amp; boosts</h2>
-    <p class="lead">Every gig pays ticket sales, minus travel when you leave your home city. Spend it on one-gig boosts. Boost prices rise with your Fame tier.</p>
+    <p class="lead">Every gig pays ticket sales, minus travel when you leave your home city. Spend it on permanent ticket draw upgrades and one-gig boosts. Boost prices rise with your Fame tier.</p>
+    ${drawCard()}
     <div class="grid2">
       <div class="card">
         <div class="stat" style="margin-bottom:14px"><div class="k">Cash</div><div class="v ${P.cash < 0 ? 'neg' : 'cash'}">${money(P.cash)}</div></div>
@@ -493,12 +511,19 @@ function renderCash() {
           <tr><th>Tier</th><th class="num">Cut per ticket</th></tr>
           ${VENUE_TIERS.map(t => `<tr><td><span class="badge t-${t}">${t}</span></td><td class="num">$${ECONOMY.cutPerTicket[t]}</td></tr>`).join('')}
         </tbody></table>
-        <p class="muted" style="font-size:13px">Ticket sales = capacity × how full the room was (your stars out of 5 per song) × your cut. Every song at 5 stars or better adds ${Math.round(ECONOMY.soldOutBonus * 100)}%. A repeat show at a venue you've played pays ${Math.round(ECONOMY.repeatShowRate * 100)}%.</p>
+        <p class="muted" style="font-size:13px">Ticket sales = capacity × how full the room was (your stars out of 5 per song, counted up to your ticket draw) × your cut. With a 5★ draw, every song at 5 stars or better adds ${Math.round(ECONOMY.soldOutBonus * 100)}%. A repeat show at a venue you've played pays ${Math.round(ECONOMY.repeatShowRate * 100)}%.</p>
         <p class="muted" style="font-size:13px">Travel is a flat fare per trip: ${Object.entries(ECONOMY.travelBase).filter(([k]) => k !== 'home').map(([k, x]) => esc(ECONOMY.travelLabel[k].toLowerCase()) + ' ' + money(x)).join(', ')}. Your home city, Dual Citizenship cities, and the city of your last gig are free, so clearing a city in one trip pays only one fare.</p>
       </div>
     </div>
     <h3>Recent cash</h3>
     ${P.ledger.length ? `<div class="card"><table><tbody>${P.ledger.slice().reverse().slice(0, 30).map(e => `<tr><td>${esc(e.label)}</td><td class="num ${e.amount < 0 ? 'neg' : 'cash'}">${money(e.amount)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Play a gig to earn your first cash.</p>'}`;
+  const drawBtn = $('#buyDraw');
+  if (drawBtn) drawBtn.addEventListener('click', () => {
+    const r = buyDraw(P);
+    if (!r.ok) { toast("Can't buy that", r.msg); return; }
+    pushEvent(P, 'draw', `${r.level.name} hired!`, `Ticket draw is now ${r.level.stars}★`);
+    save(); toast(`${r.level.name} hired!`, `Ticket draw is now ${r.level.stars}★ · ${money(r.price)} spent`); render();
+  });
   document.querySelectorAll('[data-buy]').forEach(btn => btn.addEventListener('click', () => {
     const id = btn.dataset.buy;
     const sel = $(`[data-cls="${id}"]`);
