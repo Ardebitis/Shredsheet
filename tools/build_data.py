@@ -96,7 +96,21 @@ if os.path.exists(songs_path):
     for v in venues:
         if v['reward'] in pack_songs: v['songs']=pack_songs[v['reward']]
         elif v['type'] in ('Pack','Album') and v.get('fame')!='Elite': print('WARNING: no tracklist for',v['reward'],'- run tools/match_packs.py')
-data=dict(tiers=tiers,cities=cityList,venues=venues,classes=classes,challenges=challenges)
+# on-disc setlists (tools/disc_tracklists.txt)
+discs=[]
+disc_path=os.path.join(os.path.dirname(os.path.abspath(__file__)),'disc_tracklists.txt')
+if os.path.exists(disc_path):
+    for line in open(disc_path,encoding='utf-8'):
+        line=line.strip()
+        if not line or (line.startswith('#') and not line.startswith('## ')): continue
+        if line.startswith('## '):
+            gid,name=[x.strip() for x in line[3:].split('|')]
+            discs.append(dict(id=gid,name=name,songs=[])); continue
+        f=[x.strip() for x in line.split(' || ')]
+        s=dict(t=f[0],a=f[1],y=int(f[2]))
+        if len(f)>3 and f[3]=='noexport': s['noExport']=True
+        discs[-1]['songs'].append(s)
+data=dict(discs=discs,tiers=tiers,cities=cityList,venues=venues,classes=classes,challenges=challenges)
 open('data.js','w').write('// Generated from "The Shredsheet". Do not edit by hand.\nconst DATA = '+json.dumps(data,ensure_ascii=False,indent=0)+';\n')
 assert len({v['id'] for v in venues})==len(venues),'duplicate venue id'
 print(len(venues),'venues',len(cityList),'cities',len(classes),'classes',len(challenges),'challenges')

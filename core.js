@@ -82,6 +82,7 @@ function newProfile(name) {
     boosts: {},           // armed one-gig boosts: id -> true (session: class name)
     ledger: [],           // { at, label, amount }
     lastCity: '',         // city of the last venue played (travel there is free)
+    owned: { games: { ...DEFAULT_GAMES }, songs: {} }, // on-disc songs the player has (Owned Songs tab)
     drawLevel: 0,         // ticket draw upgrades bought (ECONOMY.drawLevels)
     events: [],
     created: Date.now(),
@@ -99,6 +100,7 @@ function normalize(p) {
   p.wildcardUses = p.wildcardUses || {};
   p.lastCity = p.lastCity || '';
   p.drawLevel = p.drawLevel || 0;
+  ownedState(p);
   return p;
 }
 
@@ -312,13 +314,62 @@ function pushEvent(p, kind, title, sub) {
   if (p.events.length > 40) p.events = p.events.slice(-40);
 }
 
+// ---------- Owned on-disc songs ----------
+// p.owned.games: game id -> true when the player has that disc's songs (RB3 is ticked by default: RB3DX needs it).
+// p.owned.songs: 'game#index' -> true/false for single songs that differ from their game's box.
+const DEFAULT_GAMES = { rb3: true };
+function ownedState(p) {
+  if (!p.owned) p.owned = { games: { ...DEFAULT_GAMES }, songs: {} };
+  p.owned.games = p.owned.games || {}; p.owned.songs = p.owned.songs || {};
+  return p.owned;
+}
+function discById(id) { return (DATA.discs || []).find(g => g.id === id); }
+function discDefault(p, g, i) { return !!ownedState(p).games[g.id] && !g.songs[i].noExport; }
+function discSongOwned(p, g, i) { const o = ownedState(p), k = g.id + '#' + i; return k in o.songs ? !!o.songs[k] : discDefault(p, g, i); }
+function discOwnedCount(p, g) { return g.songs.filter((_, i) => discSongOwned(p, g, i)).length; }
+function setDiscGame(p, id, on) {
+  const o = ownedState(p);
+  if (on) o.games[id] = true; else delete o.games[id];
+  Object.keys(o.songs).forEach(k => { if (k.startsWith(id + '#')) delete o.songs[k]; });
+}
+function setDiscSong(p, id, i, on) {
+  const o = ownedState(p), g = discById(id), k = id + '#' + i;
+  if (on === discDefault(p, g, i)) delete o.songs[k]; else o.songs[k] = on;
+}
+const songKey = s => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '');
+let ownIdx = null, ownSig = '';
+function ownedIndex(p) {
+  const sig = JSON.stringify(ownedState(p));
+  if (ownIdx && sig === ownSig) return ownIdx;
+  ownIdx = new Map(); ownSig = sig;
+  (DATA.discs || []).forEach(g => g.songs.forEach((s, i) => {
+    if (!discSongOwned(p, g, i)) return;
+    const k = songKey(s.t);
+    if (!ownIdx.has(k)) ownIdx.set(k, []);
+    ownIdx.get(k).push({ a: songKey(s.a), game: g.name });
+  }));
+  return ownIdx;
+}
+// Name of an owned disc that already has this reward song, or ''.
+function ownedSource(p, v, i) {
+  if (!v) return '';
+  let t, a;
+  if (v.songs && v.songs.length) { t = v.songs[i].t; a = v.songs[i].a; }
+  else { const m = String(v.reward).match(/^"(.+)" – (.+)$/); if (!m) return ''; t = m[1]; a = m[2]; }
+  const hits = ownedIndex(p).get(songKey(t));
+  if (!hits) return '';
+  const who = songKey(a || v.reward);
+  const hit = hits.find(x => x.a && (who.includes(x.a) || x.a.includes(songKey(a || '') || '\u0000')));
+  return hit ? hit.game : '';
+}
+
 // ---------- Downloads ----------
 // Singles are ticked as a whole (downloaded[venueId]). Packs and albums can also be ticked song by
 // song (downloaded[venueId + '#' + songIndex]); a fully ticked pack collapses back to downloaded[venueId].
 function rewardSongs(v) { return v && v.songs && v.songs.length ? v.songs : null; }
-function songDone(p, v, i) { return !!(p.downloaded[v.id] || p.downloaded[v.id + '#' + i]); }
-function rewardDone(p, v) { const s = rewardSongs(v); return s ? s.every((_, i) => songDone(p, v, i)) : !!p.downloaded[v.id]; }
-function songsLeft(p, v) { const s = rewardSongs(v); return s ? s.filter((_, i) => !songDone(p, v, i)).length : (p.downloaded[v.id] ? 0 : 1); }
+function songDone(p, v, i) { return !!(p.downloaded[v.id] || p.downloaded[v.id + '#' + i] || ownedSource(p, v, i)); }
+function rewardDone(p, v) { const s = rewardSongs(v); return s ? s.every((_, i) => songDone(p, v, i)) : !!(p.downloaded[v.id] || ownedSource(p, v, 0)); }
+function songsLeft(p, v) { const s = rewardSongs(v); return s ? s.filter((_, i) => !songDone(p, v, i)).length : (rewardDone(p, v) ? 0 : 1); }
 function setDownloaded(p, v, i, on) {          // i = null ticks or unticks the whole reward
   const s = rewardSongs(v);
   const key = k => v.id + '#' + k;
@@ -409,4 +460,4 @@ function saveIndex(ix) { Store.set(KEY_INDEX, ix); }
 function loadProfile(id) { return id ? normalize(Store.get(profileKey(id))) : null; }
 function saveProfile(p) { p.updated = Date.now(); Store.set(profileKey(p.id), p); }
 
-if (typeof module !== 'undefined') module.exports = { drawStars, nextDraw, buyDraw, rewardSongs, songDone, rewardDone, songsLeft, setDownloaded, VENUE_TIERS, ECONOMY, gigCash, travelCost, buyBoost, boostPrice, normalize, money, fameFor, access, computeBonuses, recordSet, totalFans, newProfile, challengeStatus, logChallenge, challengeHint, cityById, venueById, roman };
+if (typeof module !== 'undefined') module.exports = { ownedState, discSongOwned, discOwnedCount, setDiscGame, setDiscSong, ownedSource, drawStars, nextDraw, buyDraw, rewardSongs, songDone, rewardDone, songsLeft, setDownloaded, VENUE_TIERS, ECONOMY, gigCash, travelCost, buyBoost, boostPrice, normalize, money, fameFor, access, computeBonuses, recordSet, totalFans, newProfile, challengeStatus, logChallenge, challengeHint, cityById, venueById, roman };

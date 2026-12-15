@@ -65,6 +65,15 @@ The tracklists (835 songs across 160 packs and albums) come from Wikipedia's yea
 `python3 tools/match_packs.py` (it reports any reward it can't match, or whose song count disagrees with the "(N-song pack)" label)
 and rebuild `data.js` with `tools/build_data.py`.
 
+## Owned songs
+
+The **Owned songs** tab has a box for each game whose on-disc songs a player can bring into Rock Band 3 Deluxe: Rock Band,
+Rock Band 2, Rock Band 3 (ticked by default), Rock Band 4, Lego Rock Band and Green Day: Rock Band. Open a game to untick single songs.
+Rock Band's "Enter Sandman", "Paranoid" and "Run to the Hills" weren't in the official export, so they start unticked.
+Any reward song that's also on an owned disc is ticked automatically in the Rewards tab and left off the to-download list
+(owning Green Day: Rock Band covers the Dookie and American Idiot albums and most of Green Day 03).
+The setlists live in `tools/disc_tracklists.txt`; `tools/build_data.py` adds them to `data.js`.
+
 ## Live spectator link
 
 Friends can watch a read-only copy of the whole panel that updates as you play.

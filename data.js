@@ -1,5 +1,1941 @@
 // Generated from "The Shredsheet". Do not edit by hand.
 const DATA = {
+"discs": [
+{
+"id": "rb1",
+"name": "Rock Band",
+"songs": [
+{
+"t": "Are You Gonna Be My Girl",
+"a": "Jet",
+"y": 2003
+},
+{
+"t": "Ballroom Blitz",
+"a": "Sweet",
+"y": 1973
+},
+{
+"t": "Black Hole Sun",
+"a": "Soundgarden",
+"y": 1994
+},
+{
+"t": "Blitzkrieg Bop",
+"a": "Ramones",
+"y": 1976
+},
+{
+"t": "Celebrity Skin",
+"a": "Hole",
+"y": 1998
+},
+{
+"t": "Cherub Rock",
+"a": "Smashing Pumpkins",
+"y": 1993
+},
+{
+"t": "Creep",
+"a": "Radiohead",
+"y": 1992
+},
+{
+"t": "Dani California",
+"a": "Red Hot Chili Peppers",
+"y": 2006
+},
+{
+"t": "Dead on Arrival",
+"a": "Fall Out Boy",
+"y": 2003
+},
+{
+"t": "Detroit Rock City",
+"a": "Kiss",
+"y": 1976
+},
+{
+"t": "(Don't Fear) The Reaper",
+"a": "Blue Öyster Cult",
+"y": 1976
+},
+{
+"t": "Electric Version",
+"a": "The New Pornographers",
+"y": 2003
+},
+{
+"t": "Enter Sandman",
+"a": "Metallica",
+"y": 1991,
+"noExport": true
+},
+{
+"t": "Epic",
+"a": "Faith No More",
+"y": 1989
+},
+{
+"t": "Flirtin' with Disaster",
+"a": "Molly Hatchet",
+"y": 1979
+},
+{
+"t": "Foreplay/Long Time",
+"a": "Boston",
+"y": 1977
+},
+{
+"t": "Gimme Shelter",
+"a": "The Rolling Stones",
+"y": 1969
+},
+{
+"t": "Go with the Flow",
+"a": "Queens of the Stone Age",
+"y": 2002
+},
+{
+"t": "Green Grass and High Tides",
+"a": "The Outlaws",
+"y": 1975
+},
+{
+"t": "Here It Goes Again",
+"a": "OK Go",
+"y": 2005
+},
+{
+"t": "Highway Star",
+"a": "Deep Purple",
+"y": 1972
+},
+{
+"t": "I Think I'm Paranoid",
+"a": "Garbage",
+"y": 1998
+},
+{
+"t": "In Bloom",
+"a": "Nirvana",
+"y": 1991
+},
+{
+"t": "Learn to Fly",
+"a": "Foo Fighters",
+"y": 1999
+},
+{
+"t": "Main Offender",
+"a": "The Hives",
+"y": 2000
+},
+{
+"t": "Maps",
+"a": "Yeah Yeah Yeahs",
+"y": 2003
+},
+{
+"t": "Mississippi Queen",
+"a": "Mountain",
+"y": 1970
+},
+{
+"t": "Next to You",
+"a": "The Police",
+"y": 1978
+},
+{
+"t": "Orange Crush",
+"a": "R.E.M.",
+"y": 1988
+},
+{
+"t": "Paranoid",
+"a": "Black Sabbath",
+"y": 1970,
+"noExport": true
+},
+{
+"t": "Reptilia",
+"a": "The Strokes",
+"y": 2003
+},
+{
+"t": "Run to the Hills",
+"a": "Iron Maiden",
+"y": 1982,
+"noExport": true
+},
+{
+"t": "Sabotage",
+"a": "Beastie Boys",
+"y": 1994
+},
+{
+"t": "Say It Ain't So",
+"a": "Weezer",
+"y": 1994
+},
+{
+"t": "Should I Stay or Should I Go",
+"a": "The Clash",
+"y": 1982
+},
+{
+"t": "Suffragette City",
+"a": "David Bowie",
+"y": 1972
+},
+{
+"t": "The Hand That Feeds",
+"a": "Nine Inch Nails",
+"y": 2005
+},
+{
+"t": "Tom Sawyer",
+"a": "Rush",
+"y": 1981
+},
+{
+"t": "Train Kept A-Rollin'",
+"a": "Aerosmith",
+"y": 1974
+},
+{
+"t": "Vasoline",
+"a": "Stone Temple Pilots",
+"y": 1994
+},
+{
+"t": "Wanted Dead or Alive",
+"a": "Bon Jovi",
+"y": 1986
+},
+{
+"t": "Wave of Mutilation",
+"a": "Pixies",
+"y": 1989
+},
+{
+"t": "Welcome Home",
+"a": "Coheed and Cambria",
+"y": 2005
+},
+{
+"t": "When You Were Young",
+"a": "The Killers",
+"y": 2006
+},
+{
+"t": "Won't Get Fooled Again",
+"a": "The Who",
+"y": 1971
+},
+{
+"t": "29 Fingers",
+"a": "The Konks",
+"y": 2005
+},
+{
+"t": "Blood Doll",
+"a": "Anarchy Club",
+"y": 2007
+},
+{
+"t": "Brainpower",
+"a": "Freezepop",
+"y": 2007
+},
+{
+"t": "Can't Let Go",
+"a": "Death of the Cool",
+"y": 2007
+},
+{
+"t": "Day Late, Dollar Short",
+"a": "The Acro-Brats",
+"y": 2006
+},
+{
+"t": "I Get By",
+"a": "Honest Bob and the Factory to Dealer Incentives",
+"y": 2007
+},
+{
+"t": "I'm So Sick",
+"a": "Flyleaf",
+"y": 2005
+},
+{
+"t": "Nightmare",
+"a": "Crooked X",
+"y": 2008
+},
+{
+"t": "Outside",
+"a": "Tribe",
+"y": 1989
+},
+{
+"t": "Pleasure (Pleasure)",
+"a": "Bang Camaro",
+"y": 2007
+},
+{
+"t": "Seven",
+"a": "Vagiant",
+"y": 2007
+},
+{
+"t": "Time We Had",
+"a": "The Mother Hips",
+"y": 2007
+},
+{
+"t": "Timmy and the Lords of the Underworld",
+"a": "Timmy and the Lords of the Underworld",
+"y": 2000
+}
+]
+},
+{
+"id": "rb2",
+"name": "Rock Band 2",
+"songs": [
+{
+"t": "A Jagged Gorgeous Winter",
+"a": "The Main Drag",
+"y": 2007
+},
+{
+"t": "Ace of Spades '08",
+"a": "Motörhead",
+"y": 2008
+},
+{
+"t": "Alabama Getaway",
+"a": "The Grateful Dead",
+"y": 1980
+},
+{
+"t": "Alex Chilton",
+"a": "The Replacements",
+"y": 1987
+},
+{
+"t": "Alive",
+"a": "Pearl Jam",
+"y": 1991
+},
+{
+"t": "Almost Easy",
+"a": "Avenged Sevenfold",
+"y": 2007
+},
+{
+"t": "American Woman",
+"a": "The Guess Who",
+"y": 1970
+},
+{
+"t": "Any Way You Want It",
+"a": "Journey",
+"y": 1980
+},
+{
+"t": "Aqualung",
+"a": "Jethro Tull",
+"y": 1971
+},
+{
+"t": "Bad Reputation",
+"a": "Joan Jett",
+"y": 1980
+},
+{
+"t": "Battery",
+"a": "Metallica",
+"y": 1986
+},
+{
+"t": "Bodhisattva",
+"a": "Steely Dan",
+"y": 1973
+},
+{
+"t": "Carry On Wayward Son",
+"a": "Kansas",
+"y": 1976
+},
+{
+"t": "Chop Suey",
+"a": "System of a Down",
+"y": 2001
+},
+{
+"t": "Colony of Birchmen",
+"a": "Mastodon",
+"y": 2006
+},
+{
+"t": "Come Out and Play (Keep 'Em Separated)",
+"a": "The Offspring",
+"y": 1994
+},
+{
+"t": "Conventional Lover",
+"a": "Speck",
+"y": 2007
+},
+{
+"t": "Cool for Cats",
+"a": "Squeeze",
+"y": 1979
+},
+{
+"t": "De-Luxe",
+"a": "Lush",
+"y": 1990
+},
+{
+"t": "Down with the Sickness",
+"a": "Disturbed",
+"y": 2000
+},
+{
+"t": "Drain You",
+"a": "Nirvana",
+"y": 1991
+},
+{
+"t": "E-Pro",
+"a": "Beck",
+"y": 2005
+},
+{
+"t": "Everlong",
+"a": "Foo Fighters",
+"y": 1997
+},
+{
+"t": "Eye of the Tiger",
+"a": "Survivor",
+"y": 1982
+},
+{
+"t": "Feel the Pain",
+"a": "Dinosaur Jr.",
+"y": 1994
+},
+{
+"t": "Float On",
+"a": "Modest Mouse",
+"y": 2004
+},
+{
+"t": "Get Clean",
+"a": "Anarchy Club",
+"y": 2008
+},
+{
+"t": "Girl's Not Grey",
+"a": "AFI",
+"y": 2003
+},
+{
+"t": "Give It All",
+"a": "Rise Against",
+"y": 2004
+},
+{
+"t": "Give It Away",
+"a": "Red Hot Chili Peppers",
+"y": 1991
+},
+{
+"t": "Go Your Own Way",
+"a": "Fleetwood Mac",
+"y": 1977
+},
+{
+"t": "Hello There",
+"a": "Cheap Trick",
+"y": 1977
+},
+{
+"t": "Hungry Like the Wolf",
+"a": "Duran Duran",
+"y": 1982
+},
+{
+"t": "I Was Wrong",
+"a": "Social Distortion",
+"y": 1996
+},
+{
+"t": "Kids in America",
+"a": "The Muffs",
+"y": 1995
+},
+{
+"t": "Lazy Eye",
+"a": "Silversun Pickups",
+"y": 2006
+},
+{
+"t": "Let There Be Rock",
+"a": "AC/DC",
+"y": 1977
+},
+{
+"t": "Livin' on a Prayer",
+"a": "Bon Jovi",
+"y": 1986
+},
+{
+"t": "Lump",
+"a": "Presidents of the United States of America",
+"y": 1995
+},
+{
+"t": "Man in the Box",
+"a": "Alice in Chains",
+"y": 1990
+},
+{
+"t": "Master Exploder",
+"a": "Tenacious D",
+"y": 2006
+},
+{
+"t": "Mountain Song",
+"a": "Jane's Addiction",
+"y": 1988
+},
+{
+"t": "My Own Worst Enemy",
+"a": "Lit",
+"y": 1999
+},
+{
+"t": "New Kid in School",
+"a": "The Donnas",
+"y": 2007
+},
+{
+"t": "Night Lies",
+"a": "Bang Camaro",
+"y": 2008
+},
+{
+"t": "Nine in the Afternoon",
+"a": "Panic! at the Disco",
+"y": 2008
+},
+{
+"t": "One Step Closer",
+"a": "Linkin Park",
+"y": 2000
+},
+{
+"t": "One Way or Another",
+"a": "Blondie",
+"y": 1978
+},
+{
+"t": "Our Truth",
+"a": "Lacuna Coil",
+"y": 2006
+},
+{
+"t": "Painkiller",
+"a": "Judas Priest",
+"y": 1990
+},
+{
+"t": "Panic Attack",
+"a": "Dream Theater",
+"y": 2005
+},
+{
+"t": "PDA",
+"a": "Interpol",
+"y": 2002
+},
+{
+"t": "Peace Sells",
+"a": "Megadeth",
+"y": 1986
+},
+{
+"t": "Pinball Wizard",
+"a": "The Who",
+"y": 1969
+},
+{
+"t": "Pretend We're Dead",
+"a": "L7",
+"y": 1992
+},
+{
+"t": "Psycho Killer",
+"a": "Talking Heads",
+"y": 1977
+},
+{
+"t": "Pump It Up",
+"a": "Elvis Costello",
+"y": 1978
+},
+{
+"t": "Ramblin' Man",
+"a": "The Allman Brothers Band",
+"y": 1973
+},
+{
+"t": "Rebel Girl",
+"a": "Bikini Kill",
+"y": 1993
+},
+{
+"t": "Rob the Prez-O-Dent",
+"a": "That Handsome Devil",
+"y": 2008
+},
+{
+"t": "Rock'n Me",
+"a": "Steve Miller Band",
+"y": 1976
+},
+{
+"t": "Round and Round",
+"a": "Ratt",
+"y": 1984
+},
+{
+"t": "Shackler's Revenge",
+"a": "Guns N' Roses",
+"y": 2008
+},
+{
+"t": "Shooting Star",
+"a": "Bad Company",
+"y": 1975
+},
+{
+"t": "Shoulder to the Plow",
+"a": "Breaking Wheel",
+"y": 2008
+},
+{
+"t": "So What'cha Want",
+"a": "Beastie Boys",
+"y": 1992
+},
+{
+"t": "Souls of Black",
+"a": "Testament",
+"y": 1990
+},
+{
+"t": "Spirit in the Sky",
+"a": "Norman Greenbaum",
+"y": 1969
+},
+{
+"t": "Spoonman",
+"a": "Soundgarden",
+"y": 1994
+},
+{
+"t": "Supreme Girl",
+"a": "The Sterns",
+"y": 2006
+},
+{
+"t": "Tangled Up in Blue",
+"a": "Bob Dylan",
+"y": 1975
+},
+{
+"t": "Teen Age Riot",
+"a": "Sonic Youth",
+"y": 1988
+},
+{
+"t": "Testify",
+"a": "Rage Against the Machine",
+"y": 1999
+},
+{
+"t": "That's What You Get",
+"a": "Paramore",
+"y": 2007
+},
+{
+"t": "The Middle",
+"a": "Jimmy Eat World",
+"y": 2001
+},
+{
+"t": "The Trees (Vault Edition)",
+"a": "Rush",
+"y": 1978
+},
+{
+"t": "Today",
+"a": "The Smashing Pumpkins",
+"y": 1993
+},
+{
+"t": "Uncontrollable Urge",
+"a": "Devo",
+"y": 1978
+},
+{
+"t": "Visions",
+"a": "Abnormality",
+"y": 2007
+},
+{
+"t": "We Got the Beat",
+"a": "The Go-Go's",
+"y": 1981
+},
+{
+"t": "Welcome to the Neighborhood",
+"a": "Libyans",
+"y": 2008
+},
+{
+"t": "Where'd You Go?",
+"a": "The Mighty Mighty Bosstones",
+"y": 1991
+},
+{
+"t": "White Wedding (Part 1)",
+"a": "Billy Idol",
+"y": 1982
+},
+{
+"t": "You Oughta Know",
+"a": "Alanis Morissette",
+"y": 1995
+}
+]
+},
+{
+"id": "rb3",
+"name": "Rock Band 3",
+"songs": [
+{
+"t": "20th Century Boy",
+"a": "T. Rex",
+"y": 1973
+},
+{
+"t": "25 or 6 to 4",
+"a": "Chicago",
+"y": 1970
+},
+{
+"t": "Antibodies",
+"a": "Poni Hoax",
+"y": 2008
+},
+{
+"t": "Beast and the Harlot",
+"a": "Avenged Sevenfold",
+"y": 2005
+},
+{
+"t": "The Beautiful People",
+"a": "Marilyn Manson",
+"y": 1996
+},
+{
+"t": "Been Caught Stealing",
+"a": "Jane's Addiction",
+"y": 1990
+},
+{
+"t": "Before I Forget",
+"a": "Slipknot",
+"y": 2004
+},
+{
+"t": "Bohemian Rhapsody",
+"a": "Queen",
+"y": 1975
+},
+{
+"t": "Break on Through (To the Other Side)",
+"a": "The Doors",
+"y": 1967
+},
+{
+"t": "Caught in a Mosh",
+"a": "Anthrax",
+"y": 1987
+},
+{
+"t": "Centerfold",
+"a": "The J. Geils Band",
+"y": 1981
+},
+{
+"t": "China Grove",
+"a": "The Doobie Brothers",
+"y": 1973
+},
+{
+"t": "Cold as Ice",
+"a": "Foreigner",
+"y": 1977
+},
+{
+"t": "Combat Baby",
+"a": "Metric",
+"y": 2003
+},
+{
+"t": "The Con",
+"a": "Tegan and Sara",
+"y": 2007
+},
+{
+"t": "Crazy Train",
+"a": "Ozzy Osbourne",
+"y": 1980
+},
+{
+"t": "Crosstown Traffic",
+"a": "The Jimi Hendrix Experience",
+"y": 1968
+},
+{
+"t": "Dead End Friends",
+"a": "Them Crooked Vultures",
+"y": 2009
+},
+{
+"t": "Don't Bury Me... I'm Still Not Dead",
+"a": "Riverboat Gamblers",
+"y": 2006
+},
+{
+"t": "Don't Stand So Close to Me",
+"a": "The Police",
+"y": 1980
+},
+{
+"t": "Du Hast",
+"a": "Rammstein",
+"y": 1997
+},
+{
+"t": "Everybody Wants to Rule the World",
+"a": "Tears for Fears",
+"y": 1985
+},
+{
+"t": "False Alarm",
+"a": "The Bronx",
+"y": 2003
+},
+{
+"t": "Fly Like an Eagle",
+"a": "Steve Miller Band",
+"y": 1976
+},
+{
+"t": "Foolin'",
+"a": "Def Leppard",
+"y": 1983
+},
+{
+"t": "Free Bird",
+"a": "Lynyrd Skynyrd",
+"y": 1973
+},
+{
+"t": "Get Free",
+"a": "The Vines",
+"y": 2002
+},
+{
+"t": "Get Up, Stand Up",
+"a": "Bob Marley and the Wailers",
+"y": 1973
+},
+{
+"t": "Good Vibrations (Live)",
+"a": "The Beach Boys",
+"y": 1968
+},
+{
+"t": "The Hardest Button to Button",
+"a": "The White Stripes",
+"y": 2003
+},
+{
+"t": "Heart of Glass",
+"a": "Blondie",
+"y": 1978
+},
+{
+"t": "Here I Go Again",
+"a": "Whitesnake",
+"y": 1987
+},
+{
+"t": "Hey Man, Nice Shot",
+"a": "Filter",
+"y": 1995
+},
+{
+"t": "Humanoid",
+"a": "Tokio Hotel",
+"y": 2009
+},
+{
+"t": "I Can See for Miles",
+"a": "The Who",
+"y": 1967
+},
+{
+"t": "I Got You (I Feel Good)",
+"a": "James Brown",
+"y": 1974
+},
+{
+"t": "I Love Rock N' Roll",
+"a": "Joan Jett & The Blackhearts",
+"y": 1981
+},
+{
+"t": "I Need to Know",
+"a": "Tom Petty and the Heartbreakers",
+"y": 1978
+},
+{
+"t": "I Wanna Be Sedated",
+"a": "Ramones",
+"y": 1978
+},
+{
+"t": "Imagine",
+"a": "John Lennon",
+"y": 1971
+},
+{
+"t": "In a Big Country",
+"a": "Big Country",
+"y": 1983
+},
+{
+"t": "In the Meantime",
+"a": "Spacehog",
+"y": 1995
+},
+{
+"t": "Jerry Was a Race Car Driver",
+"a": "Primus",
+"y": 1991
+},
+{
+"t": "Just Like Heaven",
+"a": "The Cure",
+"y": 1987
+},
+{
+"t": "Killing Loneliness",
+"a": "HIM",
+"y": 2005
+},
+{
+"t": "The Killing Moon",
+"a": "Echo & the Bunnymen",
+"y": 1984
+},
+{
+"t": "King George",
+"a": "Dover",
+"y": 2001
+},
+{
+"t": "Lasso",
+"a": "Phoenix",
+"y": 2009
+},
+{
+"t": "Last Dance",
+"a": "The Raveonettes",
+"y": 2009
+},
+{
+"t": "Living in America",
+"a": "The Sounds",
+"y": 2002
+},
+{
+"t": "Llama",
+"a": "Phish",
+"y": 1992
+},
+{
+"t": "The Look",
+"a": "Roxette",
+"y": 1988
+},
+{
+"t": "Low Rider",
+"a": "WAR",
+"y": 1975
+},
+{
+"t": "Me Enamora",
+"a": "Juanes",
+"y": 2007
+},
+{
+"t": "Midlife Crisis",
+"a": "Faith No More",
+"y": 1992
+},
+{
+"t": "Misery Business",
+"a": "Paramore",
+"y": 2007
+},
+{
+"t": "Need You Tonight",
+"a": "INXS",
+"y": 1987
+},
+{
+"t": "No One Knows",
+"a": "Queens of the Stone Age",
+"y": 2002
+},
+{
+"t": "Oh My God",
+"a": "Ida Maria",
+"y": 2008
+},
+{
+"t": "One Armed Scissor",
+"a": "At the Drive-In",
+"y": 2000
+},
+{
+"t": "Outer Space",
+"a": "The Muffs",
+"y": 1997
+},
+{
+"t": "Oye Mi Amor",
+"a": "Maná",
+"y": 1992
+},
+{
+"t": "Plush",
+"a": "Stone Temple Pilots",
+"y": 1992
+},
+{
+"t": "Portions for Foxes",
+"a": "Rilo Kiley",
+"y": 2004
+},
+{
+"t": "The Power of Love",
+"a": "Huey Lewis and the News",
+"y": 1985
+},
+{
+"t": "Radar Love",
+"a": "Golden Earring",
+"y": 1973
+},
+{
+"t": "Rainbow in the Dark",
+"a": "Dio",
+"y": 1983
+},
+{
+"t": "Rehab",
+"a": "Amy Winehouse",
+"y": 2006
+},
+{
+"t": "Rock Lobster",
+"a": "The B-52's",
+"y": 1979
+},
+{
+"t": "Roundabout",
+"a": "Yes",
+"y": 1971
+},
+{
+"t": "Saturday Night's Alright for Fighting",
+"a": "Elton John",
+"y": 1973
+},
+{
+"t": "Sister Christian",
+"a": "Night Ranger",
+"y": 1983
+},
+{
+"t": "Smoke on the Water",
+"a": "Deep Purple",
+"y": 1972
+},
+{
+"t": "Something Bigger, Something Brighter",
+"a": "Pretty Girls Make Graves",
+"y": 2003
+},
+{
+"t": "Space Oddity",
+"a": "David Bowie",
+"y": 1969
+},
+{
+"t": "Stop Me If You Think You've Heard This One Before",
+"a": "The Smiths",
+"y": 1987
+},
+{
+"t": "This Bastard's Life",
+"a": "Swingin' Utters",
+"y": 1998
+},
+{
+"t": "Viva la Resistance",
+"a": "Hypernova",
+"y": 2010
+},
+{
+"t": "Walk of Life",
+"a": "Dire Straits",
+"y": 1985
+},
+{
+"t": "Walkin' on the Sun",
+"a": "Smash Mouth",
+"y": 1997
+},
+{
+"t": "Werewolves of London",
+"a": "Warren Zevon",
+"y": 1978
+},
+{
+"t": "Whip It",
+"a": "Devo",
+"y": 1980
+},
+{
+"t": "Yoshimi Battles the Pink Robots Pt. 1",
+"a": "The Flaming Lips",
+"y": 2002
+}
+]
+},
+{
+"id": "rb4",
+"name": "Rock Band 4",
+"songs": [
+{
+"t": "Ain't Messin 'Round",
+"a": "Gary Clark, Jr.",
+"y": 2012
+},
+{
+"t": "Albert",
+"a": "Eddie Japan",
+"y": 2015
+},
+{
+"t": "All Over You",
+"a": "Live",
+"y": 1994
+},
+{
+"t": "Arabella",
+"a": "Arctic Monkeys",
+"y": 2013
+},
+{
+"t": "At Night in Dreams",
+"a": "White Denim",
+"y": 2013
+},
+{
+"t": "Birth in Reverse",
+"a": "St. Vincent",
+"y": 2014
+},
+{
+"t": "Brown Eyed Girl",
+"a": "Van Morrison",
+"y": 1967
+},
+{
+"t": "Caught Up in You",
+"a": ".38 Special",
+"y": 1982
+},
+{
+"t": "Cedarwood Road",
+"a": "U2",
+"y": 2014
+},
+{
+"t": "Centuries",
+"a": "Fall Out Boy",
+"y": 2015
+},
+{
+"t": "Cold Clear Light",
+"a": "Johnny Blazes and the Pretty Boys",
+"y": 2015
+},
+{
+"t": "Dead Black (Heart of Ice)",
+"a": "Soul Remnants",
+"y": 2013
+},
+{
+"t": "Dream Genie",
+"a": "Lightning Bolt",
+"y": 2015
+},
+{
+"t": "The Feast and the Famine",
+"a": "Foo Fighters",
+"y": 2014
+},
+{
+"t": "Fever",
+"a": "The Black Keys",
+"y": 2014
+},
+{
+"t": "Follow You Down",
+"a": "Gin Blossoms",
+"y": 1996
+},
+{
+"t": "Free Falling",
+"a": "The Warning",
+"y": 2015
+},
+{
+"t": "Friday I'm In Love",
+"a": "The Cure",
+"y": 1992
+},
+{
+"t": "Hail to the King",
+"a": "Avenged Sevenfold",
+"y": 2013
+},
+{
+"t": "Halls of Valhalla",
+"a": "Judas Priest",
+"y": 2014
+},
+{
+"t": "I Am Electric",
+"a": "Heaven's Basement",
+"y": 2013
+},
+{
+"t": "I Bet My Life",
+"a": "Imagine Dragons",
+"y": 2015
+},
+{
+"t": "I Miss the Misery",
+"a": "Halestorm",
+"y": 2012
+},
+{
+"t": "I Will Follow",
+"a": "U2",
+"y": 1980
+},
+{
+"t": "The Impression That I Get",
+"a": "The Mighty Mighty Bosstones",
+"y": 1997
+},
+{
+"t": "Kick It Out",
+"a": "Heart",
+"y": 1977
+},
+{
+"t": "Knock Em Down",
+"a": "Duck & Cover",
+"y": 2014
+},
+{
+"t": "Lazaretto",
+"a": "Jack White",
+"y": 2014
+},
+{
+"t": "Light the Fuse",
+"a": "Slydigs",
+"y": 2015
+},
+{
+"t": "Light Up the Night",
+"a": "The Protomen",
+"y": 2009
+},
+{
+"t": "Little Miss Can't Be Wrong",
+"a": "Spin Doctors",
+"y": 1991
+},
+{
+"t": "Little White Church",
+"a": "Little Big Town",
+"y": 2010
+},
+{
+"t": "Mainstream Kid",
+"a": "Brandi Carlile",
+"y": 2015
+},
+{
+"t": "Metropolis—Part I: \"The Miracle and the Sleeper\"",
+"a": "Dream Theater",
+"y": 1992
+},
+{
+"t": "Milwaukee",
+"a": "The Both",
+"y": 2014
+},
+{
+"t": "Miracle Man",
+"a": "Ozzy Osbourne",
+"y": 1988
+},
+{
+"t": "My God Is the Sun",
+"a": "Queens of the Stone Age",
+"y": 2013
+},
+{
+"t": "No One Like You (2011 Re-record)",
+"a": "Scorpions",
+"y": 1982
+},
+{
+"t": "The One I Love",
+"a": "R.E.M.",
+"y": 1987
+},
+{
+"t": "Panama",
+"a": "Van Halen",
+"y": 1984
+},
+{
+"t": "A Passage to Bangkok",
+"a": "Rush",
+"y": 1976
+},
+{
+"t": "Pistol Whipped",
+"a": "Tijuana Sweetheart",
+"y": 2012
+},
+{
+"t": "Prayer",
+"a": "Disturbed",
+"y": 2002
+},
+{
+"t": "Recession",
+"a": "Jeff Allen ft. Noelle LeBlanc and Naoko Takamoto",
+"y": 2015
+},
+{
+"t": "Rock and Roll, Hoochie Koo",
+"a": "Rick Derringer",
+"y": 1973
+},
+{
+"t": "The Seeker",
+"a": "The Who",
+"y": 1970
+},
+{
+"t": "Short Skirt/Long Jacket",
+"a": "Cake",
+"y": 2001
+},
+{
+"t": "Somebody Told Me",
+"a": "The Killers",
+"y": 2004
+},
+{
+"t": "Spiders",
+"a": "System of a Down",
+"y": 1998
+},
+{
+"t": "Start a Band",
+"a": "Brad Paisley ft. Keith Urban",
+"y": 2008
+},
+{
+"t": "Still Into You",
+"a": "Paramore",
+"y": 2013
+},
+{
+"t": "Superunknown",
+"a": "Soundgarden",
+"y": 1994
+},
+{
+"t": "Suspicious Minds",
+"a": "Elvis Presley",
+"y": 1969
+},
+{
+"t": "That Smell",
+"a": "Lynyrd Skynyrd",
+"y": 1977
+},
+{
+"t": "Tongue Tied",
+"a": "Grouplove",
+"y": 2011
+},
+{
+"t": "Toys in the Attic",
+"a": "Aerosmith",
+"y": 1975
+},
+{
+"t": "Turn it Around",
+"a": "Lucius",
+"y": 2013
+},
+{
+"t": "Uptown Funk",
+"a": "Mark Ronson ft. Bruno Mars",
+"y": 2015
+},
+{
+"t": "V-Bomb",
+"a": "Dark Wheels",
+"y": 2015
+},
+{
+"t": "Violent Shiver",
+"a": "Benjamin Booker",
+"y": 2014
+},
+{
+"t": "The Warrior",
+"a": "Scandal",
+"y": 1984
+},
+{
+"t": "What's Up?",
+"a": "4 Non Blondes",
+"y": 1992
+},
+{
+"t": "The Wolf",
+"a": "Mumford & Sons",
+"y": 2015
+},
+{
+"t": "You Make Loving Fun",
+"a": "Fleetwood Mac",
+"y": 1977
+},
+{
+"t": "Your Love",
+"a": "The Outfield",
+"y": 1985
+}
+]
+},
+{
+"id": "lego",
+"name": "Lego Rock Band",
+"songs": [
+{
+"t": "A-Punk",
+"a": "Vampire Weekend",
+"y": 2008
+},
+{
+"t": "Accidentally in Love",
+"a": "Counting Crows",
+"y": 2004
+},
+{
+"t": "Aliens Exist",
+"a": "Blink-182",
+"y": 1999
+},
+{
+"t": "Breakout",
+"a": "Foo Fighters",
+"y": 2000
+},
+{
+"t": "Check Yes Juliet",
+"a": "We the Kings",
+"y": 2007
+},
+{
+"t": "Crash",
+"a": "The Primitives",
+"y": 1988
+},
+{
+"t": "Crocodile Rock",
+"a": "Elton John",
+"y": 1973
+},
+{
+"t": "Dig",
+"a": "Incubus",
+"y": 2006
+},
+{
+"t": "Dreaming of You",
+"a": "The Coral",
+"y": 2002
+},
+{
+"t": "Every Little Thing She Does Is Magic",
+"a": "The Police",
+"y": 1981
+},
+{
+"t": "Fire",
+"a": "The Jimi Hendrix Experience",
+"y": 1967
+},
+{
+"t": "Free Fallin'",
+"a": "Tom Petty",
+"y": 1989
+},
+{
+"t": "Ghostbusters",
+"a": "Ray Parker Jr.",
+"y": 1984
+},
+{
+"t": "Girls & Boys",
+"a": "Good Charlotte",
+"y": 2002
+},
+{
+"t": "Grace",
+"a": "Supergrass",
+"y": 2002
+},
+{
+"t": "I Want You Back",
+"a": "The Jackson 5",
+"y": 1969
+},
+{
+"t": "In Too Deep",
+"a": "Sum 41",
+"y": 2001
+},
+{
+"t": "Kung Fu Fighting",
+"a": "Carl Douglas",
+"y": 1974
+},
+{
+"t": "Let's Dance",
+"a": "David Bowie",
+"y": 1983
+},
+{
+"t": "Life Is a Highway",
+"a": "Rascal Flatts",
+"y": 2006
+},
+{
+"t": "Make Me Smile (Come Up and See Me)",
+"a": "Steve Harley & Cockney Rebel",
+"y": 1975
+},
+{
+"t": "Monster",
+"a": "The Automatic",
+"y": 2006
+},
+{
+"t": "Naïve",
+"a": "The Kooks",
+"y": 2006
+},
+{
+"t": "Real Wild Child",
+"a": "Everlife",
+"y": 2007
+},
+{
+"t": "Ride a White Swan",
+"a": "T. Rex",
+"y": 1972
+},
+{
+"t": "Rooftops (A Liberation Broadcast)",
+"a": "Lostprophets",
+"y": 2006
+},
+{
+"t": "Ruby",
+"a": "Kaiser Chiefs",
+"y": 2007
+},
+{
+"t": "Short and Sweet",
+"a": "Spinal Tap",
+"y": 2009
+},
+{
+"t": "So What",
+"a": "Pink",
+"y": 2008
+},
+{
+"t": "Song 2",
+"a": "Blur",
+"y": 1997
+},
+{
+"t": "Stumble and Fall",
+"a": "Razorlight",
+"y": 2004
+},
+{
+"t": "Suddenly I See",
+"a": "KT Tunstall",
+"y": 2004
+},
+{
+"t": "Summer of '69",
+"a": "Bryan Adams",
+"y": 1984
+},
+{
+"t": "Swing, Swing",
+"a": "The All-American Rejects",
+"y": 2003
+},
+{
+"t": "The Final Countdown",
+"a": "Europe",
+"y": 1986
+},
+{
+"t": "The Passenger",
+"a": "Iggy Pop",
+"y": 1977
+},
+{
+"t": "Thunder",
+"a": "Boys Like Girls",
+"y": 2006
+},
+{
+"t": "Tick Tick Boom",
+"a": "The Hives",
+"y": 2007
+},
+{
+"t": "Two Princes",
+"a": "Spin Doctors",
+"y": 1991
+},
+{
+"t": "Valerie",
+"a": "The Zutons",
+"y": 2006
+},
+{
+"t": "Walking on Sunshine",
+"a": "Katrina & the Waves",
+"y": 1985
+},
+{
+"t": "We Are the Champions",
+"a": "Queen",
+"y": 1977
+},
+{
+"t": "We Will Rock You",
+"a": "Queen",
+"y": 1977
+},
+{
+"t": "Word Up!",
+"a": "Korn",
+"y": 2004
+},
+{
+"t": "You Give Love a Bad Name",
+"a": "Bon Jovi",
+"y": 1986
+}
+]
+},
+{
+"id": "gd",
+"name": "Green Day: Rock Band",
+"songs": [
+{
+"t": "Burnout",
+"a": "Green Day",
+"y": 1994
+},
+{
+"t": "Having a Blast",
+"a": "Green Day",
+"y": 1994
+},
+{
+"t": "Chump",
+"a": "Green Day",
+"y": 1994
+},
+{
+"t": "Longview",
+"a": "Green Day",
+"y": 1994
+},
+{
+"t": "Welcome to Paradise",
+"a": "Green Day",
+"y": 1994
+},
+{
+"t": "Pulling Teeth",
+"a": "Green Day",
+"y": 1994
+},
+{
+"t": "Basket Case",
+"a": "Green Day",
+"y": 1994
+},
+{
+"t": "She",
+"a": "Green Day",
+"y": 1994
+},
+{
+"t": "Sassafras Roots",
+"a": "Green Day",
+"y": 1994
+},
+{
+"t": "When I Come Around",
+"a": "Green Day",
+"y": 1994
+},
+{
+"t": "Coming Clean",
+"a": "Green Day",
+"y": 1994
+},
+{
+"t": "Emenius Sleepus",
+"a": "Green Day",
+"y": 1994
+},
+{
+"t": "In the End",
+"a": "Green Day",
+"y": 1994
+},
+{
+"t": "F.O.D.",
+"a": "Green Day",
+"y": 1994
+},
+{
+"t": "Brain Stew/Jaded",
+"a": "Green Day",
+"y": 1995
+},
+{
+"t": "Geek Stink Breath",
+"a": "Green Day",
+"y": 1995
+},
+{
+"t": "Nice Guys Finish Last",
+"a": "Green Day",
+"y": 1997
+},
+{
+"t": "Hitchin' a Ride",
+"a": "Green Day",
+"y": 1997
+},
+{
+"t": "Good Riddance (Time of Your Life)",
+"a": "Green Day",
+"y": 1997
+},
+{
+"t": "Warning",
+"a": "Green Day",
+"y": 2000
+},
+{
+"t": "Minority",
+"a": "Green Day",
+"y": 2000
+},
+{
+"t": "American Idiot",
+"a": "Green Day",
+"y": 2004
+},
+{
+"t": "Jesus of Suburbia",
+"a": "Green Day",
+"y": 2004
+},
+{
+"t": "Holiday",
+"a": "Green Day",
+"y": 2004
+},
+{
+"t": "Boulevard of Broken Dreams",
+"a": "Green Day",
+"y": 2004
+},
+{
+"t": "Are We the Waiting/St. Jimmy",
+"a": "Green Day",
+"y": 2004
+},
+{
+"t": "Give Me Novacaine/She's a Rebel",
+"a": "Green Day",
+"y": 2004
+},
+{
+"t": "Extraordinary Girl",
+"a": "Green Day",
+"y": 2004
+},
+{
+"t": "Letterbomb",
+"a": "Green Day",
+"y": 2004
+},
+{
+"t": "Wake Me Up When September Ends",
+"a": "Green Day",
+"y": 2004
+},
+{
+"t": "Homecoming",
+"a": "Green Day",
+"y": 2004
+},
+{
+"t": "Whatsername",
+"a": "Green Day",
+"y": 2004
+},
+{
+"t": "Song of the Century",
+"a": "Green Day",
+"y": 2009
+},
+{
+"t": "21st Century Breakdown",
+"a": "Green Day",
+"y": 2009
+},
+{
+"t": "Before the Lobotomy",
+"a": "Green Day",
+"y": 2009
+},
+{
+"t": "¿Viva la Gloria? (Little Girl)",
+"a": "Green Day",
+"y": 2009
+},
+{
+"t": "Murder City",
+"a": "Green Day",
+"y": 2009
+},
+{
+"t": "Restless Heart Syndrome",
+"a": "Green Day",
+"y": 2009
+},
+{
+"t": "Last Night on Earth",
+"a": "Green Day",
+"y": 2009
+},
+{
+"t": "Peacemaker",
+"a": "Green Day",
+"y": 2009
+},
+{
+"t": "The Static Age",
+"a": "Green Day",
+"y": 2009
+},
+{
+"t": "See the Light",
+"a": "Green Day",
+"y": 2009
+},
+{
+"t": "American Eulogy",
+"a": "Green Day",
+"y": 2009
+},
+{
+"t": "Horseshoes and Handgrenades",
+"a": "Green Day",
+"y": 2009
+}
+]
+}
+],
 "tiers": [
 {
 "name": "None",

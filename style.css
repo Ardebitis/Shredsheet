@@ -201,8 +201,8 @@ body.watch #main input:disabled, body.watch #main select:disabled, body.watch #m
 /* pack and album tracklists */
 .songlist { margin: 6px 0 2px; padding-left: 22px; font-size: 13px; columns: 2 260px; column-gap: 24px; }
 .songlist li { break-inside: avoid; padding: 1px 0; }
-.songlist label { display: inline-flex; gap: 6px; align-items: baseline; cursor: pointer; }
-.songlist input { margin: 0; }
+.songlist label { cursor: pointer; }
+.songlist input { margin: 0 6px 0 0; vertical-align: -1px; }
 table.rewards td { vertical-align: top; }
 .songs-peek { font-size: 13px; margin: 2px 0 4px; }
 .songs-peek summary { cursor: pointer; color: var(--muted); }
@@ -215,3 +215,12 @@ body.watch .songlist input:disabled + * { opacity: 1; }
 .draw-step.done { opacity: 1; border-color: var(--gold); background: rgba(255, 196, 0, .06); }
 .draw-step.next { opacity: 1; border-style: dashed; }
 @media (max-width: 720px) { .draw-steps { grid-template-columns: repeat(2, 1fr); } }
+
+/* owned songs */
+.discs { display: grid; gap: 12px; }
+.disc { padding: 14px 16px; }
+.disc.on { border-color: var(--gold); }
+.disc-head { gap: 8px; font-size: 16px; cursor: pointer; }
+.disc details { margin-top: 8px; font-size: 13px; }
+.disc summary { cursor: pointer; color: var(--muted); }
+.owned-tag { font-size: 11px; color: var(--gold-2, var(--gold)); border: 1px solid currentColor; border-radius: 999px; padding: 0 6px; margin-left: 4px; white-space: nowrap; }

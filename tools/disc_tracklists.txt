@@ -1,0 +1,393 @@
+# On-disc setlists, from Wikipedia's song lists for each game.
+# Format: ## id | Game name, then Song || Artist || Year. A 4th field 'noexport' marks songs left out of the official export to RB2/RB3.
+
+## rb1 | Rock Band
+Are You Gonna Be My Girl || Jet || 2003
+Ballroom Blitz || Sweet || 1973
+Black Hole Sun || Soundgarden || 1994
+Blitzkrieg Bop || Ramones || 1976
+Celebrity Skin || Hole || 1998
+Cherub Rock || Smashing Pumpkins || 1993
+Creep || Radiohead || 1992
+Dani California || Red Hot Chili Peppers || 2006
+Dead on Arrival || Fall Out Boy || 2003
+Detroit Rock City || Kiss || 1976
+(Don't Fear) The Reaper || Blue Öyster Cult || 1976
+Electric Version || The New Pornographers || 2003
+Enter Sandman || Metallica || 1991 || noexport
+Epic || Faith No More || 1989
+Flirtin' with Disaster || Molly Hatchet || 1979
+Foreplay/Long Time || Boston || 1977
+Gimme Shelter || The Rolling Stones || 1969
+Go with the Flow || Queens of the Stone Age || 2002
+Green Grass and High Tides || The Outlaws || 1975
+Here It Goes Again || OK Go || 2005
+Highway Star || Deep Purple || 1972
+I Think I'm Paranoid || Garbage || 1998
+In Bloom || Nirvana || 1991
+Learn to Fly || Foo Fighters || 1999
+Main Offender || The Hives || 2000
+Maps || Yeah Yeah Yeahs || 2003
+Mississippi Queen || Mountain || 1970
+Next to You || The Police || 1978
+Orange Crush || R.E.M. || 1988
+Paranoid || Black Sabbath || 1970 || noexport
+Reptilia || The Strokes || 2003
+Run to the Hills || Iron Maiden || 1982 || noexport
+Sabotage || Beastie Boys || 1994
+Say It Ain't So || Weezer || 1994
+Should I Stay or Should I Go || The Clash || 1982
+Suffragette City || David Bowie || 1972
+The Hand That Feeds || Nine Inch Nails || 2005
+Tom Sawyer || Rush || 1981
+Train Kept A-Rollin' || Aerosmith || 1974
+Vasoline || Stone Temple Pilots || 1994
+Wanted Dead or Alive || Bon Jovi || 1986
+Wave of Mutilation || Pixies || 1989
+Welcome Home || Coheed and Cambria || 2005
+When You Were Young || The Killers || 2006
+Won't Get Fooled Again || The Who || 1971
+29 Fingers || The Konks || 2005
+Blood Doll || Anarchy Club || 2007
+Brainpower || Freezepop || 2007
+Can't Let Go || Death of the Cool || 2007
+Day Late, Dollar Short || The Acro-Brats || 2006
+I Get By || Honest Bob and the Factory to Dealer Incentives || 2007
+I'm So Sick || Flyleaf || 2005
+Nightmare || Crooked X || 2008
+Outside || Tribe || 1989
+Pleasure (Pleasure) || Bang Camaro || 2007
+Seven || Vagiant || 2007
+Time We Had || The Mother Hips || 2007
+Timmy and the Lords of the Underworld || Timmy and the Lords of the Underworld || 2000
+
+## rb2 | Rock Band 2
+A Jagged Gorgeous Winter || The Main Drag || 2007
+Ace of Spades '08 || Motörhead || 2008
+Alabama Getaway || The Grateful Dead || 1980
+Alex Chilton || The Replacements || 1987
+Alive || Pearl Jam || 1991
+Almost Easy || Avenged Sevenfold || 2007
+American Woman || The Guess Who || 1970
+Any Way You Want It || Journey || 1980
+Aqualung || Jethro Tull || 1971
+Bad Reputation || Joan Jett || 1980
+Battery || Metallica || 1986
+Bodhisattva || Steely Dan || 1973
+Carry On Wayward Son || Kansas || 1976
+Chop Suey || System of a Down || 2001
+Colony of Birchmen || Mastodon || 2006
+Come Out and Play (Keep 'Em Separated) || The Offspring || 1994
+Conventional Lover || Speck || 2007
+Cool for Cats || Squeeze || 1979
+De-Luxe || Lush || 1990
+Down with the Sickness || Disturbed || 2000
+Drain You || Nirvana || 1991
+E-Pro || Beck || 2005
+Everlong || Foo Fighters || 1997
+Eye of the Tiger || Survivor || 1982
+Feel the Pain || Dinosaur Jr. || 1994
+Float On || Modest Mouse || 2004
+Get Clean || Anarchy Club || 2008
+Girl's Not Grey || AFI || 2003
+Give It All || Rise Against || 2004
+Give It Away || Red Hot Chili Peppers || 1991
+Go Your Own Way || Fleetwood Mac || 1977
+Hello There || Cheap Trick || 1977
+Hungry Like the Wolf || Duran Duran || 1982
+I Was Wrong || Social Distortion || 1996
+Kids in America || The Muffs || 1995
+Lazy Eye || Silversun Pickups || 2006
+Let There Be Rock || AC/DC || 1977
+Livin' on a Prayer || Bon Jovi || 1986
+Lump || Presidents of the United States of America || 1995
+Man in the Box || Alice in Chains || 1990
+Master Exploder || Tenacious D || 2006
+Mountain Song || Jane's Addiction || 1988
+My Own Worst Enemy || Lit || 1999
+New Kid in School || The Donnas || 2007
+Night Lies || Bang Camaro || 2008
+Nine in the Afternoon || Panic! at the Disco || 2008
+One Step Closer || Linkin Park || 2000
+One Way or Another || Blondie || 1978
+Our Truth || Lacuna Coil || 2006
+Painkiller || Judas Priest || 1990
+Panic Attack || Dream Theater || 2005
+PDA || Interpol || 2002
+Peace Sells || Megadeth || 1986
+Pinball Wizard || The Who || 1969
+Pretend We're Dead || L7 || 1992
+Psycho Killer || Talking Heads || 1977
+Pump It Up || Elvis Costello || 1978
+Ramblin' Man || The Allman Brothers Band || 1973
+Rebel Girl || Bikini Kill || 1993
+Rob the Prez-O-Dent || That Handsome Devil || 2008
+Rock'n Me || Steve Miller Band || 1976
+Round and Round || Ratt || 1984
+Shackler's Revenge || Guns N' Roses || 2008
+Shooting Star || Bad Company || 1975
+Shoulder to the Plow || Breaking Wheel || 2008
+So What'cha Want || Beastie Boys || 1992
+Souls of Black || Testament || 1990
+Spirit in the Sky || Norman Greenbaum || 1969
+Spoonman || Soundgarden || 1994
+Supreme Girl || The Sterns || 2006
+Tangled Up in Blue || Bob Dylan || 1975
+Teen Age Riot || Sonic Youth || 1988
+Testify || Rage Against the Machine || 1999
+That's What You Get || Paramore || 2007
+The Middle || Jimmy Eat World || 2001
+The Trees (Vault Edition) || Rush || 1978
+Today || The Smashing Pumpkins || 1993
+Uncontrollable Urge || Devo || 1978
+Visions || Abnormality || 2007
+We Got the Beat || The Go-Go's || 1981
+Welcome to the Neighborhood || Libyans || 2008
+Where'd You Go? || The Mighty Mighty Bosstones || 1991
+White Wedding (Part 1) || Billy Idol || 1982
+You Oughta Know || Alanis Morissette || 1995
+
+## rb3 | Rock Band 3
+20th Century Boy || T. Rex || 1973
+25 or 6 to 4 || Chicago || 1970
+Antibodies || Poni Hoax || 2008
+Beast and the Harlot || Avenged Sevenfold || 2005
+The Beautiful People || Marilyn Manson || 1996
+Been Caught Stealing || Jane's Addiction || 1990
+Before I Forget || Slipknot || 2004
+Bohemian Rhapsody || Queen || 1975
+Break on Through (To the Other Side) || The Doors || 1967
+Caught in a Mosh || Anthrax || 1987
+Centerfold || The J. Geils Band || 1981
+China Grove || The Doobie Brothers || 1973
+Cold as Ice || Foreigner || 1977
+Combat Baby || Metric || 2003
+The Con || Tegan and Sara || 2007
+Crazy Train || Ozzy Osbourne || 1980
+Crosstown Traffic || The Jimi Hendrix Experience || 1968
+Dead End Friends || Them Crooked Vultures || 2009
+Don't Bury Me... I'm Still Not Dead || Riverboat Gamblers || 2006
+Don't Stand So Close to Me || The Police || 1980
+Du Hast || Rammstein || 1997
+Everybody Wants to Rule the World || Tears for Fears || 1985
+False Alarm || The Bronx || 2003
+Fly Like an Eagle || Steve Miller Band || 1976
+Foolin' || Def Leppard || 1983
+Free Bird || Lynyrd Skynyrd || 1973
+Get Free || The Vines || 2002
+Get Up, Stand Up || Bob Marley and the Wailers || 1973
+Good Vibrations (Live) || The Beach Boys || 1968
+The Hardest Button to Button || The White Stripes || 2003
+Heart of Glass || Blondie || 1978
+Here I Go Again || Whitesnake || 1987
+Hey Man, Nice Shot || Filter || 1995
+Humanoid || Tokio Hotel || 2009
+I Can See for Miles || The Who || 1967
+I Got You (I Feel Good) || James Brown || 1974
+I Love Rock N' Roll || Joan Jett & The Blackhearts || 1981
+I Need to Know || Tom Petty and the Heartbreakers || 1978
+I Wanna Be Sedated || Ramones || 1978
+Imagine || John Lennon || 1971
+In a Big Country || Big Country || 1983
+In the Meantime || Spacehog || 1995
+Jerry Was a Race Car Driver || Primus || 1991
+Just Like Heaven || The Cure || 1987
+Killing Loneliness || HIM || 2005
+The Killing Moon || Echo & the Bunnymen || 1984
+King George || Dover || 2001
+Lasso || Phoenix || 2009
+Last Dance || The Raveonettes || 2009
+Living in America || The Sounds || 2002
+Llama || Phish || 1992
+The Look || Roxette || 1988
+Low Rider || WAR || 1975
+Me Enamora || Juanes || 2007
+Midlife Crisis || Faith No More || 1992
+Misery Business || Paramore || 2007
+Need You Tonight || INXS || 1987
+No One Knows || Queens of the Stone Age || 2002
+Oh My God || Ida Maria || 2008
+One Armed Scissor || At the Drive-In || 2000
+Outer Space || The Muffs || 1997
+Oye Mi Amor || Maná || 1992
+Plush || Stone Temple Pilots || 1992
+Portions for Foxes || Rilo Kiley || 2004
+The Power of Love || Huey Lewis and the News || 1985
+Radar Love || Golden Earring || 1973
+Rainbow in the Dark || Dio || 1983
+Rehab || Amy Winehouse || 2006
+Rock Lobster || The B-52's || 1979
+Roundabout || Yes || 1971
+Saturday Night's Alright for Fighting || Elton John || 1973
+Sister Christian || Night Ranger || 1983
+Smoke on the Water || Deep Purple || 1972
+Something Bigger, Something Brighter || Pretty Girls Make Graves || 2003
+Space Oddity || David Bowie || 1969
+Stop Me If You Think You've Heard This One Before || The Smiths || 1987
+This Bastard's Life || Swingin' Utters || 1998
+Viva la Resistance || Hypernova || 2010
+Walk of Life || Dire Straits || 1985
+Walkin' on the Sun || Smash Mouth || 1997
+Werewolves of London || Warren Zevon || 1978
+Whip It || Devo || 1980
+Yoshimi Battles the Pink Robots Pt. 1 || The Flaming Lips || 2002
+
+## rb4 | Rock Band 4
+Ain't Messin 'Round || Gary Clark, Jr. || 2012
+Albert || Eddie Japan || 2015
+All Over You || Live || 1994
+Arabella || Arctic Monkeys || 2013
+At Night in Dreams || White Denim || 2013
+Birth in Reverse || St. Vincent || 2014
+Brown Eyed Girl || Van Morrison || 1967
+Caught Up in You || .38 Special || 1982
+Cedarwood Road || U2 || 2014
+Centuries || Fall Out Boy || 2015
+Cold Clear Light || Johnny Blazes and the Pretty Boys || 2015
+Dead Black (Heart of Ice) || Soul Remnants || 2013
+Dream Genie || Lightning Bolt || 2015
+The Feast and the Famine || Foo Fighters || 2014
+Fever || The Black Keys || 2014
+Follow You Down || Gin Blossoms || 1996
+Free Falling || The Warning || 2015
+Friday I'm In Love || The Cure || 1992
+Hail to the King || Avenged Sevenfold || 2013
+Halls of Valhalla || Judas Priest || 2014
+I Am Electric || Heaven's Basement || 2013
+I Bet My Life || Imagine Dragons || 2015
+I Miss the Misery || Halestorm || 2012
+I Will Follow || U2 || 1980
+The Impression That I Get || The Mighty Mighty Bosstones || 1997
+Kick It Out || Heart || 1977
+Knock Em Down || Duck & Cover || 2014
+Lazaretto || Jack White || 2014
+Light the Fuse || Slydigs || 2015
+Light Up the Night || The Protomen || 2009
+Little Miss Can't Be Wrong || Spin Doctors || 1991
+Little White Church || Little Big Town || 2010
+Mainstream Kid || Brandi Carlile || 2015
+Metropolis—Part I: "The Miracle and the Sleeper" || Dream Theater || 1992
+Milwaukee || The Both || 2014
+Miracle Man || Ozzy Osbourne || 1988
+My God Is the Sun || Queens of the Stone Age || 2013
+No One Like You (2011 Re-record) || Scorpions || 1982
+The One I Love || R.E.M. || 1987
+Panama || Van Halen || 1984
+A Passage to Bangkok || Rush || 1976
+Pistol Whipped || Tijuana Sweetheart || 2012
+Prayer || Disturbed || 2002
+Recession || Jeff Allen ft. Noelle LeBlanc and Naoko Takamoto || 2015
+Rock and Roll, Hoochie Koo || Rick Derringer || 1973
+The Seeker || The Who || 1970
+Short Skirt/Long Jacket || Cake || 2001
+Somebody Told Me || The Killers || 2004
+Spiders || System of a Down || 1998
+Start a Band || Brad Paisley ft. Keith Urban || 2008
+Still Into You || Paramore || 2013
+Superunknown || Soundgarden || 1994
+Suspicious Minds || Elvis Presley || 1969
+That Smell || Lynyrd Skynyrd || 1977
+Tongue Tied || Grouplove || 2011
+Toys in the Attic || Aerosmith || 1975
+Turn it Around || Lucius || 2013
+Uptown Funk || Mark Ronson ft. Bruno Mars || 2015
+V-Bomb || Dark Wheels || 2015
+Violent Shiver || Benjamin Booker || 2014
+The Warrior || Scandal || 1984
+What's Up? || 4 Non Blondes || 1992
+The Wolf || Mumford & Sons || 2015
+You Make Loving Fun || Fleetwood Mac || 1977
+Your Love || The Outfield || 1985
+
+## lego | Lego Rock Band
+A-Punk || Vampire Weekend || 2008
+Accidentally in Love || Counting Crows || 2004
+Aliens Exist || Blink-182 || 1999
+Breakout || Foo Fighters || 2000
+Check Yes Juliet || We the Kings || 2007
+Crash || The Primitives || 1988
+Crocodile Rock || Elton John || 1973
+Dig || Incubus || 2006
+Dreaming of You || The Coral || 2002
+Every Little Thing She Does Is Magic || The Police || 1981
+Fire || The Jimi Hendrix Experience || 1967
+Free Fallin' || Tom Petty || 1989
+Ghostbusters || Ray Parker Jr. || 1984
+Girls & Boys || Good Charlotte || 2002
+Grace || Supergrass || 2002
+I Want You Back || The Jackson 5 || 1969
+In Too Deep || Sum 41 || 2001
+Kung Fu Fighting || Carl Douglas || 1974
+Let's Dance || David Bowie || 1983
+Life Is a Highway || Rascal Flatts || 2006
+Make Me Smile (Come Up and See Me) || Steve Harley & Cockney Rebel || 1975
+Monster || The Automatic || 2006
+Naïve || The Kooks || 2006
+Real Wild Child || Everlife || 2007
+Ride a White Swan || T. Rex || 1972
+Rooftops (A Liberation Broadcast) || Lostprophets || 2006
+Ruby || Kaiser Chiefs || 2007
+Short and Sweet || Spinal Tap || 2009
+So What || Pink || 2008
+Song 2 || Blur || 1997
+Stumble and Fall || Razorlight || 2004
+Suddenly I See || KT Tunstall || 2004
+Summer of '69 || Bryan Adams || 1984
+Swing, Swing || The All-American Rejects || 2003
+The Final Countdown || Europe || 1986
+The Passenger || Iggy Pop || 1977
+Thunder || Boys Like Girls || 2006
+Tick Tick Boom || The Hives || 2007
+Two Princes || Spin Doctors || 1991
+Valerie || The Zutons || 2006
+Walking on Sunshine || Katrina & the Waves || 1985
+We Are the Champions || Queen || 1977
+We Will Rock You || Queen || 1977
+Word Up! || Korn || 2004
+You Give Love a Bad Name || Bon Jovi || 1986
+
+## gd | Green Day: Rock Band
+Burnout || Green Day || 1994
+Having a Blast || Green Day || 1994
+Chump || Green Day || 1994
+Longview || Green Day || 1994
+Welcome to Paradise || Green Day || 1994
+Pulling Teeth || Green Day || 1994
+Basket Case || Green Day || 1994
+She || Green Day || 1994
+Sassafras Roots || Green Day || 1994
+When I Come Around || Green Day || 1994
+Coming Clean || Green Day || 1994
+Emenius Sleepus || Green Day || 1994
+In the End || Green Day || 1994
+F.O.D. || Green Day || 1994
+Brain Stew/Jaded || Green Day || 1995
+Geek Stink Breath || Green Day || 1995
+Nice Guys Finish Last || Green Day || 1997
+Hitchin' a Ride || Green Day || 1997
+Good Riddance (Time of Your Life) || Green Day || 1997
+Warning || Green Day || 2000
+Minority || Green Day || 2000
+American Idiot || Green Day || 2004
+Jesus of Suburbia || Green Day || 2004
+Holiday || Green Day || 2004
+Boulevard of Broken Dreams || Green Day || 2004
+Are We the Waiting/St. Jimmy || Green Day || 2004
+Give Me Novacaine/She's a Rebel || Green Day || 2004
+Extraordinary Girl || Green Day || 2004
+Letterbomb || Green Day || 2004
+Wake Me Up When September Ends || Green Day || 2004
+Homecoming || Green Day || 2004
+Whatsername || Green Day || 2004
+Song of the Century || Green Day || 2009
+21st Century Breakdown || Green Day || 2009
+Before the Lobotomy || Green Day || 2009
+¿Viva la Gloria? (Little Girl) || Green Day || 2009
+Murder City || Green Day || 2009
+Restless Heart Syndrome || Green Day || 2009
+Last Night on Earth || Green Day || 2009
+Peacemaker || Green Day || 2009
+The Static Age || Green Day || 2009
+See the Light || Green Day || 2009
+American Eulogy || Green Day || 2009
+Horseshoes and Handgrenades || Green Day || 2009

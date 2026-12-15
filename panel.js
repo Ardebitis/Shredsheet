@@ -50,7 +50,7 @@ function renderHeader() {
 function render() {
   renderHeader();
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-  ({ band: renderBand, venues: renderVenues, cash: renderCash, challenges: renderChallenges, rewards: renderRewards, stream: renderStream })[tab]();
+  ({ band: renderBand, venues: renderVenues, cash: renderCash, challenges: renderChallenges, rewards: renderRewards, owned: renderOwned, stream: renderStream })[tab]();
 }
 
 function usCityOptions(selected) {
@@ -592,22 +592,22 @@ function renderRewards() {
   const left = earned.reduce((n, v) => n + songsLeft(P, v), 0);
   const cell = v => {
     const s = rewardSongs(v);
-    if (!s) return esc(v.reward);
+    if (!s) { const own = ownedSource(P, v, 0); return esc(v.reward) + (own ? ` <span class="owned-tag">on ${esc(own)}</span>` : ''); }
     const done = s.filter((_, i) => songDone(P, v, i)).length;
     return `<b>${esc(v.reward)}</b> <span class="muted" style="font-size:12px">${done}/${s.length} downloaded</span>
       <ol class="songlist">${s.map((x, i) => ui.onlyUndownloaded && songDone(P, v, i) ? '' :
-        `<li value="${i + 1}"><label><input type="checkbox" data-song="${v.id}" data-si="${i}" ${songDone(P, v, i) ? 'checked' : ''}> ${songLabel(x)}</label></li>`).join('')}</ol>`;
+        (own => `<li value="${i + 1}"><label><input type="checkbox" data-song="${v.id}" data-si="${i}" ${songDone(P, v, i) ? 'checked' : ''} ${own ? 'disabled' : ''}> ${songLabel(x)}${own ? ` <span class="owned-tag">on ${esc(own)}</span>` : ''}</label></li>`)(ownedSource(P, v, i))).join('')}</ol>`;
   };
   $('#main').innerHTML = `
     <h2>Rewards</h2>
-    <p class="lead">Every song you've unlocked, with packs and albums broken out song by song. Tick them off as you download them. ${left ? `<b>${left}</b> song${left === 1 ? '' : 's'} still to download.` : ''}</p>
+    <p class="lead">Every song you've unlocked, with packs and albums broken out song by song. Tick them off as you download them. Songs you already have on a disc (see Owned songs) are ticked for you. ${left ? `<b>${left}</b> song${left === 1 ? '' : 's'} still to download.` : ''}</p>
     <div class="row" style="margin-bottom:12px">
       <label class="row"><input type="checkbox" id="onlyUndl" ${ui.onlyUndownloaded ? 'checked' : ''}> Only show songs I haven't downloaded</label>
       <span class="spacer"></span>
       ${left ? '<button class="ghost small" id="copyTodo">Copy my to-download list</button>' : ''}
     </div>
     ${shown.length ? `<div class="card"><table class="rewards"><thead><tr><th>Downloaded</th><th>Reward</th><th>Era</th><th>Type</th><th>From</th></tr></thead><tbody>
-      ${shown.map(v => `<tr><td><input type="checkbox" data-dl="${v.id}" ${rewardDone(P, v) ? 'checked' : ''} aria-label="Downloaded all of ${esc(v.reward)}"></td>
+      ${shown.map(v => `<tr><td><input type="checkbox" data-dl="${v.id}" ${rewardDone(P, v) ? 'checked' : ''} ${!rewardSongs(v) && ownedSource(P, v, 0) ? 'disabled' : ''} aria-label="Downloaded all of ${esc(v.reward)}"></td>
         <td>${cell(v)}</td><td><span class="era" style="margin:0">${esc(v.era)}</span></td><td>${esc(v.type)}</td><td class="muted">${esc(v.name)}, ${esc(v.loc)}</td></tr>`).join('')}
     </tbody></table></div>` : `<div class="empty">${earned.length ? 'All caught up.' : 'Complete a venue to unlock your first song.'}</div>`}
     <p class="muted" style="font-size:13px;margin-top:14px">Era tags: RB1/2 = before Oct 26, 2010 · RB3 = Oct 26, 2010 to Oct 5, 2015 · RB4 = Oct 6, 2015 onward · RBN1.0 / RBN2.0 = RB4 DLC that first came out on the Rock Band Network.</p>`;
@@ -626,6 +626,35 @@ function renderRewards() {
     try { await navigator.clipboard.writeText(text); toast('Copied', `${left} song${left === 1 ? '' : 's'} to download.`); }
     catch (e) { await ask({ title: 'Your to-download list', text: 'Copying was blocked here. Select all of this text and copy it yourself.', input: text, area: true, ok: 'Done' }); }
   });
+}
+
+// ---------- owned songs ----------
+function renderOwned() {
+  const discs = DATA.discs || [];
+  const total = discs.reduce((n, g) => n + discOwnedCount(P, g), 0);
+  const all = discs.reduce((n, g) => n + g.songs.length, 0);
+  ui.openDisc = ui.openDisc || {};
+  $('#main').innerHTML = `
+    <h2>Owned songs</h2>
+    <p class="lead">Tick each game whose on-disc songs you can play in Rock Band 3 Deluxe. Open a game to untick any songs you don't have. <b>${total}</b> of ${all} on-disc songs owned.</p>
+    <div class="discs">${discs.map(g => {
+      const n = discOwnedCount(P, g), on = !!ownedState(P).games[g.id];
+      const skipped = g.songs.filter(s => s.noExport).length;
+      return `<div class="card disc ${on ? 'on' : ''}">
+        <div class="row">
+          <label class="row disc-head"><input type="checkbox" data-game="${g.id}" ${on ? 'checked' : ''}> <b>${esc(g.name)}</b></label>
+          <span class="spacer"></span><span class="muted" style="font-size:13px">${n} / ${g.songs.length} songs</span>
+        </div>
+        ${skipped ? `<p class="muted" style="font-size:12px;margin:6px 0 0">${skipped} songs weren't in the official export to Rock Band 2 and 3, so they start unticked: ${g.songs.filter(s => s.noExport).map(s => esc(s.t)).join(', ')}. Tick them if you have them.</p>` : ''}
+        <details data-open="${g.id}" ${ui.openDisc[g.id] ? 'open' : ''}><summary>Songs</summary>
+          <ol class="songlist">${g.songs.map((s, i) => `<li><label><input type="checkbox" data-dsong="${g.id}" data-si="${i}" ${discSongOwned(P, g, i) ? 'checked' : ''}> ${esc(s.t)} <span class="muted">– ${esc(s.a)} (${s.y})</span></label></li>`).join('')}</ol>
+        </details>
+      </div>`;
+    }).join('')}</div>
+    <p class="muted" style="font-size:13px;margin-top:14px">Rock Band 3 starts ticked, since Rock Band 3 Deluxe runs on it. Setlists are from Wikipedia's song list for each game. Green Day: Rock Band counts each two-song medley as one entry.</p>`;
+  document.querySelectorAll('[data-game]').forEach(c => c.addEventListener('change', e => { setDiscGame(P, c.dataset.game, e.target.checked); save(); renderOwned(); }));
+  document.querySelectorAll('[data-dsong]').forEach(c => c.addEventListener('change', e => { setDiscSong(P, c.dataset.dsong, Number(c.dataset.si), e.target.checked); save(); renderOwned(); }));
+  document.querySelectorAll('details[data-open]').forEach(d => d.addEventListener('toggle', () => { ui.openDisc[d.dataset.open] = d.open; }));
 }
 
 // ---------- stream & data ----------
