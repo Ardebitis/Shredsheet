@@ -234,3 +234,12 @@ body.watch .songlist input:disabled + * { opacity: 1; }
 .ev { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 13px; cursor: pointer; }
 .ev-kind { font-size: 11px; border-radius: 999px; padding: 0 6px; border: 1px solid currentColor; margin-left: 4px; }
 .ev.good .ev-kind { color: #3ddc84; } .ev.bad .ev-kind { color: #ff6b6b; } .ev.twist .ev-kind { color: #8a7cff; }
+
+/* gear */
+.gear-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.gear { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; background: var(--card, transparent); }
+.gear.owned { border-color: rgba(255, 196, 0, .45); }
+.gear.equipped { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+.gear-rule { font-size: 13px; }
+.gear-tag { font-size: 11px; border: 1px solid currentColor; border-radius: 999px; padding: 0 8px; color: var(--gold); }
+.gear-tag.muted { color: var(--muted); }

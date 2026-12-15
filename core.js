@@ -84,6 +84,7 @@ function newProfile(name) {
     lastCity: '',         // city of the last venue played (travel there is free)
     owned: { games: { ...DEFAULT_GAMES }, songs: {} }, // on-disc songs the player has (Owned Songs tab)
     drawLevel: 0,
+    gear: { owned: [], equipped: {} }, // gear ids owned; equipped: part -> gear id
     settings: { eventChance: EVENT_DEFAULT_CHANCE, eventsOff: {} },
     rolled: {},           // venue id -> random event rolled when booked (null = none)         // ticket draw upgrades bought (ECONOMY.drawLevels)
     events: [],
@@ -104,6 +105,7 @@ function normalize(p) {
   p.drawLevel = p.drawLevel || 0;
   ownedState(p);
   eventSettings(p);
+  gearState(p);
   p.rolled = p.rolled || {};
   return p;
 }
@@ -113,7 +115,7 @@ function venueFans(v, rec) { return rec ? (rec.stars + rec.bonus) * rateFor(v.fa
 function totalFans(p) {
   let f = 0;
   for (const [id, rec] of Object.entries(p.records)) { const v = venueById[id]; if (v) f += venueFans(v, rec); }
-  for (const c of p.challengeLog) f += c.fans;
+  for (const c of p.challengeLog) f += c.fans;   // legacy: challenges were retired, earned fans stay
   return f;
 }
 
@@ -209,6 +211,12 @@ function computeBonuses(p, v, songs) {
   });
   if (n && boosts.radio) lines.push({ who: 'Boost', cls: 'Radio ad', role: 'boost', amount: 2, why: '+2 bonus stars' });
   if (n && boosts.pyro) lines.push({ who: 'Boost', cls: 'Pyro and lights', role: 'boost', amount: t >= 2 ? n : 0, why: t >= 2 ? '+1 per song' : 'saved for your next Bus or Plane gig' });
+  const gear = activeGear(p);
+  if (n && gear) {
+    const fit = songs.filter(s => gearFits(gear, s)).length;
+    const amount = fit * gear.stars + (n - fit) * (gear.else || 0);
+    lines.push({ who: 'Gear', cls: gear.name, role: 'gear', amount, why: `${fit} of ${n} song${n === 1 ? '' : 's'} fit (${gearRuleText(gear)})` });
+  }
   const ev = activeEvent(p, v);
   if (n && ev) {
     const line = (amount, why) => lines.push({ who: 'Event', cls: eventDef(ev).name, role: 'event', amount, why });
@@ -389,6 +397,107 @@ function ownedSource(p, v, i) {
   return hit ? hit.game : '';
 }
 
+// ---------- Gear ----------
+// Real-world instruments bought with cash. Own as many as you like; equip one per part. Only the gear for the part
+// you (member 1) play counts. Each piece adds bonus stars per song that fits its rule:
+//   genres: song genre is one of these · minDiff / maxDiff: your part's difficulty in dots (0 Warmup … 6 Impossible)
+//   stars: bonus per qualifying song · else: bonus for every other song (legendary gear)
+const GENRES = ['Alternative', 'Blues', 'Classic Rock', 'Classical', 'Country', 'Emo', 'Fusion', 'Glam', 'Grunge', 'Hip-Hop/Rap',
+  'Indie Rock', 'Inspirational', 'J-Rock', 'Jazz', 'Latin', 'Metal', 'New Wave', 'Novelty', 'Nu-Metal', 'Pop/Dance/Electronic',
+  'Pop-Rock', 'Prog', 'Punk', 'R&B/Soul/Funk', 'Reggae/Ska', 'Rock', 'Southern Rock', 'Urban', 'World', 'Other'];
+const DIFFS = ['Warmup', 'Apprentice', 'Solid', 'Moderate', 'Challenging', 'Nightmare', 'Impossible'];
+const PARTS = { guitar: 'Guitar', bass: 'Bass', drums: 'Drums', keys: 'Keys', vocals: 'Vocals' };
+const GEAR = [
+  // guitar
+  { id: 'squier-strat', part: 'guitar', name: 'Squier Stratocaster', price: 1500, stars: 1, maxDiff: 3, text: "Half the world's first guitar. Comfortable on the easy stuff." },
+  { id: 'telecaster', part: 'guitar', name: 'Fender Telecaster', price: 8000, stars: 1, genres: ['Country', 'Southern Rock', 'Blues'], text: 'The twang. Fifty-plus years of country and roots rock.' },
+  { id: 'rick-360-12', part: 'guitar', name: 'Rickenbacker 360/12', price: 20000, stars: 1, genres: ['Pop-Rock', 'Indie Rock', 'Alternative', 'New Wave'], text: 'Twelve strings of jangle.' },
+  { id: 'es-335', part: 'guitar', name: 'Gibson ES-335', price: 25000, stars: 1, genres: ['Blues', 'Jazz', 'R&B/Soul/Funk', 'Fusion'], text: 'Semi-hollow warmth for blues and jazz.' },
+  { id: 'gibson-sg', part: 'guitar', name: 'Gibson SG Standard', price: 40000, stars: 1, genres: ['Rock', 'Classic Rock', 'Glam', 'Punk'], text: "Light, loud and made for duck-walking. Angus Young's weapon of choice." },
+  { id: 'american-strat', part: 'guitar', name: 'Fender American Stratocaster', price: 60000, stars: 1, genres: ['Rock', 'Classic Rock', 'Blues', 'Pop-Rock', 'Alternative', 'Grunge'], text: "The do-everything guitar. Ask Hendrix." },
+  { id: 'jackson-rhoads', part: 'guitar', name: 'Jackson Randy Rhoads', price: 90000, stars: 2, genres: ['Metal', 'Nu-Metal'], text: 'Pointy, fast and built for metal.' },
+  { id: 'ibanez-jem', part: 'guitar', name: 'Ibanez JEM', price: 150000, stars: 2, minDiff: 5, text: 'A shredder\'s guitar. Pays off on Nightmare and Impossible parts.' },
+  { id: 'les-paul-custom', part: 'guitar', name: 'Gibson Les Paul Custom', price: 300000, stars: 2, genres: ['Rock', 'Classic Rock', 'Blues', 'Metal', 'Glam', 'Southern Rock'], text: 'The "Black Beauty". Heavy in every sense.' },
+  { id: 'burst-59', part: 'guitar', name: "1959 Gibson Les Paul Standard", price: 1000000, stars: 2, minDiff: 4, else: 1, text: 'The holy grail "Burst". Everything sounds better through it.' },
+  // bass
+  { id: 'squier-p', part: 'bass', name: 'Squier Precision Bass', price: 1500, stars: 1, maxDiff: 3, text: 'Four strings, no fuss. Comfortable on the easy stuff.' },
+  { id: 'hofner-violin', part: 'bass', name: 'Höfner 500/1 Violin Bass', price: 10000, stars: 1, genres: ['Pop-Rock', 'Classic Rock'], text: "Light enough to bounce around with. Paul McCartney's bass." },
+  { id: 'p-bass', part: 'bass', name: 'Fender Precision Bass', price: 25000, stars: 1, genres: ['R&B/Soul/Funk', 'Rock', 'Classic Rock', 'Punk'], text: 'The bass on half the records ever made, from Motown to punk.' },
+  { id: 'stingray', part: 'bass', name: 'Music Man StingRay', price: 40000, stars: 1, genres: ['R&B/Soul/Funk', 'Alternative', 'Nu-Metal', 'Fusion'], text: 'Built to slap.' },
+  { id: 'jazz-bass', part: 'bass', name: 'Fender Jazz Bass', price: 60000, stars: 1, genres: ['Jazz', 'Fusion', 'R&B/Soul/Funk', 'Reggae/Ska', 'Indie Rock'], text: 'Growl and finesse. The fretless one made Jaco Pastorius a legend.' },
+  { id: 'rick-4003', part: 'bass', name: 'Rickenbacker 4003', price: 200000, stars: 2, genres: ['Prog', 'Metal', 'Classic Rock'], text: 'Treble-heavy clank for prog and metal. Geddy Lee, Chris Squire, Lemmy.' },
+  { id: 'fodera', part: 'bass', name: 'Fodera Custom', price: 800000, stars: 2, minDiff: 4, else: 1, text: 'Hand-built boutique bass. Rewards the hardest parts.' },
+  // drums
+  { id: 'pearl-roadshow', part: 'drums', name: 'Pearl Roadshow kit', price: 1500, stars: 1, maxDiff: 3, text: 'A starter kit that holds up. Comfortable on the easy stuff.' },
+  { id: 'gretsch-drums', part: 'drums', name: 'Gretsch Broadkaster kit', price: 20000, stars: 1, genres: ['Jazz', 'Blues', 'R&B/Soul/Funk', 'Fusion'], text: '"That Great Gretsch Sound", a jazz favorite.' },
+  { id: 'ludwig-oyster', part: 'drums', name: 'Ludwig Black Oyster Pearl kit', price: 25000, stars: 1, genres: ['Classic Rock', 'Pop-Rock', 'Rock'], text: "Ringo's kit, and the start of a few million bands." },
+  { id: 'v-drums', part: 'drums', name: 'Roland V-Drums', price: 30000, stars: 1, genres: ['Pop/Dance/Electronic', 'New Wave', 'Hip-Hop/Rap', 'Urban'], text: 'Electronic kit with any sound you want.' },
+  { id: 'tama-starclassic', part: 'drums', name: 'Tama Starclassic kit', price: 60000, stars: 1, genres: ['Metal', 'Punk', 'Alternative', 'Grunge', 'Nu-Metal'], text: 'Big, punchy and road-tough.' },
+  { id: 'pearl-double', part: 'drums', name: 'Pearl Masters kit with double pedal', price: 150000, stars: 2, minDiff: 5, text: 'Two bass pedals for the parts that need them. Pays off on Nightmare and Impossible.' },
+  { id: 'vistalite', part: 'drums', name: 'Ludwig Vistalite (amber)', price: 400000, stars: 2, genres: ['Rock', 'Classic Rock', 'Blues', 'Metal', 'Prog', 'Southern Rock'], text: "John Bonham's see-through thunder." },
+  { id: 'dw-collectors', part: 'drums', name: "DW Collector's Series kit", price: 900000, stars: 2, minDiff: 4, else: 1, text: 'Custom-built top of the line. Rewards the hardest parts.' },
+  // keys
+  { id: 'casio', part: 'keys', name: 'Casio home keyboard', price: 1000, stars: 1, maxDiff: 3, text: 'It has a demo song button. Comfortable on the easy stuff.' },
+  { id: 'wurlitzer', part: 'keys', name: 'Wurlitzer 200A', price: 10000, stars: 1, genres: ['Pop-Rock', 'R&B/Soul/Funk', 'Classic Rock'], text: 'Bark and bite. The sound of Supertramp.' },
+  { id: 'dx7', part: 'keys', name: 'Yamaha DX7', price: 25000, stars: 1, genres: ['New Wave', 'Pop/Dance/Electronic', 'Urban'], text: 'The synth that defined the 80s.' },
+  { id: 'rhodes', part: 'keys', name: 'Fender Rhodes Mark I', price: 40000, stars: 1, genres: ['Jazz', 'Fusion', 'R&B/Soul/Funk', 'Reggae/Ska'], text: 'Warm electric piano for jazz and soul.' },
+  { id: 'hammond-b3', part: 'keys', name: 'Hammond B-3 with Leslie', price: 120000, stars: 2, genres: ['Classic Rock', 'Blues', 'Prog', 'Southern Rock', 'R&B/Soul/Funk'], text: 'The organ, spinning through a Leslie speaker.' },
+  { id: 'minimoog', part: 'keys', name: 'Moog Minimoog Model D', price: 150000, stars: 2, genres: ['Prog', 'Fusion', 'Pop/Dance/Electronic', 'New Wave'], text: 'The synth lead behind a decade of prog.' },
+  { id: 'steinway-d', part: 'keys', name: 'Steinway Model D concert grand', price: 1000000, stars: 2, minDiff: 4, else: 1, text: 'Nine feet of concert grand. Rewards the hardest parts.' },
+  // vocals
+  { id: 'sm58', part: 'vocals', name: 'Shure SM58', price: 1000, stars: 1, maxDiff: 3, text: 'The mic in every bar in the world. Comfortable on the easy stuff.' },
+  { id: 'shure-55', part: 'vocals', name: 'Shure 55 "Elvis mic"', price: 15000, stars: 1, genres: ['Country', 'Blues', 'R&B/Soul/Funk', 'Classic Rock'], text: 'Chrome, art deco and pure 1950s.' },
+  { id: 'sm7b', part: 'vocals', name: 'Shure SM7B', price: 40000, stars: 1, genres: ['Metal', 'Nu-Metal', 'Hip-Hop/Rap', 'Punk', 'Grunge'], text: 'Handles anything you scream into it. Michael Jackson sang much of Thriller into its older sibling.' },
+  { id: 'u87', part: 'vocals', name: 'Neumann U 87', price: 150000, stars: 2, genres: ['Pop-Rock', 'Pop/Dance/Electronic', 'R&B/Soul/Funk', 'Jazz', 'Alternative', 'Indie Rock'], text: 'The studio standard for pop vocals.' },
+  { id: 'u47', part: 'vocals', name: 'Neumann U 47 (vintage tube)', price: 800000, stars: 2, minDiff: 4, else: 1, text: 'The tube mic behind Sinatra and the Beatles. Rewards the hardest parts.' },
+];
+function gearById(id) { return GEAR.find(g => g.id === id) || null; }
+function partOf(instrument) {
+  const i = String(instrument || '').toLowerCase();
+  if (i.includes('guitar')) return 'guitar';
+  if (i.includes('bass')) return 'bass';
+  if (i.includes('drum')) return 'drums';
+  if (i.includes('key')) return 'keys';
+  if (i.includes('vocal') || i.includes('harmon')) return 'vocals';
+  return '';
+}
+function gearState(p) { p.gear = p.gear || { owned: [], equipped: {} }; p.gear.owned = p.gear.owned || []; p.gear.equipped = p.gear.equipped || {}; return p.gear; }
+// The equipped gear for the part the player plays, or null.
+function activeGear(p) { const part = partOf(p.members && p.members[0] && p.members[0].instrument); return part ? gearById(gearState(p).equipped[part]) : null; }
+function gearNeeds(g) { return { genre: !!(g && g.genres), diff: !!(g && (g.minDiff != null || g.maxDiff != null)) }; }
+function gearFits(g, s) {
+  if (g.genres && !g.genres.includes(s.genre)) return false;
+  const d = s.diff === '' || s.diff == null ? null : Number(s.diff);
+  if (g.minDiff != null && !(d != null && d >= g.minDiff)) return false;
+  if (g.maxDiff != null && !(d != null && d <= g.maxDiff)) return false;
+  return true;
+}
+function gearRuleText(g) {
+  const parts = [];
+  if (g.genres) parts.push(g.genres.join(', ') + ' songs');
+  if (g.minDiff != null) parts.push(`your part at ${g.minDiff} dots (${DIFFS[g.minDiff]}) or harder`);
+  if (g.maxDiff != null) parts.push(`your part at ${g.maxDiff} dots (${DIFFS[g.maxDiff]}) or easier`);
+  return `+${g.stars} per song: ${parts.join(', ')}` + (g.else ? `; +${g.else} on every other song` : '');
+}
+function buyGear(p, id) {
+  const g = gearById(id), st = gearState(p);
+  if (!g) return { ok: false, msg: 'Unknown gear.' };
+  if (st.owned.includes(id)) return { ok: false, msg: 'You already own it.' };
+  if ((p.cash || 0) < g.price) return { ok: false, msg: 'Not enough cash.' };
+  p.cash -= g.price;
+  st.owned.push(id);
+  if (!st.equipped[g.part]) st.equipped[g.part] = id;
+  addLedger(p, 'Gear: ' + g.name, -g.price);
+  pushEvent(p, 'gear', 'New gear: ' + g.name, PARTS[g.part]);
+  return { ok: true, gear: g };
+}
+function equipGear(p, id) {
+  const g = gearById(id), st = gearState(p);
+  if (!g || !st.owned.includes(id)) return false;
+  st.equipped[g.part] = id;
+  return true;
+}
+
 // ---------- Random events ----------
 // Booking a show may roll one event for it (chance set per career in Settings). The roll is kept in
 // p.rolled[venueId] (null = no event) until a set is recorded there, so re-booking can't re-roll it.
@@ -483,67 +592,7 @@ function setDownloaded(p, v, i, on) {          // i = null ticks or unticks the 
   if (s.every((_, k) => p.downloaded[key(k)])) { clearSongs(); p.downloaded[v.id] = true; }
 }
 
-// ---------- Challenges ----------
-function limitKind(limit) {
-  const l = (limit || '').toLowerCase();
-  if (l === 'once') return 'once';
-  if (l.includes('fame tier')) return 'tier';
-  if (l.includes('between venue')) return 'between';
-  if (l.startsWith('once per')) return 'note'; // per instrument / per album / per Pro instrument
-  return 'unlimited';
-}
-
-function challengeStatus(p, ch, fame) {
-  const entries = p.challengeLog.filter(e => e.name === ch.name);
-  const unlockIdx = tierIdx(ch.unlock);
-  const kind = limitKind(ch.limit);
-  if (fame.idx < unlockIdx) return { state: 'locked', text: 'Unlocks at ' + ch.unlock + ' tier', entries, kind };
-  if (kind === 'once' && entries.length) return { state: 'done', text: 'Completed', entries, kind };
-  if (kind === 'tier' && entries.some(e => e.tierKey === fame.key)) return { state: 'done', text: 'Done for ' + fame.label + ' (recharges at ' + fame.next + ')', entries, kind };
-  if (kind === 'between' && entries.length && (p.fanRequestAtSet ?? -1) >= (p.setsPlayed || 0)) return { state: 'done', text: 'Play a venue setlist to recharge', entries, kind };
-  return { state: 'open', text: kind === 'note' ? 'Available (one per ' + ch.limit.replace(/^Once per /i, '') + ')' : 'Available', entries, kind };
-}
-
-function logChallenge(p, ch, note) {
-  const fans = totalFans(p);
-  const fame = fameFor(fans);
-  const st = challengeStatus(p, ch, fame);
-  if (st.state !== 'open') return { ok: false, msg: st.text };
-  if (st.kind === 'note') {
-    const n = (note || '').trim();
-    if (!n) return { ok: false, msg: 'Say which ' + ch.limit.replace(/^Once per /i, '') + ' this was.' };
-    if (st.entries.some(e => (e.note || '').trim().toLowerCase() === n.toLowerCase())) return { ok: false, msg: 'Already logged for "' + n + '".' };
-  }
-  const rateTier = TIER_NAMES[fame.idx];
-  const gained = ch.reward * rateFor(rateTier);
-  p.challengeLog.push({ id: Date.now().toString(36), name: ch.name, tierLabel: fame.label, tierKey: fame.key, rateTier, fans: gained, note: (note || '').trim(), at: Date.now() });
-  if (st.kind === 'between') p.fanRequestAtSet = p.setsPlayed || 0;
-  const fameAfter = fameFor(totalFans(p));
-  pushEvent(p, 'challenge', 'Challenge: ' + ch.name, '+' + gained.toLocaleString() + ' fans');
-  if (fameAfter.key !== fame.key) pushEvent(p, 'tier', 'Tier up: ' + fameAfter.label + '!', totalFans(p).toLocaleString() + ' fans');
-  return { ok: true, fans: gained };
-}
-
-// Progress hints for milestone challenges that the app can measure.
-function challengeHint(p, ch) {
-  const done = Object.keys(p.records).map(id => venueById[id]).filter(Boolean);
-  const home = homeOf(p);
-  switch (ch.name) {
-    case 'Road Dog': return done.length + ' / 10 venues completed';
-    case 'Sold Out': return done.filter(v => v.fame === 'Plane').length ? 'You have completed a Plane venue' : 'No Plane venue completed yet';
-    case 'World Tour': {
-      const cont = new Set(done.map(v => cityById[v.city].continent));
-      return cont.size + ' / 3 continents';
-    }
-    case 'Local Legend': {
-      if (!home) return 'Pick a home city first';
-      const need = DATA.venues.filter(v => !v.world && (home.van ? v.van === home.van : v.city === home.id) && tierIdx(v.fame) <= 1);
-      const have = need.filter(v => p.records[v.id]).length;
-      return have + ' / ' + need.length + ' None and Van venues in your home Van Region';
-    }
-    default: return '';
-  }
-}
+// Challenges were retired: fans already in p.challengeLog stay in totalFans() as a legacy bonus.
 
 // ---------- Storage ----------
 const Store = {
@@ -559,4 +608,4 @@ function saveIndex(ix) { Store.set(KEY_INDEX, ix); }
 function loadProfile(id) { return id ? normalize(Store.get(profileKey(id))) : null; }
 function saveProfile(p) { p.updated = Date.now(); Store.set(profileKey(p.id), p); }
 
-if (typeof module !== 'undefined') module.exports = { EVENTS, eventSettings, rollEvent, activeEvent, eventText, ownedSongs, setLength, ownedState, discSongOwned, discOwnedCount, setDiscGame, setDiscSong, ownedSource, drawStars, nextDraw, buyDraw, rewardSongs, songDone, rewardDone, songsLeft, setDownloaded, VENUE_TIERS, ECONOMY, gigCash, travelCost, buyBoost, boostPrice, normalize, money, fameFor, access, computeBonuses, recordSet, totalFans, newProfile, challengeStatus, logChallenge, challengeHint, cityById, venueById, roman };
+if (typeof module !== 'undefined') module.exports = { GEAR, GENRES, DIFFS, partOf, gearState, activeGear, gearFits, gearNeeds, buyGear, equipGear, EVENTS, eventSettings, rollEvent, activeEvent, eventText, ownedSongs, setLength, ownedState, discSongOwned, discOwnedCount, setDiscGame, setDiscSong, ownedSource, drawStars, nextDraw, buyDraw, rewardSongs, songDone, rewardDone, songsLeft, setDownloaded, VENUE_TIERS, ECONOMY, gigCash, travelCost, buyBoost, boostPrice, normalize, money, fameFor, access, computeBonuses, recordSet, totalFans, newProfile, cityById, venueById, roman };

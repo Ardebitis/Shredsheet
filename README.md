@@ -7,11 +7,11 @@ It runs entirely in the browser: no install, no account, no server.
 
 | File | What it is |
 |---|---|
-| `index.html` | The control panel: set up your band, browse venues, record sets, log challenges, track rewards. |
+| `index.html` | The control panel: set up your band, browse venues, record sets, buy gear, track rewards. |
 | `overlay.html` | The stream overlay for OBS (transparent background). |
-| `data.js` | Every venue, class, challenge and tier, exported from the Shredsheet. |
+| `data.js` | Every venue, class and tier, exported from the Shredsheet. |
 | `map.js` | The world map (countries and US states) and each city's position on it. |
-| `core.js` | The rules: venue access, bonus stars, fans, Plane ranks, challenge limits. |
+| `core.js` | The rules: venue access, bonus stars, fans, Plane ranks, gear, random events. |
 | `panel.js`, `style.css` | The control panel's code and look. |
 | `tools/build_data.py` | Rebuilds `data.js` from an Excel export of the Shredsheet. |
 
@@ -64,6 +64,23 @@ The tracklists (835 songs across 160 packs and albums) come from Wikipedia's yea
 `tools/pack_tracklists.txt`. If you change a pack reward in the Shredsheet, add its tracklist there, then run
 `python3 tools/match_packs.py` (it reports any reward it can't match, or whose song count disagrees with the "(N-song pack)" label)
 and rebuild `data.js` with `tools/build_data.py`.
+
+## Gear
+
+The **Gear** tab sells real-world instruments: 37 pieces across guitar, bass, drums, keys and vocal mics, from a $1,000 Casio to a
+$1,000,000 '59 Les Paul. Own as many as you like and equip one per part; only the equipped gear for the instrument member 1 plays
+counts (Pro Guitar uses guitar gear, Harmonies uses mics, and so on). Each piece adds bonus stars per song that fits its rule:
+
+- **Genre gear** (most of the catalog): +1 or +2 per song in the genres it's known for. The set dialog adds a Genre column.
+- **Difficulty gear**: starter gear pays +1 on parts at 3 dots (Moderate) or easier; shred gear like the Ibanez JEM or a
+  double-pedal kit pays +2 at 5 dots (Nightmare) or harder. The set dialog adds a column for your part's difficulty in dots.
+- **Legendary gear** (about $1,000,000): +2 per song at 4 dots or harder and +1 on every other song.
+
+The catalog lives in `GEAR` in `core.js`. Each entry has a part, price, star bonus and rule (`genres`, `minDiff`, `maxDiff`,
+`else`), so adding or rebalancing gear is a one-line change. The genre list matches Rock Band 3's genres.
+
+**Challenges were retired.** Fans a career already earned from challenges still count (shown as "Challenges (retired)" on the
+Band tab); nothing new can be logged.
 
 ## Booking shows and random events
 
@@ -126,9 +143,9 @@ Cash buys one-gig boosts on the **Cash & boosts** tab; boost prices rise with yo
 
 All of these numbers live in the `ECONOMY` block at the top of `core.js`, so they're easy to tune.
 
-## Updating the venues, classes or challenges
+## Updating the venues or classes
 
-The text of every venue, class and challenge comes from the Shredsheet. To pull in changes:
+The text of every venue and class comes from the Shredsheet. To pull in changes:
 
 1. In Google Sheets, choose **File → Download → Microsoft Excel (.xlsx)** and save it as `tools/shredsheet.xlsx`.
 2. In the `tools` folder, run `pip install openpyxl` once, then `python build_data.py`.
@@ -138,5 +155,4 @@ Careers keep working after an update, because each venue is identified by its na
 Adding, removing or re-sorting rows is safe. Renaming a venue (or changing its Location) makes it count as a new venue, so a career that had completed it loses that record.
 
 Class **wording** updates automatically, but the **math** for each class lives in `core.js` (`computeBonuses`).
-If a class's rule changes, that function needs a matching edit. New challenges work automatically if their limit is one of:
-"Once", "Once per Fame tier", "Once per <something>" (asks which one), or "Once between venue setlists".
+If a class's rule changes, that function needs a matching edit.

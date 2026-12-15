@@ -77,6 +77,7 @@ function draw() {
     <div class="bar"><i style="width:${pct}%"></i></div>
     <div class="next">${(f.nextAt - fans).toLocaleString()} fans to ${esc(f.next)}</div>
     ${cls ? `<div class="classes">${cls}</div>` : ''}
+    ${(() => { normalize(p); const g = activeGear(p); return g ? `<div class="classes">Rig: ${esc(g.name)}</div>` : ''; })()}
     ${cityById[p.lastCity] ? `<div class="classes">On the road: ${esc(cityById[p.lastCity].name)}</div>` : ''}`;
   normalize(p);
   const v = venueById[p.nowPlaying];

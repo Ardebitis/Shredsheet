@@ -50,7 +50,7 @@ function renderHeader() {
 function render() {
   renderHeader();
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-  ({ band: renderBand, venues: renderVenues, cash: renderCash, challenges: renderChallenges, rewards: renderRewards, owned: renderOwned, settings: renderStream })[tab]();
+  ({ band: renderBand, venues: renderVenues, cash: renderCash, gear: renderGear, rewards: renderRewards, owned: renderOwned, settings: renderStream })[tab]();
 }
 
 function usCityOptions(selected) {
@@ -75,7 +75,7 @@ function renderBand() {
   const chFans = P.challengeLog.reduce((s, c) => s + c.fans, 0);
   $('#main').innerHTML = `
     <h2>Your band</h2>
-    <p class="lead">Set up your band once. The venue list, bonus stars and challenges all follow from what you choose here.</p>
+    <p class="lead">Set up your band once. The venue list, bonus stars and gear bonuses all follow from what you choose here. Gear pays off on whatever instrument you (member 1) play.</p>
     <div class="grid2">
       <div class="card">
         <div class="field"><label for="bandName">Band name</label><input type="text" id="bandName" value="${esc(P.band)}" maxlength="60"></div>
@@ -89,7 +89,7 @@ function renderBand() {
         <table>
           <thead><tr><th>Tier</th><th class="num">Venues</th><th class="num">Played</th><th class="num">Fans earned</th></tr></thead>
           <tbody>${rows}
-          <tr><td>Challenges</td><td></td><td class="num">${P.challengeLog.length}</td><td class="num">${fmt(chFans)}</td></tr>
+          ${P.challengeLog.length ? `<tr><td>Challenges (retired)</td><td></td><td class="num">${P.challengeLog.length}</td><td class="num">${fmt(chFans)}</td></tr>` : ''}
           <tr><td><b>Total</b></td><td class="num">${DATA.venues.length}</td><td class="num">${Object.keys(P.records).length}</td><td class="num"><b>${fmt(fans)}</b></td></tr></tbody>
         </table>
       </div>
@@ -435,6 +435,8 @@ function renderPlay() {
     return `<div class="note"><b>Wildcard (${esc(m.name || 'Stand-in ' + i)}):</b> once per Fame tier, one song may ignore the setlist requirement.
       ${used ? `<span class="muted">Already used at ${esc(fame.label)}.</span>` : `<button class="small ghost" id="useWild" data-i="${i}">Use it for this set</button>`}</div>`;
   }).join('');
+  const gearNow = activeGear(P), need = gearNeeds(gearNow);
+  const gearNote = gearNow ? `<div class="note"><b>Gear: ${esc(gearNow.name)}.</b> ${esc(gearRuleText(gearNow))}.</div>` : '';
   const ev = activeEvent(P, v);
   const rowLabel = i => {
     if (!ev || !ev.songs.length) return '';
@@ -449,11 +451,13 @@ function renderPlay() {
       ${eventBox(v)}
       <div class="req"><b>${songs.length}-song set:</b> ${ev && ev.id === 'shuffle' ? '<s>' + esc(v.req) + '</s> Waived tonight: Shuffle night picks the songs.' : esc(v.req)}</div>
       <div class="reward" style="color:var(--gold-2)">${v.fame === 'Elite' ? 'Elite show: no song, just cash and fans' : `Reward: ${esc(v.reward)} <span class="era">${esc(v.era)}</span>`}</div>
-      ${wildNote}${boostNote}
+      ${wildNote}${boostNote}${gearNote}
       <table class="songs" style="margin-top:12px">
-        <thead><tr><th>Song</th><th>Stars</th><th>Full combo</th><th>Solos at 100%</th></tr></thead>
+        <thead><tr><th>Song</th>${need.genre ? '<th>Genre</th>' : ''}${need.diff ? '<th>Your part</th>' : ''}<th>Stars</th><th>Full combo</th><th>Solos at 100%</th></tr></thead>
         <tbody>${songs.map((s, i) => `<tr>
           <td>${i + 1}${rowLabel(i) ? ` <span class="row-song">${esc(rowLabel(i).t)} <span class="muted">– ${esc(rowLabel(i).a)}</span></span>` : ''}</td>
+          ${need.genre ? `<td><select data-s="${i}" data-k="genre" aria-label="Genre of song ${i + 1}"><option value="">Genre…</option>${GENRES.map(g => `<option ${s.genre === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select></td>` : ''}
+          ${need.diff ? `<td><select data-s="${i}" data-k="diff" aria-label="Difficulty of your part in song ${i + 1}"><option value="">Dots…</option>${DIFFS.map((d, k) => `<option value="${k}" ${String(s.diff) === String(k) ? 'selected' : ''}>${k} · ${d}</option>`).join('')}</select></td>` : ''}
           <td><select data-s="${i}" data-k="stars">${[0, 1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${s.stars === n ? 'selected' : ''}>${n === 6 ? 'Gold (6)' : n + ' star' + (n === 1 ? '' : 's')}</option>`).join('')}</select></td>
           <td><input type="checkbox" data-s="${i}" data-k="fc" ${s.fc ? 'checked' : ''} aria-label="Full combo on song ${i + 1}"></td>
           <td><input type="number" min="0" max="20" data-s="${i}" data-k="solos" value="${s.solos}" aria-label="Solos at 100% on song ${i + 1}"></td>
@@ -468,8 +472,8 @@ function renderPlay() {
         <div class="stat"><div class="k">New fans</div><div class="v" style="color:var(--ok)">+${fmt(gain)}</div></div>
       </div>
       ${rec ? `<div class="muted" style="font-size:13px">Your best here: ${rec.stars} + ${rec.bonus} = ${oldTotal}. Replays only pay for improvement.</div>` : ''}
-      <h3 style="margin-top:14px">Class bonuses</h3>
-      ${lines.length ? `<ul class="lines">${lines.map(l => `<li><b>+${l.amount}</b> ${esc(l.cls)} ${l.role === 'boost' ? '(boost)' : l.role === 'event' ? '(event)' : `(${esc(l.who)}, ${l.role})`}: ${esc(l.why)}</li>`).join('')}</ul>` : '<p class="muted">No classes set. Add them on the Band tab.</p>'}
+      <h3 style="margin-top:14px">Bonus stars</h3>
+      ${lines.length ? `<ul class="lines">${lines.map(l => `<li><b>+${l.amount}</b> ${esc(l.cls)} ${l.role === 'boost' ? '(boost)' : l.role === 'event' ? '(event)' : l.role === 'gear' ? '(gear)' : `(${esc(l.who)}, ${l.role})`}: ${esc(l.why)}</li>`).join('')}</ul>` : '<p class="muted">No classes set. Add them on the Band tab.</p>'}
       <h3 style="margin-top:14px">Cash</h3>
       <table class="cashtable"><tbody>
         <tr><td>Ticket sales: ~${fmt(cash.cap)} capacity × ${Math.round(cash.fill * 100)}% full${cash.draw < 5 ? ` (draw counts up to ${cash.draw}★ a song)` : ''} × $${ECONOMY.cutPerTicket[v.fame]}${cash.soldOut ? ' + ' + Math.round(ECONOMY.soldOutBonus * 100) + '% sold-out bonus' : ''}${cash.repeat ? ' × ' + Math.round(ECONOMY.repeatShowRate * 100) + '% (repeat show)' : ''}</td><td class="num">${money(cash.tickets)}</td></tr>
@@ -485,7 +489,7 @@ function renderPlay() {
   const d = $('#playDialog');
   d.querySelectorAll('[data-s]').forEach(el => el.addEventListener('change', e => {
     const s = play.songs[+e.target.dataset.s], k = e.target.dataset.k;
-    s[k] = k === 'fc' ? e.target.checked : Math.max(0, parseInt(e.target.value, 10) || 0);
+    s[k] = k === 'fc' ? e.target.checked : k === 'genre' ? e.target.value : k === 'diff' ? (e.target.value === '' ? '' : Number(e.target.value)) : Math.max(0, parseInt(e.target.value, 10) || 0);
     renderPlay();
   }));
   $('#addSong').addEventListener('click', () => { play.songs.push({ stars: 5, fc: false, solos: 0 }); renderPlay(); });
@@ -571,43 +575,34 @@ function renderCash() {
   }));
 }
 
-// ---------- challenges ----------
-function renderChallenges() {
-  const fame = fameFor(totalFans(P));
-  const rate = rateFor(TIER_NAMES[fame.idx]);
+// ---------- gear ----------
+function renderGear() {
+  const st = gearState(P), part = partOf(P.members[0].instrument), active = activeGear(P);
+  const order = [part, ...Object.keys(PARTS).filter(k => k !== part)].filter(Boolean);
+  const card = g => {
+    const own = st.owned.includes(g.id), on = st.equipped[g.part] === g.id;
+    return `<div class="gear ${own ? 'owned' : ''} ${on ? 'equipped' : ''}">
+      <div class="row"><b>${esc(g.name)}</b><span class="spacer"></span>${on ? '<span class="gear-tag">Equipped</span>' : own ? '<span class="gear-tag muted">Owned</span>' : `<span class="cash">${money(g.price)}</span>`}</div>
+      <div class="gear-rule">${esc(gearRuleText(g))}</div>
+      <div class="muted" style="font-size:12px">${esc(g.text)}</div>
+      <div class="row" style="margin-top:6px">${own ? (on ? '' : `<button class="ghost small" data-equip="${g.id}">Equip</button>`)
+        : `<button class="primary small" data-gear="${g.id}" ${P.cash < g.price ? 'disabled' : ''}>Buy</button>`}</div>
+    </div>`;
+  };
   $('#main').innerHTML = `
-    <h2>Challenges</h2>
-    <p class="lead">Ways to earn fans away from the map. Rewards pay at your current tier: right now 1 star = ${rate} fans. Class bonuses don't apply.</p>
-    <div class="challenges">${DATA.challenges.map((ch, i) => {
-      const st = challengeStatus(P, ch, fame);
-      const hint = challengeHint(P, ch);
-      const done = st.entries.map(e => e.note).filter(Boolean);
-      return `<div class="challenge ${st.state}">
-        <div class="top-row"><span class="title">${esc(ch.name)}</span><span class="type">${esc(ch.type)}</span><span class="spacer"></span><span class="badge t-${ch.unlock}">${esc(ch.unlock)}+</span></div>
-        <div style="font-size:13px">${esc(ch.req)}</div>
-        <div class="muted" style="font-size:12px">${ch.reward} stars (${fmt(ch.reward * rate)} fans now) · ${esc(ch.limit)}</div>
-        ${hint ? `<div class="hint">${esc(hint)}</div>` : ''}
-        ${done.length ? `<div class="muted" style="font-size:12px">Done: ${done.map(esc).join(', ')}</div>` : ''}
-        <div class="state ${st.state}">${esc(st.text)}</div>
-        ${st.state === 'open' ? `<div class="row">${st.kind === 'note' ? `<input type="text" data-note="${i}" placeholder="Which ${esc(ch.limit.replace(/^Once per /i, ''))}?" style="flex:1">` : ''}<button class="primary small" data-log="${i}">Mark complete</button></div>` : ''}
-      </div>`;
-    }).join('')}</div>
-    <h3>Challenge log</h3>
-    ${P.challengeLog.length ? `<div class="card"><table><thead><tr><th>Challenge</th><th>Tier</th><th>Note</th><th class="num">Fans</th><th></th></tr></thead><tbody>
-      ${P.challengeLog.slice().reverse().map(e => `<tr><td>${esc(e.name)}</td><td>${esc(e.tierLabel)}</td><td>${esc(e.note)}</td><td class="num">${fmt(e.fans)}</td><td><button class="danger small" data-undo="${e.id}">Undo</button></td></tr>`).join('')}
-    </tbody></table></div>` : '<p class="muted">Nothing logged yet.</p>'}`;
-  document.querySelectorAll('[data-log]').forEach(b => b.addEventListener('click', () => {
-    const ch = DATA.challenges[+b.dataset.log];
-    const note = ($(`[data-note="${b.dataset.log}"]`) || {}).value;
-    const r = logChallenge(P, ch, note);
-    if (!r.ok) { toast('Not logged', r.msg); return; }
-    save(); toast('Challenge complete', `${ch.name}: +${fmt(r.fans)} fans`); render();
+    <h2>Gear</h2>
+    <p class="lead">Real instruments that earn bonus stars on the songs that suit them. Own as many as you like and equip one per instrument; only the gear for the part you play counts. You have <b class="cash">${money(P.cash || 0)}</b>.</p>
+    ${part ? `<div class="note">You play <b>${esc(P.members[0].instrument)}</b>, so your ${PARTS[part].toLowerCase()} gear counts. ${active ? `Equipped: <b>${esc(active.name)}</b>. The set dialog asks for ${[gearNeeds(active).genre && "each song's genre", gearNeeds(active).diff && 'your part\'s difficulty'].filter(Boolean).join(' and ')}.` : 'Nothing equipped yet.'}</div>`
+      : `<div class="note">Pick your instrument on the Band tab (member 1) to see which gear counts for you.</div>`}
+    ${order.map(k => `<h3>${PARTS[k]}${k === part ? ' <span class="muted" style="font-size:13px">(your instrument)</span>' : ''}</h3>
+      <div class="gear-grid">${GEAR.filter(g => g.part === k).map(card).join('')}</div>`).join('')}
+    <p class="muted" style="font-size:13px;margin-top:14px">Difficulty is the number of dots the game shows for your part on song select: 0 Warmup, 1 Apprentice, 2 Solid, 3 Moderate, 4 Challenging, 5 Nightmare, 6 Impossible (devils).</p>`;
+  document.querySelectorAll('[data-gear]').forEach(b => b.addEventListener('click', () => {
+    const r = buyGear(P, b.dataset.gear);
+    if (!r.ok) { toast("Can't buy that", r.msg); return; }
+    save(); toast('New gear!', `${r.gear.name} · ${money(r.gear.price)}`); render();
   }));
-  document.querySelectorAll('[data-undo]').forEach(b => b.addEventListener('click', async () => {
-    if (!await ask({ title: 'Undo this challenge?', text: 'It comes off your log and its fans are taken back.', ok: 'Undo', danger: true })) return;
-    P.challengeLog = P.challengeLog.filter(e => e.id !== b.dataset.undo);
-    save(); render();
-  }));
+  document.querySelectorAll('[data-equip]').forEach(b => b.addEventListener('click', () => { equipGear(P, b.dataset.equip); save(); render(); }));
 }
 
 // ---------- rewards ----------
