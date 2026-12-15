@@ -28,11 +28,11 @@ You can also just double-click `index.html` to run it from your own computer, bu
 
 Each career is saved in the browser that created it. Several careers can live side by side (pick one from the menu at the top right).
 Nothing is uploaded anywhere, so friends using the same link each have their own careers.
-Use **Stream & data → Export this career** to back up a career or move it to another browser, and **Import a career** to load it.
+Use **Settings → Export this career** to back up a career or move it to another browser, and **Import a career** to load it.
 
 ## Streaming with OBS
 
-1. **Overlay:** In OBS, add a **Browser** source. Paste the overlay link from the app's **Stream & data** tab, set the size to 1920 × 1080, and keep the background transparent.
+1. **Overlay:** In OBS, add a **Browser** source. Paste the overlay link from the app's **Settings** tab, set the size to 1920 × 1080, and keep the background transparent.
 2. **Control panel:** In OBS, open **Docks → Custom Browser Docks** and add the site's address (the `index.html` page).
    OBS docks and Browser Sources share the same storage, so anything you record in the dock appears on the overlay within a second or two.
 3. Run your career from the OBS dock. If you started it in Chrome or Firefox first, Export it there and Import it in the dock.
@@ -65,6 +65,23 @@ The tracklists (835 songs across 160 packs and albums) come from Wikipedia's yea
 `python3 tools/match_packs.py` (it reports any reward it can't match, or whose song count disagrees with the "(N-song pack)" label)
 and rebuild `data.js` with `tools/build_data.py`.
 
+## Booking shows and random events
+
+Press **Book this show** on a venue (or **Record a set** on one you haven't booked) and the app asks you to confirm. Once you do,
+it may roll a random event for that show. Set the chance (default 25%, or 0% to turn events off) and switch individual events
+off under **Settings → Random events**. Each show rolls once; cancelling and re-booking keeps the same result until you
+record a set there. Events and their effects are in `EVENTS` in `core.js`:
+
+- **Good:** Promoter's bet (average 4★+ for +50% ticket sales), Viral clip (5★ ticket draw tonight), Merch rush (+50% cash),
+  Critic in the crowd (4★+ on every song for +25% bonus stars).
+- **Twists:** Encore request (a random owned song added at the end; 4★+ for +2 bonus stars), Radio request (open with a random
+  owned song; 3★+ for +25% ticket sales), Shuffle night (the whole set is random owned songs, requirement waived; +1 bonus star
+  per song at 4★+). The encore and radio songs don't have to meet the venue's requirement.
+- **Bad:** Scalpers (−25% ticket sales), Rowdy crowd (−20% repair bill unless every song is 5★+).
+
+Song-picking events draw from the songs on the Owned songs tab plus rewards ticked as downloaded. The event shows on the venue
+card, in the set dialog (with the picked songs on their rows), and on the stream overlay.
+
 ## Owned songs
 
 The **Owned songs** tab has a box for each game whose on-disc songs a player can bring into Rock Band 3 Deluxe: Rock Band,
@@ -79,7 +96,7 @@ The setlists live in `tools/disc_tracklists.txt`; `tools/build_data.py` adds the
 Friends can watch a read-only copy of the whole panel that updates as you play.
 
 1. Open the panel from your GitHub Pages site (not a file on your computer).
-2. Go to **Stream & data → Live spectator link** and follow the link to create a GitHub token with only the **gist** scope.
+2. Go to **Settings → Live spectator link** and follow the link to create a GitHub token with only the **gist** scope.
 3. Paste it and press **Start sharing**. Send friends the link it gives you (`…/?watch=<gist id>`).
 
 Your panel sends your career to a secret gist a few seconds after each change, and spectator pages check for updates every 30 seconds.

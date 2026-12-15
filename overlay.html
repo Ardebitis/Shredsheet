@@ -27,6 +27,7 @@
   .now .loc { font-size: 13px; color: var(--muted); }
   .now .req { font-size: 14px; margin-top: 6px; }
   .now .reward { font-size: 14px; margin-top: 4px; color: var(--gold-2); }
+  .now .event { font-size: 14px; margin-top: 8px; padding: 6px 10px; border-left: 3px solid #8a7cff; background: rgba(138, 124, 255, .15); border-radius: 6px; }
   .toast { background: linear-gradient(135deg, rgba(40, 30, 6, .95), rgba(18, 14, 4, .95)); border: 1px solid var(--gold); border-radius: 14px; padding: 12px 18px; width: 440px; box-shadow: 0 0 24px rgba(245, 184, 46, .45); animation: pop .5s cubic-bezier(.2, 1.4, .4, 1) both; }
   .toast.out { animation: fade .5s ease forwards; }
   .toast .t { font-weight: 900; font-size: 19px; color: var(--gold-2); }
@@ -77,12 +78,14 @@ function draw() {
     <div class="next">${(f.nextAt - fans).toLocaleString()} fans to ${esc(f.next)}</div>
     ${cls ? `<div class="classes">${cls}</div>` : ''}
     ${cityById[p.lastCity] ? `<div class="classes">On the road: ${esc(cityById[p.lastCity].name)}</div>` : ''}`;
+  normalize(p);
   const v = venueById[p.nowPlaying];
   if (v) {
     const done = !!p.records[v.id];
     const reward = v.fame === 'Elite' ? 'Elite show: cash and fans' : hideReward && !done ? '???' : v.reward;
     now.innerHTML = `<div class="label">Now playing</div><div class="venue">${esc(v.name)}</div><div class="loc">${esc(v.loc)} · ${esc(v.fame)} tier</div>
-      <div class="req"><b>${v.len}-song set:</b> ${esc(v.req)}</div><div class="reward">Reward: ${esc(reward)}</div>`;
+      <div class="req"><b>${setLength(p, v)}-song set:</b> ${esc(v.req)}</div><div class="reward">Reward: ${esc(reward)}</div>
+      ${activeEvent(p, v) ? `<div class="event"><b>🎲 ${esc(EVENTS.find(e => e.id === activeEvent(p, v).id).name)}</b> ${esc(eventText(activeEvent(p, v)))}</div>` : ''}`;
     now.classList.remove('hidden');
   } else now.classList.add('hidden');
   for (const e of (p.events || []).filter(e => e.at > lastSeen && e.kind !== 'set')) showToast(e);

@@ -50,7 +50,7 @@ function renderHeader() {
 function render() {
   renderHeader();
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-  ({ band: renderBand, venues: renderVenues, cash: renderCash, challenges: renderChallenges, rewards: renderRewards, owned: renderOwned, stream: renderStream })[tab]();
+  ({ band: renderBand, venues: renderVenues, cash: renderCash, challenges: renderChallenges, rewards: renderRewards, owned: renderOwned, settings: renderStream })[tab]();
 }
 
 function usCityOptions(selected) {
@@ -178,9 +178,35 @@ function bindVenueButtons(root) {
   const fresh = sel => [...root.querySelectorAll(sel)].filter(b => !b.dataset.bound && (b.dataset.bound = '1'));
   fresh('[data-play]').forEach(b => b.addEventListener('click', () => openPlay(b.dataset.play)));
   fresh('[data-now]').forEach(b => b.addEventListener('click', () => {
-    P.nowPlaying = P.nowPlaying === b.dataset.now ? '' : b.dataset.now; save(); renderVenues();
+    if (P.nowPlaying === b.dataset.now) { P.nowPlaying = ''; save(); render(); }
+    else bookShow(b.dataset.now);
   }));
 }
+// Booking a show (confirm, then maybe roll a random event)
+async function bookShow(id) {
+  const v = venueById[id];
+  const st = eventSettings(P);
+  const rolled = P.rolled && id in P.rolled;
+  const note = rolled ? (P.rolled[id] ? 'This show already has a random event waiting for it.' : '')
+    : st.eventChance > 0 ? `Once you book it, there's a ${st.eventChance}% chance of a random event.` : '';
+  if (!await ask({ title: `Book ${v.name}?`, text: `${v.loc} · ${setLength(P, v)}-song set. ${note}`.trim(), ok: 'Book it' })) return false;
+  P.nowPlaying = id;
+  const ev = rollEvent(P, v);
+  save(); render();
+  if (ev && !rolled) await showEvent(v, ev);
+  else toast('Show booked', v.name + (ev ? ' · ' + EVENTS.find(e => e.id === ev.id).name : ''));
+  return true;
+}
+function showEvent(v, ev) {
+  const d = EVENTS.find(e => e.id === ev.id);
+  return ask({ title: '🎲 Random event: ' + d.name, text: eventText(ev), ok: "Let's play", cancel: false });
+}
+function eventBox(v) {
+  const ev = activeEvent(P, v); if (!ev) return '';
+  const d = EVENTS.find(e => e.id === ev.id);
+  return `<div class="event-box ${d.kind}"><b>🎲 ${esc(d.name)}</b> ${esc(eventText(ev))}</div>`;
+}
+
 function cityRegionText(c) { return c.world ? c.continent : [c.van, c.bus].filter(Boolean).join(' · ') || 'No region'; }
 
 // ---------- map ----------
@@ -361,11 +387,12 @@ function venueCard({ v, a, rec }) {
     <div class="req"><b>${v.len}-song set:</b> ${esc(v.req)}</div>
     ${v.fame === 'Elite' ? `<div class="reward">💰 Elite show: cash and fans only, no song</div>` : `<div class="reward">🎵 ${esc(v.reward)}<span class="era">${esc(v.era)}</span><span class="era">${esc(v.type)}</span></div>${rewardSongs(v) ? `<details class="songs-peek"><summary>${v.songs.length} songs</summary><ol class="songlist">${v.songs.map(s => `<li>${songLabel(s)}</li>`).join('')}</ol></details>` : ''}`}
     ${travelLine(v)}
+    ${eventBox(v)}
     ${status}
     ${v.notes ? `<details><summary>Notes</summary>${esc(v.notes)}</details>` : ''}
     <div class="actions">
       <button class="primary small" data-play="${v.id}" ${playable ? '' : 'disabled'}>Record a set</button>
-      <button class="ghost small" data-now="${v.id}">${P.nowPlaying === v.id ? 'Clear now playing' : 'Show on stream'}</button>
+      <button class="ghost small" data-now="${v.id}">${P.nowPlaying === v.id ? 'Cancel booking' : 'Book this show'}</button>
     </div>
   </article>`;
 }
@@ -378,9 +405,10 @@ function travelLine(v) {
 
 // ---------- play dialog ----------
 let play = null;
-function openPlay(id) {
+async function openPlay(id) {
   const v = venueById[id];
-  const n = v.len || 2;
+  if (P.nowPlaying !== id && !(await bookShow(id))) return;
+  const n = setLength(P, v);
   play = { v, songs: Array.from({ length: n }, () => ({ stars: 5, fc: false, solos: 0 })), adjust: 0 };
   P.nowPlaying = id; save();
   renderPlay();
@@ -407,16 +435,25 @@ function renderPlay() {
     return `<div class="note"><b>Wildcard (${esc(m.name || 'Stand-in ' + i)}):</b> once per Fame tier, one song may ignore the setlist requirement.
       ${used ? `<span class="muted">Already used at ${esc(fame.label)}.</span>` : `<button class="small ghost" id="useWild" data-i="${i}">Use it for this set</button>`}</div>`;
   }).join('');
+  const ev = activeEvent(P, v);
+  const rowLabel = i => {
+    if (!ev || !ev.songs.length) return '';
+    if (ev.id === 'shuffle' && ev.songs[i]) return ev.songs[i];
+    if (ev.id === 'opener' && i === 0) return ev.songs[0];
+    if (ev.id === 'encore' && i === songs.length - 1) return ev.songs[0];
+    return '';
+  };
   $('#playDialog').innerHTML = `
     <div class="dlg-head"><span class="badge t-${v.fame}">${v.fame}</span><b>${esc(v.name)}</b><span class="muted">${esc(v.loc)}</span></div>
     <div class="dlg-body">
-      <div class="req"><b>${songs.length}-song set:</b> ${esc(v.req)}</div>
+      ${eventBox(v)}
+      <div class="req"><b>${songs.length}-song set:</b> ${ev && ev.id === 'shuffle' ? '<s>' + esc(v.req) + '</s> Waived tonight: Shuffle night picks the songs.' : esc(v.req)}</div>
       <div class="reward" style="color:var(--gold-2)">${v.fame === 'Elite' ? 'Elite show: no song, just cash and fans' : `Reward: ${esc(v.reward)} <span class="era">${esc(v.era)}</span>`}</div>
       ${wildNote}${boostNote}
       <table class="songs" style="margin-top:12px">
         <thead><tr><th>Song</th><th>Stars</th><th>Full combo</th><th>Solos at 100%</th></tr></thead>
         <tbody>${songs.map((s, i) => `<tr>
-          <td>${i + 1}</td>
+          <td>${i + 1}${rowLabel(i) ? ` <span class="row-song">${esc(rowLabel(i).t)} <span class="muted">– ${esc(rowLabel(i).a)}</span></span>` : ''}</td>
           <td><select data-s="${i}" data-k="stars">${[0, 1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${s.stars === n ? 'selected' : ''}>${n === 6 ? 'Gold (6)' : n + ' star' + (n === 1 ? '' : 's')}</option>`).join('')}</select></td>
           <td><input type="checkbox" data-s="${i}" data-k="fc" ${s.fc ? 'checked' : ''} aria-label="Full combo on song ${i + 1}"></td>
           <td><input type="number" min="0" max="20" data-s="${i}" data-k="solos" value="${s.solos}" aria-label="Solos at 100% on song ${i + 1}"></td>
@@ -432,11 +469,12 @@ function renderPlay() {
       </div>
       ${rec ? `<div class="muted" style="font-size:13px">Your best here: ${rec.stars} + ${rec.bonus} = ${oldTotal}. Replays only pay for improvement.</div>` : ''}
       <h3 style="margin-top:14px">Class bonuses</h3>
-      ${lines.length ? `<ul class="lines">${lines.map(l => `<li><b>+${l.amount}</b> ${esc(l.cls)} ${l.role === 'boost' ? '(boost)' : `(${esc(l.who)}, ${l.role})`}: ${esc(l.why)}</li>`).join('')}</ul>` : '<p class="muted">No classes set. Add them on the Band tab.</p>'}
+      ${lines.length ? `<ul class="lines">${lines.map(l => `<li><b>+${l.amount}</b> ${esc(l.cls)} ${l.role === 'boost' ? '(boost)' : l.role === 'event' ? '(event)' : `(${esc(l.who)}, ${l.role})`}: ${esc(l.why)}</li>`).join('')}</ul>` : '<p class="muted">No classes set. Add them on the Band tab.</p>'}
       <h3 style="margin-top:14px">Cash</h3>
       <table class="cashtable"><tbody>
         <tr><td>Ticket sales: ~${fmt(cash.cap)} capacity × ${Math.round(cash.fill * 100)}% full${cash.draw < 5 ? ` (draw counts up to ${cash.draw}★ a song)` : ''} × $${ECONOMY.cutPerTicket[v.fame]}${cash.soldOut ? ' + ' + Math.round(ECONOMY.soldOutBonus * 100) + '% sold-out bonus' : ''}${cash.repeat ? ' × ' + Math.round(ECONOMY.repeatShowRate * 100) + '% (repeat show)' : ''}</td><td class="num">${money(cash.tickets)}</td></tr>
         ${cash.lostToDraw > 0 ? `<tr><td colspan="2" class="muted" style="font-size:12px">A maxed-out ticket draw would have sold ${money(cash.lostToDraw)} more. Upgrades are on the Cash tab.</td></tr>` : ''}
+        ${cash.eventCash ? `<tr><td>${esc(cash.eventLabel)} (event)</td><td class="num ${cash.eventCash < 0 ? 'neg' : ''}">${money(cash.eventCash)}</td></tr>` : ''}
         ${cash.merch ? `<tr><td>Merch table</td><td class="num">${money(cash.merch)}</td></tr>` : ''}
         <tr><td>${esc(cash.travelLabel)}</td><td class="num">${cash.travel ? money(-cash.travel) : '$0'}</td></tr>
         <tr><td><b>Net</b></td><td class="num"><b class="${cash.net < 0 ? 'neg' : 'cash'}">${money(cash.net)}</b></td></tr>
@@ -662,10 +700,23 @@ function overlayUrl() {
   const base = location.href.replace(/[^/]*([?#].*)?$/, '');
   return base + 'overlay.html?profile=' + encodeURIComponent(P.id);
 }
+function eventsSettingsHtml() {
+  const st = eventSettings(P), pool = ownedSongs(P).length;
+  const kinds = { good: 'Good', bad: 'Bad', twist: 'Twist' };
+  return `<h2>Random events</h2>
+    <p class="lead">When you book a show there's a chance of a random event for it. Each show rolls once: cancelling and re-booking doesn't re-roll.</p>
+    <div class="card">
+      <div class="row"><label for="evChance"><b>Chance per show</b></label><input type="range" id="evChance" min="0" max="100" step="5" value="${st.eventChance}" style="flex:1;max-width:360px"><b id="evChanceVal" style="min-width:48px">${st.eventChance}%</b></div>
+      <p class="muted" style="font-size:13px">Song-picking events choose from the ${pool} songs you can play (the Owned songs tab plus rewards you've ticked as downloaded). Untick any events you don't want.</p>
+      <div class="ev-list">${EVENTS.map(e => `<label class="ev ${e.kind}"><input type="checkbox" data-ev="${e.id}" ${st.eventsOff[e.id] ? '' : 'checked'}>
+        <span><b>${esc(e.name)}</b> <span class="ev-kind">${kinds[e.kind]}</span><br><span class="muted">${esc(eventText({ id: e.id, songs: [] }, true))}</span></span></label>`).join('')}</div>
+    </div>`;
+}
 function renderStream() {
   const url = overlayUrl();
   $('#main').innerHTML = `
-    <h2>Stream overlay</h2>
+    ${eventsSettingsHtml()}
+    <h2 style="margin-top:28px">Stream overlay</h2>
     <p class="lead">Add the overlay to OBS as a Browser Source. It updates live as you record sets and challenges.</p>
     <div class="grid2">
       <div class="card">
@@ -698,6 +749,13 @@ function renderStream() {
       </div>
     </div>`;
   renderLiveCard();
+  $('#evChance').addEventListener('input', e => { $('#evChanceVal').textContent = e.target.value + '%'; });
+  $('#evChance').addEventListener('change', e => { eventSettings(P).eventChance = Number(e.target.value); save(); });
+  document.querySelectorAll('[data-ev]').forEach(c => c.addEventListener('change', e => {
+    const off = eventSettings(P).eventsOff;
+    if (e.target.checked) delete off[c.dataset.ev]; else off[c.dataset.ev] = true;
+    save();
+  }));
   $('#copyUrl').addEventListener('click', async () => { try { await navigator.clipboard.writeText(url); toast('Copied', 'Overlay link copied.'); } catch (e) { toast('Copy failed', 'Select the link and copy it manually.'); } });
   $('#exportBtn').addEventListener('click', exportProfile);
   $('#copyCareer').addEventListener('click', async () => {
@@ -806,15 +864,15 @@ async function applyImport(text) {
 function careerText() { return JSON.stringify({ app: 'shredsheet-career', version: 1, profile: P }); }
 
 // ---------- in-page dialogs (no alert/confirm/prompt) ----------
-function ask({ title, text = '', input = null, area = false, ok = 'OK', danger = false }) {
+function ask({ title, text = '', input = null, area = false, ok = 'OK', danger = false, cancel = true }) {
   return new Promise(resolve => {
     const d = $('#askDialog');
     d.innerHTML = `<div class="dlg-head"><b>${esc(title)}</b></div>
       <div class="dlg-body">${text ? `<p style="margin-top:0">${esc(text)}</p>` : ''}
       ${input !== null ? (area ? `<textarea id="askInput" rows="8" style="width:100%;background:#0f1017;color:inherit;border:1px solid var(--line);border-radius:8px;padding:8px">${esc(input)}</textarea>` : `<input type="text" id="askInput" value="${esc(input)}" style="width:100%">`) : ''}</div>
-      <div class="dlg-foot"><span class="spacer"></span><button class="ghost" id="askNo">Cancel</button><button class="${danger ? 'danger' : 'primary'}" id="askYes">${esc(ok)}</button></div>`;
+      <div class="dlg-foot"><span class="spacer"></span>${cancel ? '<button class="ghost" id="askNo">Cancel</button>' : ''}<button class="${danger ? 'danger' : 'primary'}" id="askYes">${esc(ok)}</button></div>`;
     const done = v => { d.close(); resolve(v); };
-    $('#askNo').onclick = () => done(null);
+    if ($('#askNo')) $('#askNo').onclick = () => done(null);
     $('#askYes').onclick = () => done(input !== null ? $('#askInput').value : true);
     d.onclose = () => resolve(null);
     d.showModal();
@@ -894,7 +952,7 @@ async function pollWatch() {
 function startWatching() {
   document.body.classList.add('watch');
   $('.profile').innerHTML = `<div class="watching"><i class="live-dot" id="watchState"></i><div><b id="watchBand">Loading…</b><div class="muted" id="watchAge">Spectator view · read-only</div></div></div>`;
-  if (tab === 'stream') tab = 'band';
+  if (tab === 'settings') tab = 'band';
   // the panel saves on several actions; in spectator mode nothing is ever written
   save = () => renderHeader();
   new MutationObserver(lockDown).observe($('#main'), { childList: true, subtree: true });
