@@ -84,6 +84,8 @@ function newProfile(name) {
     lastCity: '',         // city of the last venue played (travel there is free)
     owned: { games: { ...DEFAULT_GAMES }, songs: {} }, // on-disc songs the player has (Owned Songs tab)
     drawLevel: 0,
+    cloneHero: false,     // Clone Hero mode (Settings): library from songs.txt, no song unlocks
+    chSongs: [],          // Clone Hero library: { a: artist, t: title }
     gear: { owned: [], equipped: {} }, // gear ids owned; equipped: part -> gear id
     settings: { eventChance: EVENT_DEFAULT_CHANCE, eventsOff: {} },
     rolled: {},           // venue id -> random event rolled when booked (null = none)         // ticket draw upgrades bought (ECONOMY.drawLevels)
@@ -107,6 +109,8 @@ function normalize(p) {
   eventSettings(p);
   gearState(p);
   p.rolled = p.rolled || {};
+  p.cloneHero = !!p.cloneHero;
+  p.chSongs = p.chSongs || [];
   return p;
 }
 
@@ -334,6 +338,7 @@ function recordSet(p, v, songs, manualAdjust) {
   const fameAfter = fameFor(after);
   const res = { stars, bonus, lines, newTotal, oldTotal, improved, firstClear, fansGained: after - before, fameBefore, fameAfter, cash, usedBoosts, event };
   if (firstClear && v.fame === 'Elite') pushEvent(p, 'reward', 'Elite show complete!', v.name + ', ' + v.loc);
+  else if (firstClear && p.cloneHero) pushEvent(p, 'reward', 'Venue cleared!', v.name + ', ' + v.loc);
   else if (firstClear) pushEvent(p, 'reward', 'New song unlocked!', v.reward + ' (' + v.era + ')');
   if (fameAfter.key !== fameBefore.key) pushEvent(p, 'tier', 'Tier up: ' + fameAfter.label + '!', after.toLocaleString() + ' fans');
   pushEvent(p, 'set', v.name, (improved ? '+' + (after - before).toLocaleString() + ' fans · ' : '') + money(cash.net));
@@ -396,6 +401,27 @@ function ownedSource(p, v, i) {
   const hit = hits.find(x => x.a && (who.includes(x.a) || x.a.includes(songKey(a || '') || '\u0000')));
   return hit ? hit.game : '';
 }
+
+// ---------- Clone Hero mode ----------
+// A career setting. The player's library is their Clone Hero songs.txt (one "Artist , Song" per line) instead of the
+// Owned songs checklists, and venues award no songs (fans and cash only).
+function parseSongsTxt(text) {
+  const songs = [], seen = new Set();
+  let skipped = 0;
+  String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/).forEach(raw => {
+    const line = raw.trim();
+    if (!line) return;
+    let i = line.indexOf(' , '), w = 3;
+    if (i < 0) { i = line.indexOf(','); w = 1; }
+    const a = i < 0 ? '' : line.slice(0, i).trim(), t = i < 0 ? '' : line.slice(i + w).trim();
+    if (!a || !t) { skipped++; return; }
+    const k = songKey(a) + '|' + songKey(t);
+    if (seen.has(k)) return;
+    seen.add(k); songs.push({ a, t });
+  });
+  return { songs, skipped };
+}
+function chCount(p) { return (p.chSongs && p.chSongs.length) || p.chSongCount || 0; }
 
 // ---------- Gear ----------
 // Real-world instruments bought with cash. Own as many as you like; equip one per part. Only the gear for the part
@@ -533,6 +559,7 @@ function packArtist(v) {
 }
 // Every song the player can play: owned discs plus downloaded rewards.
 function ownedSongs(p) {
+  if (p.cloneHero) return (p.chSongs || []).map(s => ({ t: s.t, a: s.a, src: 'Clone Hero' }));
   const out = [], seen = new Set();
   const add = (t, a, src) => { const k = songKey(t) + '|' + songKey(a); if (seen.has(k)) return; seen.add(k); out.push({ t, a, src }); };
   (DATA.discs || []).forEach(g => g.songs.forEach((s, i) => { if (discSongOwned(p, g, i)) add(s.t, s.a, g.name); }));
@@ -608,4 +635,4 @@ function saveIndex(ix) { Store.set(KEY_INDEX, ix); }
 function loadProfile(id) { return id ? normalize(Store.get(profileKey(id))) : null; }
 function saveProfile(p) { p.updated = Date.now(); Store.set(profileKey(p.id), p); }
 
-if (typeof module !== 'undefined') module.exports = { GEAR, GENRES, DIFFS, partOf, gearState, activeGear, gearFits, gearNeeds, buyGear, equipGear, EVENTS, eventSettings, rollEvent, activeEvent, eventText, ownedSongs, setLength, ownedState, discSongOwned, discOwnedCount, setDiscGame, setDiscSong, ownedSource, drawStars, nextDraw, buyDraw, rewardSongs, songDone, rewardDone, songsLeft, setDownloaded, VENUE_TIERS, ECONOMY, gigCash, travelCost, buyBoost, boostPrice, normalize, money, fameFor, access, computeBonuses, recordSet, totalFans, newProfile, cityById, venueById, roman };
+if (typeof module !== 'undefined') module.exports = { parseSongsTxt, chCount, GEAR, GENRES, DIFFS, partOf, gearState, activeGear, gearFits, gearNeeds, buyGear, equipGear, EVENTS, eventSettings, rollEvent, activeEvent, eventText, ownedSongs, setLength, ownedState, discSongOwned, discOwnedCount, setDiscGame, setDiscSong, ownedSource, drawStars, nextDraw, buyDraw, rewardSongs, songDone, rewardDone, songsLeft, setDownloaded, VENUE_TIERS, ECONOMY, gigCash, travelCost, buyBoost, boostPrice, normalize, money, fameFor, access, computeBonuses, recordSet, totalFans, newProfile, cityById, venueById, roman };

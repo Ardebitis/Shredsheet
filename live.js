@@ -23,7 +23,12 @@ const LIVE = (() => {
   const setToken = t => (t ? Store.set(TOKEN_KEY, t) : Store.del(TOKEN_KEY));
   const cfg = pid => Store.get(cfgKey(pid)) || null;
   const setCfg = (pid, c) => (c ? Store.set(cfgKey(pid), c) : Store.del(cfgKey(pid)));
-  const payload = p => JSON.stringify({ app: 'shredsheet-career', version: 1, sharedAt: Date.now(), profile: p });
+  // a Clone Hero library can run to thousands of songs; spectators only need its size
+  const payload = p => {
+    const { chSongs, ...rest } = p;
+    if (chSongs && chSongs.length) rest.chSongCount = chSongs.length;
+    return JSON.stringify({ app: 'shredsheet-career', version: 1, sharedAt: Date.now(), profile: rest });
+  };
   const set = (state, msg = '') => { status.state = state; status.msg = msg; if (state === 'ok') status.at = Date.now(); onStatus(status); };
 
   async function call(method, url, body, tok) {

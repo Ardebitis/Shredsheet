@@ -65,6 +65,19 @@ The tracklists (835 songs across 160 packs and albums) come from Wikipedia's yea
 `python3 tools/match_packs.py` (it reports any reward it can't match, or whose song count disagrees with the "(N-song pack)" label)
 and rebuild `data.js` with `tools/build_data.py`.
 
+## Clone Hero mode
+
+Turn on **Settings → Clone Hero mode** to play a career in Clone Hero instead of Rock Band 3 Deluxe. It's per career and can be
+switched back at any time (Rock Band ticks and downloads are kept).
+
+- **Song library:** the Owned songs tab becomes **Song library**. Choose Clone Hero's `songs.txt` (one `Artist , Song` per line)
+  or paste it in; importing replaces the library. Random events pick their songs from it.
+- **No song unlocks:** venues play for fans and cash only. Rewards are hidden on venue cards, in the set dialog and on the
+  overlay, the Rewards tab disappears, and a first clear says "Venue cleared!".
+- **Genres:** gear still uses Rock Band's genre list. Clone Hero genres are free-form, so the set dialog and Gear tab remind
+  players to pick the closest match.
+- The live spectator link sends the library's size, not the whole list, to keep it small.
+
 ## Gear
 
 The **Gear** tab sells real-world instruments: 37 pieces across guitar, bass, drums, keys and vocal mics, from a $1,000 Casio to a

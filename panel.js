@@ -48,6 +48,10 @@ function renderHeader() {
 
 // ---------- tabs ----------
 function render() {
+  document.body.classList.toggle('ch', !!P.cloneHero);
+  if (P.cloneHero && tab === 'rewards') tab = 'owned';
+  const ownedTab = document.querySelector('#tabs [data-tab="owned"]');
+  if (ownedTab) ownedTab.textContent = P.cloneHero ? 'Song library' : 'Owned songs';
   renderHeader();
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   ({ band: renderBand, venues: renderVenues, cash: renderCash, gear: renderGear, rewards: renderRewards, owned: renderOwned, settings: renderStream })[tab]();
@@ -385,7 +389,7 @@ function venueCard({ v, a, rec }) {
     <div class="row"><span class="badge t-${v.fame}">${v.fame}</span><span class="name">${esc(v.name)}</span></div>
     <div class="muted" style="font-size:12px">${esc(v.loc)}${v.cap ? ' · ~' + fmt(v.cap) + ' capacity' : ''}</div>
     <div class="req"><b>${v.len}-song set:</b> ${esc(v.req)}</div>
-    ${v.fame === 'Elite' ? `<div class="reward">💰 Elite show: cash and fans only, no song</div>` : `<div class="reward">🎵 ${esc(v.reward)}<span class="era">${esc(v.era)}</span><span class="era">${esc(v.type)}</span></div>${rewardSongs(v) ? `<details class="songs-peek"><summary>${v.songs.length} songs</summary><ol class="songlist">${v.songs.map(s => `<li>${songLabel(s)}</li>`).join('')}</ol></details>` : ''}`}
+    ${v.fame === 'Elite' ? `<div class="reward">💰 Elite show: cash and fans only, no song</div>` : P.cloneHero ? '' : `<div class="reward">🎵 ${esc(v.reward)}<span class="era">${esc(v.era)}</span><span class="era">${esc(v.type)}</span></div>${rewardSongs(v) ? `<details class="songs-peek"><summary>${v.songs.length} songs</summary><ol class="songlist">${v.songs.map(s => `<li>${songLabel(s)}</li>`).join('')}</ol></details>` : ''}`}
     ${travelLine(v)}
     ${eventBox(v)}
     ${status}
@@ -436,7 +440,7 @@ function renderPlay() {
       ${used ? `<span class="muted">Already used at ${esc(fame.label)}.</span>` : `<button class="small ghost" id="useWild" data-i="${i}">Use it for this set</button>`}</div>`;
   }).join('');
   const gearNow = activeGear(P), need = gearNeeds(gearNow);
-  const gearNote = gearNow ? `<div class="note"><b>Gear: ${esc(gearNow.name)}.</b> ${esc(gearRuleText(gearNow))}.</div>` : '';
+  const gearNote = gearNow ? `<div class="note"><b>Gear: ${esc(gearNow.name)}.</b> ${esc(gearRuleText(gearNow))}.${P.cloneHero && need.genre ? ' ' + CH_GENRE_NOTE : ''}</div>` : '';
   const ev = activeEvent(P, v);
   const rowLabel = i => {
     if (!ev || !ev.songs.length) return '';
@@ -450,7 +454,7 @@ function renderPlay() {
     <div class="dlg-body">
       ${eventBox(v)}
       <div class="req"><b>${songs.length}-song set:</b> ${ev && ev.id === 'shuffle' ? '<s>' + esc(v.req) + '</s> Waived tonight: Shuffle night picks the songs.' : esc(v.req)}</div>
-      <div class="reward" style="color:var(--gold-2)">${v.fame === 'Elite' ? 'Elite show: no song, just cash and fans' : `Reward: ${esc(v.reward)} <span class="era">${esc(v.era)}</span>`}</div>
+      ${P.cloneHero && v.fame !== 'Elite' ? '' : `<div class="reward" style="color:var(--gold-2)">${v.fame === 'Elite' ? 'Elite show: no song, just cash and fans' : `Reward: ${esc(v.reward)} <span class="era">${esc(v.era)}</span>`}</div>`}
       ${wildNote}${boostNote}${gearNote}
       <table class="songs" style="margin-top:12px">
         <thead><tr><th>Song</th>${need.genre ? '<th>Genre</th>' : ''}${need.diff ? '<th>Your part</th>' : ''}<th>Stars</th><th>Full combo</th><th>Solos at 100%</th></tr></thead>
@@ -501,7 +505,8 @@ function renderPlay() {
   $('#savePlay').addEventListener('click', () => {
     const res = recordSet(P, v, play.songs, play.adjust);
     save(); d.close();
-    if (res.firstClear) toast(v.fame === 'Elite' ? 'Elite show complete!' : 'New song unlocked!', v.fame === 'Elite' ? `${v.name}, ${v.loc}` : `${v.reward} (${v.era})`);
+    if (res.firstClear && P.cloneHero && v.fame !== 'Elite') toast('Venue cleared!', `${v.name}, ${v.loc}`);
+    else if (res.firstClear) toast(v.fame === 'Elite' ? 'Elite show complete!' : 'New song unlocked!', v.fame === 'Elite' ? `${v.name}, ${v.loc}` : `${v.reward} (${v.era})`);
     toast(res.improved ? `+${fmt(res.fansGained)} fans` : 'No new fans', res.improved ? `${v.name}: ${res.newTotal} total stars` : `Your best here is still ${res.oldTotal}.`);
     toast(`${money(res.cash.net)} cash`, res.cash.travel ? `After ${money(res.cash.travel)} for ${res.cash.travelLabel.toLowerCase()}` : 'No travel costs');
     if (res.fameAfter.key !== res.fameBefore.key) toast('Tier up!', `You're now ${res.fameAfter.label}.`);
@@ -594,6 +599,7 @@ function renderGear() {
     <p class="lead">Real instruments that earn bonus stars on the songs that suit them. Own as many as you like and equip one per instrument; only the gear for the part you play counts. You have <b class="cash">${money(P.cash || 0)}</b>.</p>
     ${part ? `<div class="note">You play <b>${esc(P.members[0].instrument)}</b>, so your ${PARTS[part].toLowerCase()} gear counts. ${active ? `Equipped: <b>${esc(active.name)}</b>. The set dialog asks for ${[gearNeeds(active).genre && "each song's genre", gearNeeds(active).diff && 'your part\'s difficulty'].filter(Boolean).join(' and ')}.` : 'Nothing equipped yet.'}</div>`
       : `<div class="note">Pick your instrument on the Band tab (member 1) to see which gear counts for you.</div>`}
+    ${P.cloneHero ? `<div class="note">${CH_GENRE_NOTE}</div>` : ''}
     ${order.map(k => `<h3>${PARTS[k]}${k === part ? ' <span class="muted" style="font-size:13px">(your instrument)</span>' : ''}</h3>
       <div class="gear-grid">${GEAR.filter(g => g.part === k).map(card).join('')}</div>`).join('')}
     <p class="muted" style="font-size:13px;margin-top:14px">Difficulty is the number of dots the game shows for your part on song select: 0 Warmup, 1 Apprentice, 2 Solid, 3 Moderate, 4 Challenging, 5 Nightmare, 6 Impossible (devils).</p>`;
@@ -662,7 +668,40 @@ function renderRewards() {
 }
 
 // ---------- owned songs ----------
+const CH_GENRE_NOTE = 'Clone Hero genres are free-form, so pick the closest match from Rock Band\'s list. It\'s a judgment call.';
+function renderLibrary() {
+  const songs = P.chSongs || [], n = chCount(P);
+  const q = (ui.libQuery || '').toLowerCase();
+  const hits = q ? songs.filter(s => (s.a + ' ' + s.t).toLowerCase().includes(q)) : songs;
+  const shown = hits.slice(0, 300);
+  $('#main').innerHTML = `
+    <h2>Song library</h2>
+    <p class="lead">Clone Hero mode: the songs you can play come from Clone Hero's <b>songs.txt</b>. Random events pick songs from here. ${n ? `<b>${fmt(n)}</b> songs in your library.` : ''}</p>
+    <div class="card">
+      <p style="margin:0 0 8px;font-size:14px">In Clone Hero, export your song list to <b>songs.txt</b> (one "Artist , Song" per line), then choose that file or paste its contents below. Importing replaces your current library.</p>
+      <div class="row"><label class="ghost small file-btn">Choose songs.txt<input type="file" id="chFile" accept=".txt,text/plain" hidden></label>
+        <span class="spacer"></span>${songs.length ? '<button class="danger small" id="chClear">Clear library</button>' : ''}</div>
+      <textarea id="chPaste" rows="4" placeholder="Or paste here, e.g.\nDragonForce , Troopers of the Stars" style="width:100%;margin-top:10px"></textarea>
+      <div class="row" style="margin-top:8px"><button class="primary small" id="chImport">Import pasted list</button></div>
+    </div>
+    ${songs.length ? `<div class="row" style="margin:16px 0 8px"><input id="libSearch" type="search" placeholder="Search ${fmt(songs.length)} songs" value="${esc(ui.libQuery || '')}" style="flex:1;max-width:420px"><span class="muted" style="font-size:13px">${q ? `${fmt(hits.length)} match${hits.length === 1 ? '' : 'es'}` : ''}${hits.length > shown.length ? ` · showing the first ${shown.length}` : ''}</span></div>
+      <div class="card"><ol class="songlist">${shown.map(s => `<li>${esc(s.t)} <span class="muted">– ${esc(s.a)}</span></li>`).join('')}</ol></div>`
+      : n ? `<p class="muted">${fmt(n)} songs (the full list stays with the band).</p>` : '<div class="empty">No songs yet. Import your songs.txt above.</div>'}`;
+  const load = (text, from) => {
+    const r = parseSongsTxt(text);
+    if (!r.songs.length) { toast('No songs found', 'Each line should look like "Artist , Song".'); return; }
+    P.chSongs = r.songs; save(); ui.libQuery = ''; renderLibrary();
+    toast('Library imported', `${fmt(r.songs.length)} songs from ${from}${r.skipped ? ` · ${r.skipped} line${r.skipped === 1 ? '' : 's'} skipped` : ''}`);
+  };
+  $('#chFile').addEventListener('change', async e => { const f = e.target.files[0]; if (f) load(await f.text(), f.name); });
+  $('#chImport').addEventListener('click', () => load($('#chPaste').value, 'the pasted list'));
+  const clr = $('#chClear');
+  if (clr) clr.addEventListener('click', async () => { if (await ask({ title: 'Clear your song library?', text: 'Random events will have no songs to pick until you import again.', ok: 'Clear', danger: true })) { P.chSongs = []; save(); renderLibrary(); } });
+  const s = $('#libSearch');
+  if (s) s.addEventListener('input', e => { ui.libQuery = e.target.value; const pos = e.target.selectionStart; renderLibrary(); const n2 = $('#libSearch'); n2.focus(); n2.setSelectionRange(pos, pos); });
+}
 function renderOwned() {
+  if (P.cloneHero) return renderLibrary();
   const discs = DATA.discs || [];
   const total = discs.reduce((n, g) => n + discOwnedCount(P, g), 0);
   const all = discs.reduce((n, g) => n + g.songs.length, 0);
@@ -698,11 +737,16 @@ function overlayUrl() {
 function eventsSettingsHtml() {
   const st = eventSettings(P), pool = ownedSongs(P).length;
   const kinds = { good: 'Good', bad: 'Bad', twist: 'Twist' };
-  return `<h2>Random events</h2>
+  return `<h2>Clone Hero mode</h2>
+    <div class="card">
+      <label class="row" style="gap:10px;cursor:pointer"><input type="checkbox" id="chMode" ${P.cloneHero ? 'checked' : ''}><b>Play this career in Clone Hero</b></label>
+      <p class="muted" style="font-size:13px;margin:8px 0 0">Your song library comes from Clone Hero's songs.txt instead of the Rock Band checklists, and venues don't award songs: you play for fans and cash. Your Rock Band ticks and downloads are kept if you switch back.</p>
+    </div>
+    <h2 style="margin-top:28px">Random events</h2>
     <p class="lead">When you book a show there's a chance of a random event for it. Each show rolls once: cancelling and re-booking doesn't re-roll.</p>
     <div class="card">
       <div class="row"><label for="evChance"><b>Chance per show</b></label><input type="range" id="evChance" min="0" max="100" step="5" value="${st.eventChance}" style="flex:1;max-width:360px"><b id="evChanceVal" style="min-width:48px">${st.eventChance}%</b></div>
-      <p class="muted" style="font-size:13px">Song-picking events choose from the ${pool} songs you can play (the Owned songs tab plus rewards you've ticked as downloaded). Untick any events you don't want.</p>
+      <p class="muted" style="font-size:13px">Song-picking events choose from the ${pool} songs you can play (${P.cloneHero ? 'your Clone Hero song library' : "the Owned songs tab plus rewards you've ticked as downloaded"}). Untick any events you don't want.</p>
       <div class="ev-list">${EVENTS.map(e => `<label class="ev ${e.kind}"><input type="checkbox" data-ev="${e.id}" ${st.eventsOff[e.id] ? '' : 'checked'}>
         <span><b>${esc(e.name)}</b> <span class="ev-kind">${kinds[e.kind]}</span><br><span class="muted">${esc(eventText({ id: e.id, songs: [] }, true))}</span></span></label>`).join('')}</div>
     </div>`;
@@ -744,6 +788,10 @@ function renderStream() {
       </div>
     </div>`;
   renderLiveCard();
+  $('#chMode').addEventListener('change', e => {
+    P.cloneHero = e.target.checked; save(); render();
+    toast(P.cloneHero ? 'Clone Hero mode on' : 'Clone Hero mode off', P.cloneHero ? (chCount(P) ? `${chCount(P)} songs in your library.` : 'Import your songs.txt on the Song library tab.') : 'Back to Rock Band songs and unlocks.');
+  });
   $('#evChance').addEventListener('input', e => { $('#evChanceVal').textContent = e.target.value + '%'; });
   $('#evChance').addEventListener('change', e => { eventSettings(P).eventChance = Number(e.target.value); save(); });
   document.querySelectorAll('[data-ev]').forEach(c => c.addEventListener('change', e => {
@@ -899,7 +947,7 @@ window.addEventListener('storage', e => {
 // ---------- spectator mode (index.html?watch=<gist id>) ----------
 // Read-only: nothing is saved in the spectator's browser, and every control that would
 // change the career is disabled. Browsing (tabs, map, filters, search) still works.
-const WATCH_OK = '#copyTodo,[data-view],[data-preset],#zoomIn,#zoomOut,#closeCity,#vSearch,#vFilter,#vTier,#vArea,#onlyUndl,[data-pick]';
+const WATCH_OK = '#copyTodo,#libSearch,[data-view],[data-preset],#zoomIn,#zoomOut,#closeCity,#vSearch,#vFilter,#vTier,#vArea,#onlyUndl,[data-pick]';
 const watch = { at: 0, seen: new Set(), first: true };
 function lockDown() {
   $('#main').querySelectorAll('button,input,select,textarea').forEach(el => { if (!el.matches(WATCH_OK)) el.disabled = true; });

@@ -83,9 +83,9 @@ function draw() {
   const v = venueById[p.nowPlaying];
   if (v) {
     const done = !!p.records[v.id];
-    const reward = v.fame === 'Elite' ? 'Elite show: cash and fans' : hideReward && !done ? '???' : v.reward;
+    const reward = v.fame === 'Elite' ? 'Elite show: cash and fans' : p.cloneHero ? '' : hideReward && !done ? '???' : v.reward;
     now.innerHTML = `<div class="label">Now playing</div><div class="venue">${esc(v.name)}</div><div class="loc">${esc(v.loc)} · ${esc(v.fame)} tier</div>
-      <div class="req"><b>${setLength(p, v)}-song set:</b> ${esc(v.req)}</div><div class="reward">Reward: ${esc(reward)}</div>
+      <div class="req"><b>${setLength(p, v)}-song set:</b> ${esc(v.req)}</div>${reward ? `<div class="reward">Reward: ${esc(reward)}</div>` : ''}
       ${activeEvent(p, v) ? `<div class="event"><b>🎲 ${esc(EVENTS.find(e => e.id === activeEvent(p, v).id).name)}</b> ${esc(eventText(activeEvent(p, v)))}</div>` : ''}`;
     now.classList.remove('hidden');
   } else now.classList.add('hidden');
